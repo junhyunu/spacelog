@@ -265,12 +265,12 @@ function build() {
   el.innerHTML =
     '<header class="cp-head"></header>' +
     '<div class="cp-body" id="chatBody" role="tabpanel" tabindex="-1"></div>' +
-    '<nav class="cp-tabs" role="tablist" aria-label="챗봇 메뉴">' +
+    '<nav class="cp-tabs" role="tablist" aria-label="관제탑 메뉴">' +
     tabBtn('home', 'house', '홈') +
     tabBtn('list', 'messages-square', '대화', true) +
     tabBtn('settings', 'settings', '설정') +
     '</nav>' +
-    `<button type="button" class="btn ghost x cp-x" aria-label="챗봇 닫기">${ico('x')}</button>`;
+    `<button type="button" class="btn ghost x cp-x" aria-label="관제탑 닫기">${ico('x')}</button>`;
   el.querySelector('.cp-x').addEventListener('click', () => closeChat());
   // 홈 · 대화 탭의 대화 열기 · 새 대화 · 지우기(몸은 그대로 두고 안만 바꿔 그리므로 한 번만 단다)
   el.querySelector('.cp-body').addEventListener('click', (e) => {
@@ -468,7 +468,7 @@ function blockBanner() {
 }
 
 function renderHome(body) {
-  setHead('챗봇');
+  setHead('관제탑');
   const qs = quickQuestions(store.state);
   const recent = convs.slice(0, 3);
   const blocked = Boolean(blockReason());

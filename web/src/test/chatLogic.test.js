@@ -265,21 +265,21 @@ describe('nextRetryDelay', () => {
 
 describe('chatButtonLabel', () => {
   test('closed', () => {
-    expect(chatButtonLabel({ open: false })).toBe('챗봇 열기');
-    expect(chatButtonLabel({ open: false, unread: true })).toBe('챗봇 열기, 읽지 않은 답 있음');
+    expect(chatButtonLabel({ open: false })).toBe('관제탑 열기');
+    expect(chatButtonLabel({ open: false, unread: true })).toBe('관제탑 열기, 읽지 않은 답 있음');
   });
   test('open in front / behind the planet panel', () => {
-    expect(chatButtonLabel({ open: true, unread: true })).toBe('챗봇 닫기');
-    expect(chatButtonLabel({ open: true, behind: true })).toBe('챗봇 앞으로 가져오기');
+    expect(chatButtonLabel({ open: true, unread: true })).toBe('관제탑 닫기');
+    expect(chatButtonLabel({ open: true, behind: true })).toBe('관제탑 앞으로 가져오기');
   });
 });
 
 describe('chatButtonText (the word on the button)', () => {
-  test('closed: 물어보기, open: 닫기, open behind the planet panel: 물어보기', () => {
-    expect(chatButtonText({ open: false })).toBe('물어보기');
+  test('closed: 관제탑, open: 닫기, open behind the planet panel: 관제탑', () => {
+    expect(chatButtonText({ open: false })).toBe('관제탑');
     expect(chatButtonText({ open: true })).toBe('닫기');
-    expect(chatButtonText({ open: true, behind: true })).toBe('물어보기');
-    expect(chatButtonText()).toBe('물어보기');
+    expect(chatButtonText({ open: true, behind: true })).toBe('관제탑');
+    expect(chatButtonText()).toBe('관제탑');
   });
 });
 

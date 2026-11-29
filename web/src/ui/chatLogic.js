@@ -180,18 +180,18 @@ export function nextRetryDelay(failures) {
 
 /** 챗봇 버튼의 접근 가능한 이름. */
 export function chatButtonLabel({ open, behind, unread } = {}) {
-  if (open && behind) return '챗봇 앞으로 가져오기';
-  if (open) return '챗봇 닫기';
-  return unread ? '챗봇 열기, 읽지 않은 답 있음' : '챗봇 열기';
+  if (open && behind) return '관제탑 앞으로 가져오기';
+  if (open) return '관제탑 닫기';
+  return unread ? '관제탑 열기, 읽지 않은 답 있음' : '관제탑 열기';
 }
 
 /** 버튼에 보이는 글자. 닫을 수 있을 때(열려 있고 앞에 있을 때)만 "닫기". */
 export function chatButtonText({ open, behind } = {}) {
-  return open && !behind ? '닫기' : '물어보기';
+  return open && !behind ? '닫기' : '관제탑';
 }
 
 /**
- * 버튼 위의 처음 한 번 말풍선("기록에게 물어보세요")을 보일지.
+ * 버튼 위의 처음 한 번 말풍선("관제탑에 물어보세요")을 보일지.
  * 우주 안에서, 별이 하나라도 있고(빈 우주에는 기록하기 말풍선이 뜬다), 챗봇 창이 닫혀 있고,
  * 아직 ✕로 끄거나 챗봇을 열어 본 적이 없을 때(dismissed)만.
  */
