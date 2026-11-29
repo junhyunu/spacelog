@@ -49,7 +49,6 @@ const NOTICE = '관제탑을 켜면 질문에 필요한 기록 내용이 OpenAI�
 // 챗봇 창의 안내 글(설정 탭 · 처음 켤 때 · 홈 탭)은 문장마다 줄을 바꾼다(좁은 창에서 문장이 줄 가운데서 이어지면 읽기 어렵다). 줄 배열 → sentences()
 const PRIVACY = ['파일과 기록은 내 PC에 있어요.', '관제탑을 켜면 질문에 필요한 내용과 관제탑이 읽어 둘 내용만 OpenAI로 보내져요.', '빼 둔 행성의 별은 읽지 않아요.'];
 const HISTORY_NOTE = ['행성을 빼도, 그 전에 같은 대화에서 나눈 내용은 이어 묻기에 쓰일 수 있어요.', '새 대화를 시작하면 쓰이지 않아요.'];
-const REREAD_HELP = ['답이 엉뚱하거나 예전 내용으로 답하면 눌러 보세요.', '관제탑이 모든 별을 새로 읽어요.'];
 const sentences = (lines) => lines.map(esc).join('<br>');
 
 let btn = null;
@@ -546,7 +545,8 @@ async function onConvClick(e) {
 
 /* ---------- 설정 탭 ---------- */
 // 배포된 서비스의 사용자가 보는 화면으로 쓴다: 키 상태 · 요청 수처럼 운영자가 볼 것은 두지 않는다.
-// 쓸 수 없을 때만 한 줄로 알리고(unavailableMessage), 다시 읽기는 평소에 누를 일이 없어 맨 아래에 까닭과 함께 둔다.
+// 쓸 수 없을 때만 한 줄로 알린다(unavailableMessage). "모든 별 다시 읽기"는 두지 않는다: 누를 때마다 모든 별을 OpenAI로 다시 보내
+// 비용이 들고, 별을 고치면 그 별만 저절로 다시 읽는다. 사용자가 할 수 있는 것은 실패한 별 [다시 시도]뿐이다(서버의 scope 'all'은 운영자용으로 남는다).
 function renderSettings(body) {
   setHead('설정');
   const s = settings ?? {};
@@ -566,9 +566,6 @@ function renderSettings(body) {
       : '') +
     '</section>' +
     `<section><div class="lbl">내 기록은 어디로 가나요</div><p class="cp-sub">${sentences(PRIVACY)}</p><p class="cp-sub">${sentences(HISTORY_NOTE)}</p></section>` +
-    '<section><div class="lbl">답이 이상한가요?</div>' +
-    `<p class="cp-sub">${sentences(REREAD_HELP)}</p>` +
-    '<div class="cp-idx"><button type="button" class="btn ghost sm" data-act="all">모든 별 다시 읽기</button></div></section>' +
     '</div>';
 
   body.querySelector('[data-act="switch"]').addEventListener('change', async (e) => {
@@ -612,15 +609,6 @@ function renderSettings(body) {
     if (open && view === 'settings') paintIndex(body);
   });
   body.querySelector('[data-act="retry"]')?.addEventListener('click', () => reindex('failed'));
-  body.querySelector('[data-act="all"]').addEventListener('click', async () => {
-    const yes = await ask({
-      title: '관제탑이 모든 별을 다시 읽을까요?',
-      desc: '읽어 둔 내용을 지우고 모든 별을 새로 읽어요. 다 읽을 때까지 답이 덜 정확할 수 있어요.',
-      confirmLabel: '다시 읽기',
-      confirmKind: 'yellow',
-    });
-    if (yes) reindex('all');
-  });
   if (s.index?.indexing) indexTimer = setTimeout(pollIndex, INDEX_POLL_MS);
 }
 
@@ -655,11 +643,11 @@ async function pollIndex() {
   else paintIndex(body);
 }
 
-async function reindex(scope) {
+async function reindex(scope = 'failed') {
   try {
     const r = await api.reindex(scope);
     if (settings) settings.index = r.index;
-    toast(scope === 'all' ? '모든 별을 다시 읽기 시작했어요' : '다시 읽기 시작했어요');
+    toast('다시 읽기 시작했어요');
   } catch (err) {
     if (err?.code !== 'offline') toast(errorMessage(err?.code === 'chat_off' ? 'chat_off' : 'rag_unavailable'));
   }
