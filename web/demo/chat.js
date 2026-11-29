@@ -150,7 +150,7 @@ function monthLinksAnswer(v) {
 function planetAnswer(v, planet, askedName) {
   if (!planet) return answer(`'${askedName}' 행성을 찾지 못했어요. 행성 이름을 확인해 주세요.`, [], true);
   if (v.excluded.has(planet.id)) {
-    return answer(`'${planet.name}' 행성은 챗봇이 읽지 않도록 빼 두셨어요. 설정에서 다시 넣으면 답할 수 있어요.`, [], true);
+    return answer(`'${planet.name}' 행성은 관제탑이 읽지 않도록 빼 두셨어요. 설정에서 다시 넣으면 답할 수 있어요.`, [], true);
   }
   const list = v.stars.filter((s) => s.planet_id === planet.id).sort(v.newest);
   if (!list.length) return answer(`'${planet.name}' 행성은 아직 비어 있어요.`, [], true);

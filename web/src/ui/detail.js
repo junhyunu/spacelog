@@ -292,7 +292,7 @@ function fileRow(att) {
   return (
     `<li class="arow">${extIcon(att, 'file-text')}<div class="am"><b>${esc(attName(att))}</b>` +
     `<small>${esc(meta.ext)} · ${meta.unknown ? `<span class="na">${esc(meta.size)}</span>` : esc(meta.size)}</small>` +
-    (chatReadsFile(att) ? '' : '<small class="chat-na">챗봇은 이 파일의 이름만 알아요</small>') +
+    (chatReadsFile(att) ? '' : '<small class="chat-na">관제탑은 이 파일의 이름만 알아요</small>') +
     '</div>' +
     `<div class="acts">${actButtons(att)}</div></li>`
   );

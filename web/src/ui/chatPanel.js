@@ -45,11 +45,11 @@ const POLL_MS = 30_000;
 const INDEX_POLL_MS = 2_000;
 const faceOf = (p) => planetFace(p);
 
-const NOTICE = '챗봇을 켜면 질문에 필요한 기록 내용이 OpenAI로 보내져요.';
+const NOTICE = '관제탑을 켜면 질문에 필요한 기록 내용이 OpenAI로 보내져요.';
 // 챗봇 창의 안내 글(설정 탭 · 처음 켤 때 · 홈 탭)은 문장마다 줄을 바꾼다(좁은 창에서 문장이 줄 가운데서 이어지면 읽기 어렵다). 줄 배열 → sentences()
-const PRIVACY = ['파일과 기록은 내 PC에 있어요.', '챗봇을 켜면 질문에 필요한 내용과 챗봇이 읽어 둘 내용만 OpenAI로 보내져요.', '빼 둔 행성의 별은 읽지 않아요.'];
+const PRIVACY = ['파일과 기록은 내 PC에 있어요.', '관제탑을 켜면 질문에 필요한 내용과 관제탑이 읽어 둘 내용만 OpenAI로 보내져요.', '빼 둔 행성의 별은 읽지 않아요.'];
 const HISTORY_NOTE = ['행성을 빼도, 그 전에 같은 대화에서 나눈 내용은 이어 묻기에 쓰일 수 있어요.', '새 대화를 시작하면 쓰이지 않아요.'];
-const REREAD_HELP = ['답이 엉뚱하거나 예전 내용으로 답하면 눌러 보세요.', '챗봇이 모든 별을 새로 읽어요.'];
+const REREAD_HELP = ['답이 엉뚱하거나 예전 내용으로 답하면 눌러 보세요.', '관제탑이 모든 별을 새로 읽어요.'];
 const sentences = (lines) => lines.map(esc).join('<br>');
 
 let btn = null;
@@ -72,7 +72,7 @@ const mode = () => (settings ? panelMode(settings) : 'unknown');
 
 /* ---------- 상태 ---------- */
 function blockReason() {
-  if (!settings) return '챗봇 상태를 확인하지 못했어요. 잠시 뒤에 다시 열어 주세요';
+  if (!settings) return '관제탑 상태를 확인하지 못했어요. 잠시 뒤에 다시 열어 주세요';
   if (!settings.enabled) return errorMessage('chat_off');
   return unavailableMessage({ rag: settings.rag, key: settings.key });
 }
@@ -81,7 +81,7 @@ async function loadSettings({ quiet = false } = {}) {
   try {
     settings = await api.chatSettings();
   } catch (err) {
-    if (!quiet && err?.code !== 'offline') toast('챗봇 설정을 불러오지 못했어요. 다시 열어 주세요');
+    if (!quiet && err?.code !== 'offline') toast('관제탑 설정을 불러오지 못했어요. 다시 열어 주세요');
     return false;
   }
   schedulePoll();
@@ -408,12 +408,12 @@ function planetChecks(excluded) {
 const checkedIds = (root) => [...root.querySelectorAll('.cp-planets input:checked')].map((i) => i.value);
 
 function renderConsent(body) {
-  setHead('챗봇 켜기');
+  setHead('관제탑 켜기');
   body.innerHTML =
     '<div class="cp-consent">' +
     `<p class="cp-lead">${esc(NOTICE)}</p>` +
-    `<p class="cp-sub">${sentences(['켜기를 누른 뒤에 기록을 읽기 시작해요.', '챗봇이 읽지 않을 행성은 체크해 두세요.'])}</p>` +
-    '<div class="lbl" id="cpExLbl">챗봇이 읽지 않을 행성</div>' +
+    `<p class="cp-sub">${sentences(['켜기를 누른 뒤에 기록을 읽기 시작해요.', '관제탑이 읽지 않을 행성은 체크해 두세요.'])}</p>` +
+    '<div class="lbl" id="cpExLbl">관제탑이 읽지 않을 행성</div>' +
     `<div role="group" aria-labelledby="cpExLbl">${planetChecks(settings?.excluded_planets)}</div>` +
     '<div class="row"><button type="button" class="btn ghost" data-act="cancel">취소</button><button type="button" class="btn yellow" data-act="on">켜기</button></div>' +
     '</div>';
@@ -426,7 +426,7 @@ function renderConsent(body) {
     try {
       settings = await api.saveChatSettings({ consented: true, enabled: true, excluded_planets: checkedIds(body) });
       schedulePoll();
-      toast('챗봇을 켰어요');
+      toast('관제탑을 켰어요');
       await loadConvs();
       if (open) {
         show('home');
@@ -436,7 +436,7 @@ function renderConsent(body) {
       if (err?.code === 'unknown_planet') {
         toast(UNKNOWN_PLANET);
         await store.reload().catch(() => {});
-      } else if (err?.code !== 'offline') toast('챗봇을 켜지 못했어요. 다시 눌러 주세요');
+      } else if (err?.code !== 'offline') toast('관제탑을 켜지 못했어요. 다시 눌러 주세요');
       if (open && view === 'consent') renderConsent(body);
     } finally {
       saving = false;
@@ -554,11 +554,11 @@ function renderSettings(body) {
   const failed = failedLine(s.index);
   body.innerHTML =
     '<div class="cp-set">' +
-    '<label class="cp-sw"><span class="t">챗봇 켜기</span><input type="checkbox" role="switch" data-act="switch"' +
+    '<label class="cp-sw"><span class="t">관제탑 켜기</span><input type="checkbox" role="switch" data-act="switch"' +
     `${s.enabled ? ' checked' : ''}><span class="knob" aria-hidden="true"></span></label>` +
-    '<section><div class="lbl" id="cpSetEx">챗봇이 읽지 않을 행성</div>' +
+    '<section><div class="lbl" id="cpSetEx">관제탑이 읽지 않을 행성</div>' +
     `<div role="group" aria-labelledby="cpSetEx" data-planets>${planetChecks(s.excluded_planets)}</div></section>` +
-    '<section><div class="lbl">챗봇이 읽은 기록</div>' +
+    '<section><div class="lbl">관제탑이 읽은 기록</div>' +
     (why ? `<p class="cp-line warn">${esc(why)}</p>` : '') +
     `<p class="cp-line" data-index>${esc(indexLine(s.index))}</p>` +
     (failed
@@ -578,7 +578,7 @@ function renderSettings(body) {
     try {
       settings = await api.saveChatSettings({ enabled: want });
       schedulePoll();
-      toast(want ? '챗봇을 켰어요' : '챗봇을 껐어요');
+      toast(want ? '관제탑을 켰어요' : '관제탑을 껐어요');
     } catch (err) {
       input.checked = !want;
       if (err?.code !== 'offline') toast('설정을 바꾸지 못했어요. 다시 눌러 주세요');
@@ -599,7 +599,7 @@ function renderSettings(body) {
     const ids = checkedIds(body);
     try {
       settings = await api.saveChatSettings({ excluded_planets: ids });
-      toast(input.checked ? '그 행성은 챗봇이 읽지 않아요' : '그 행성도 챗봇이 읽어요');
+      toast(input.checked ? '그 행성은 관제탑이 읽지 않아요' : '그 행성도 관제탑이 읽어요');
     } catch (err) {
       input.checked = !input.checked;
       if (err?.code === 'unknown_planet') {
@@ -614,7 +614,7 @@ function renderSettings(body) {
   body.querySelector('[data-act="retry"]')?.addEventListener('click', () => reindex('failed'));
   body.querySelector('[data-act="all"]').addEventListener('click', async () => {
     const yes = await ask({
-      title: '챗봇이 모든 별을 다시 읽을까요?',
+      title: '관제탑이 모든 별을 다시 읽을까요?',
       desc: '읽어 둔 내용을 지우고 모든 별을 새로 읽어요. 다 읽을 때까지 답이 덜 정확할 수 있어요.',
       confirmLabel: '다시 읽기',
       confirmKind: 'yellow',

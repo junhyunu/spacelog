@@ -45,10 +45,10 @@ export function indexLine(index, now = new Date()) {
   const total = Math.max(0, (Number(index.total) || 0) - (Number(index.skipped) || 0));
   const done = Number(index.done) || 0;
   if (index.indexing) return `읽는 중… ${num(done)} / ${num(total)}`;
-  if (total === 0) return '챗봇이 읽을 별이 아직 없어요';
+  if (total === 0) return '관제탑이 읽을 별이 아직 없어요';
   // 마지막으로 읽은 때는 알 때만 붙인다
   const at = Number.isNaN(Date.parse(index.last_indexed_at)) ? '' : ` · ${clock(index.last_indexed_at, now)}`;
-  return done >= total ? `챗봇이 별 ${num(total)}개를 모두 읽었어요${at}` : `챗봇이 별 ${num(total)}개 중 ${num(done)}개를 읽었어요${at}`;
+  return done >= total ? `관제탑이 별 ${num(total)}개를 모두 읽었어요${at}` : `관제탑이 별 ${num(total)}개 중 ${num(done)}개를 읽었어요${at}`;
 }
 
 /** 읽지 못한 별이 있으면 그 줄, 없으면 ''. */
@@ -73,7 +73,7 @@ export function sourceCardModel(source, planets = [], now = new Date()) {
 
 // 사용자가 고칠 수 없는 까닭(설치 안 됨 · 키 없음 · 포트 겹침 · 서버 꺼짐)은 까닭을 말하지 않고 이 한 줄만 보인다.
 // 화면은 배포된 서비스의 사용자 기준이다. 까닭은 GET /api/chat/settings 의 rag · key 로 본다(README "문제가 생기면")
-const UNAVAILABLE = '지금은 챗봇을 쓸 수 없어요. 잠시 뒤에 다시 해 주세요';
+const UNAVAILABLE = '지금은 관제탑을 쓸 수 없어요. 잠시 뒤에 다시 해 주세요';
 
 /**
  * 챗봇을 쓸 수 없는 이유(없으면 ''). status = { rag: { state, reason }, key }.
@@ -84,13 +84,13 @@ export function unavailableMessage(status) {
   const reason = status?.rag?.reason;
   if (state === 'ready') return status?.key === false ? UNAVAILABLE : '';
   if (state === 'missing') return UNAVAILABLE;
-  if (state === 'starting') return '챗봇을 준비하는 중이에요. 잠시 뒤에 다시 열어 주세요';
+  if (state === 'starting') return '관제탑을 준비하는 중이에요. 잠시 뒤에 다시 열어 주세요';
   if (state === 'crashed') {
     if (reason === 'port_in_use' || reason === 'too_many_restarts') return UNAVAILABLE;
-    return '챗봇을 다시 준비하는 중이에요. 잠시 뒤에 다시 열어 주세요'; // 저절로 다시 켜진다
+    return '관제탑을 다시 준비하는 중이에요. 잠시 뒤에 다시 열어 주세요'; // 저절로 다시 켜진다
   }
   if (state === 'off') return UNAVAILABLE;
-  return '챗봇 상태를 확인하지 못했어요. 잠시 뒤에 다시 열어 주세요';
+  return '관제탑 상태를 확인하지 못했어요. 잠시 뒤에 다시 열어 주세요';
 }
 
 /** 묻기를 눌러도 되는지. 한글 조합 중 · 다른 답을 만드는 중 · 꺼짐이면 안 된다. */
@@ -130,7 +130,7 @@ export function relativeTime(iso, now = new Date()) {
 }
 
 const ERRORS = {
-  rag_unavailable: '챗봇과 연결되지 않았어요. 잠시 뒤에 다시 물어 주세요',
+  rag_unavailable: '관제탑과 연결되지 않았어요. 잠시 뒤에 다시 물어 주세요',
   key_missing: UNAVAILABLE,
   openai_error: '답을 받지 못했어요. 잠시 뒤에 다시 물어 주세요',
   too_broad: '범위가 너무 넓어요. 기간이나 행성을 좁혀 주세요',
@@ -138,7 +138,7 @@ const ERRORS = {
   interrupted: '답을 끝내지 못했어요. 다시 물어 주세요',
   internal: '답을 만들지 못했어요. 다시 물어 주세요',
   busy: '앞의 답을 만드는 중이에요',
-  chat_off: '챗봇이 꺼져 있어요. 설정에서 켜 주세요',
+  chat_off: '관제탑이 꺼져 있어요. 설정에서 켜 주세요',
   invalid_question: '질문은 2,000자까지 쓸 수 있어요',
   not_found: '그 대화를 찾지 못했어요',
 };
