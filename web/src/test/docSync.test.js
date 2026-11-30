@@ -3,6 +3,7 @@
 // 2. api.js 의 모든 메서드 → 체험판 가짜 서버(web/demo/mockApi.js)에도 있다(새 기능은 체험판에도)
 // 3. DESIGN.md 맨 위 버전 = 15장 변경 이력의 마지막 버전
 // 4. package.json 의 모든 npm 스크립트 → CLAUDE.md 또는 README.md 에 적혀 있다
+// 5. 서비스 정책 문서(docs/service-policy.html · .md) = 데이터 파일(service-policy.data.mjs)로 만든 것, 근거가 있는 파일 · 줄을 가리킨다
 // 내용이 맞는지는 여기서 알 수 없다. 이 검사는 "빠뜨림"만 잡는다.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -68,6 +69,31 @@ describe('문서', () => {
     const rows = [...doc.matchAll(/^\| (v[\d.]+) \| (\d{4}-\d{2}-\d{2}) \|/gm)];
     const last = rows.at(-1);
     expect({ version: head[1], date: head[2] }).toEqual({ version: last[1], date: last[2] });
+  });
+
+  test('서비스 정책 문서(html · md)가 데이터 파일로 만든 것과 같다', async () => {
+    const { buildPolicy } = await import('../../../scripts/build-policy.mjs');
+    const { html, md } = await buildPolicy();
+    const lf = (s) => s.replace(/\r\n/g, '\n');
+    const hint = 'docs/service-policy.data.mjs 를 고친 뒤 npm run build:policy 를 돌린다(html · md 를 손으로 고치지 않는다)';
+    expect(lf(read('docs/service-policy.html')) === lf(html), hint).toBe(true);
+    expect(lf(read('docs/service-policy.md')) === lf(md), hint).toBe(true);
+  });
+
+  test('서비스 정책 문서의 근거(파일:줄)가 저장소에 있는 파일 · 줄을 가리킨다', async () => {
+    const { TOPICS } = await import('../../../docs/service-policy.data.mjs');
+    const bad = [];
+    for (const qa of TOPICS.flatMap((t) => t.qas)) {
+      for (const s of qa.src) {
+        const m = /^(.+):(\d+)(?:-(\d+))?$/.exec(s);
+        const file = m && path.join(ROOT, m[1]);
+        if (!m || !fs.existsSync(file)) { bad.push(s); continue; }
+        const n = fs.readFileSync(file, 'utf8').split('\n').length;
+        const a = +m[2], b = +(m[3] ?? m[2]);
+        if (a < 1 || b < a || b > n) bad.push(s);
+      }
+    }
+    expect(bad, `없는 파일 · 줄을 가리키는 근거: ${bad.join(', ')}`).toEqual([]);
   });
 
   test('package.json 의 모든 npm 스크립트가 CLAUDE.md 또는 README.md 에 적혀 있다', () => {

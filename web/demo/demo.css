@@ -27,8 +27,7 @@
   body.hside-open #hSide{top:var(--demo-bar)}
 }
 
-/* ---------- 토스트 ---------- */
-#toast{top:calc(18px + var(--demo-bar) + env(safe-area-inset-top,0px))}
+/* 토스트는 화면 아래에 뜨므로(app.css #toast) 체험판 띠만큼 내릴 것이 없다 */
 
 /* ---------- 우주: 위쪽 막대(#period) · 왼쪽 패널(#left) · 손잡이(#topHandle) · 패널이 올라오는 끝(--tuck-top) ---------- */
 #period{top:calc(var(--edge) + var(--demo-bar) + env(safe-area-inset-top,0px))}

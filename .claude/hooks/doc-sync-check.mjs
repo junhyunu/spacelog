@@ -37,6 +37,12 @@ const RULES = [
     docs: ['README.md'],
     what: '데이터 저장 방식이 바뀌었어요 → 데이터 폴더 · 백업 설명이 바뀌었으면 README',
   },
+  {
+    // 정책(한도 · 기간 · 보내는 것 · 미정 사항)이 들어 있는 곳
+    when: (p) => /^(server\/.*\.js|rag\/.*|web\/src\/ui\/\w+Logic\.js|web\/src\/api\.js|docs\/launch-notes\.md)$/.test(p),
+    docs: ['docs/service-policy.data.mjs'],
+    what: '정책이 들어 있는 파일이 바뀌었어요 → 한도 · 기간 · 동작 · 미정 사항이 바뀌었거나 근거 줄이 밀렸으면 docs/service-policy.data.mjs(카드 · 근거 줄 범위 · 기준 커밋 · 바뀐 것 한 줄)를 고치고 npm run build:policy',
+  },
 ];
 
 function git(args, cwd) {

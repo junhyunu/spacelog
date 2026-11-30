@@ -56,10 +56,11 @@
 #remind .rm-done[hidden]{display:none}
 #remind .rm-done h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:34px;line-height:1.15;color:var(--white)}
 #remind .rm-done p{margin:0 0 6px;color:#b9b3e6}
-#remind .rm-toast{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 32px);box-sizing:border-box;background:var(--ink);color:var(--white);border:2px solid #3b3270;border-radius:var(--r-pill);padding:9px 18px;font-weight:700;font-size:14px}
+/* 알림: 앱의 토스트(#toast, app.css)와 같은 노랑 카드 · 같은 자리(아래 가운데). 앱 토스트는 이 화면이 열린 동안 숨으므로 화면 안에 따로 둔다 */
+#remind .rm-toast{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4;display:flex;gap:14px;align-items:center;max-width:min(560px,calc(100vw - 2 * var(--edge)));box-sizing:border-box;background:var(--yellow);color:var(--ink);border:var(--line) solid var(--ink);border-radius:var(--r-card);box-shadow:var(--drop-card);padding:9px 16px;font-weight:700;font-size:14px;line-height:1.45}
 #remind .rm-toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#remind .rm-toast button{all:unset;flex:none;cursor:pointer;color:var(--yellow);font-weight:900;text-decoration:underline;text-underline-offset:3px}
-#remind .rm-toast button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#remind .rm-toast button{all:unset;flex:none;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;color:var(--ink);font-weight:900;text-decoration:underline;text-underline-offset:3px}
+#remind .rm-toast button:focus-visible{outline:var(--ring) solid var(--sky);outline-offset:2px;border-radius:4px}
 #remind .rm-toast[hidden]{display:none}
 
 /* 홈: 블랙홀 버튼 아래 안내문 자리(잠든 별이 있을 때만). 블랙홀 고리 아래 끝에서 14px 남짓 띄운다 */
@@ -162,5 +163,5 @@ body:has(#remindDive) #toast,body:has(#remind:not([hidden])) #toast{visibility:h
   #remind .rm-help{font-size:11.5px}
   #remind .rm-done{top:260px}
   #remind .rm-done h3{font-size:27px}
-  #remind .rm-toast{bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:13px}
+  #remind .rm-toast{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 }

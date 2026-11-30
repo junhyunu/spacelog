@@ -7,7 +7,7 @@ export const REMIND_OPTIONS = Object.freeze([
   { days: 0, label: '끄기' },
 ]);
 export const REMIND_BATCH = 20; // 잠든 별 화면이 한 번에 받는 수(다 정리하면 다음 20개)
-export const UNDO_MS = 5000; // 되돌리기 알림이 떠 있는 시간(지우기는 이 뒤에 실제로 지운다)
+export const UNDO_MS = 7000; // 되돌리기 알림이 떠 있는 시간(지우기는 이 뒤에 실제로 지운다)
 export const KEPT_INLINE_MAX = 5; // 설정 창에 바로 펼치는 알림 끈 별 수(넘으면 최근 3개 + 전체 보기)
 export const KEPT_PREVIEW = 3;
 export const SIZE_CAP = 20; // 블랙홀이 더 커지지 않는 잠든 별 수

@@ -1,4 +1,4 @@
-// 휴지통 창(#trashWin). 홈 행성 목록 맨 아래 "휴지통"(#hsTrash)과 우주 왼쪽 패널 맨 아래 "휴지통"(#wTrash)이 같은 창을 연다.
+// 휴지통 창(#trashWin). 행성 목록 위 도구 줄의 휴지통 버튼(홈 #hsTrash · 우주 #wTrash)이 같은 창을 연다. 버튼은 아이콘 + 개수(비면 흐린 아이콘만).
 // 지운 별은 30일 동안 여기 있다가 저절로 영구 삭제된다(server/trash.js). 휴지통의 별은 다른 목록 · 우주 · 블랙홀 · 관제탑에 없다.
 //   줄: 제목 + "원래 '행성' · N일 뒤 사라져요" + [되살리기]. 줄을 누르면 그 자리에서 읽기 전용으로 펼친다(메모 · 첨부 이름 + "영구 삭제").
 //   "여러 개 고르기"(2개 이상일 때): 체크칸 → 아래 바 [되살리기] [영구 삭제]. 맨 아래 "휴지통 비우기".
@@ -23,7 +23,7 @@ const same = (a, b) => String(a) === String(b);
 const planetOf = (star) => (store.state.planets ?? []).find((p) => same(p.id, star.planet_id));
 const num = (n) => (Number(n) || 0).toLocaleString('ko-KR');
 
-/* ---------- 홈 · 우주의 "휴지통" 줄 ---------- */
+/* ---------- 홈 · 우주 도구 줄의 휴지통 버튼 ---------- */
 function paintButtons() {
   const n = Number(store.state.summary?.trash) || 0;
   for (const id of ['hsTrash', 'wTrash']) {
