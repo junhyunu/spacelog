@@ -1,6 +1,5 @@
 import crypto from 'node:crypto';
-import { recordRemovals } from './rag/sync.js';
-import { attachmentsByStar } from './stars.js';
+import { parkTrashedStars, trashStars } from './trash.js';
 
 export const DECOS = ['town', 'crystal', 'forest', 'rock', 'ice', 'volcano', 'mushroom', 'cactus', 'flower', 'cloud'];
 export const COLOR_COUNT = 16;
@@ -111,8 +110,8 @@ function selectPlanets(db, { from, to, id } = {}) {
     params.to = to;
   }
   const inPeriod = cond.length
-    ? `(SELECT COUNT(*) FROM stars s WHERE s.planet_id = p.id AND ${cond.join(' AND ')})`
-    : '(SELECT COUNT(*) FROM stars s WHERE s.planet_id = p.id)';
+    ? `(SELECT COUNT(*) FROM stars s WHERE s.planet_id = p.id AND s.deleted_at IS NULL AND ${cond.join(' AND ')})`
+    : '(SELECT COUNT(*) FROM stars s WHERE s.planet_id = p.id AND s.deleted_at IS NULL)';
   let where = '';
   if (id !== undefined) {
     where = 'WHERE p.id = @id';
@@ -122,7 +121,7 @@ function selectPlanets(db, { from, to, id } = {}) {
     .prepare(
       `SELECT p.*,
               ${inPeriod} AS count_in_period,
-              (SELECT COUNT(*) FROM stars s WHERE s.planet_id = p.id) AS count_total
+              (SELECT COUNT(*) FROM stars s WHERE s.planet_id = p.id AND s.deleted_at IS NULL) AS count_total
          FROM planets p ${where}
         ORDER BY p.slot`,
     )
@@ -166,10 +165,11 @@ export function createPlanet(db, { name, description = '', color_index, deco, ri
   return getPlanet(db, run.immediate());
 }
 
-// 별을 into 로 옮기고 원본 행성을 지운다. 옮긴 별 id 들을 돌려준다.
+// 별을 into 로 옮기고 원본 행성을 지운다. 옮긴(살아 있는) 별 id 들을 돌려준다.
+// 휴지통의 별도 함께 into 로 간다: 되살리면 합친 행성으로 돌아온다.
 function moveStarsAndDelete(db, id, into) {
   return db.transaction(() => {
-    const ids = db.prepare('SELECT id FROM stars WHERE planet_id = ?').all(id).map((r) => r.id);
+    const ids = db.prepare('SELECT id FROM stars WHERE planet_id = ? AND deleted_at IS NULL').all(id).map((r) => r.id);
     db.prepare('UPDATE stars SET planet_id = ? WHERE planet_id = ?').run(into, id);
     db.prepare('DELETE FROM planets WHERE id = ?').run(id);
     return ids;
@@ -260,34 +260,24 @@ export function registerPlanets(app) {
       }
 
       if (mode === 'delete') {
+        // 별은 휴지통으로 옮긴다(server/trash.js). deleted_from 에 이 행성 이름이 남고, 별은 미분류에 맡겨 둔다
+        // (행성이 사라지므로). 되살리면 미분류로 돌아온다. 보관함 파일은 영구 삭제할 때 지운다.
         const inFlight = app.ragSync?.inFlight?.() ?? null;
-        const removed = db.transaction(() => {
-          const rows = db.prepare('SELECT * FROM stars WHERE planet_id = ?').all(id);
-          // 첨부 행은 별과 함께 지워지므로 먼저 한 번에 읽어 둔다.
-          const atts = attachmentsByStar(db, rows.map((r) => r.id));
-          for (const row of rows) row.attachments = atts.get(row.id);
-          // 챗봇 색인에서 지울 목록도 같은 트랜잭션에서(rag_status 행이 함께 지워지기 전에) 적는다.
-          recordRemovals(db, rows.map((r) => r.id), inFlight);
-          db.prepare('DELETE FROM stars WHERE planet_id = ?').run(id);
+        const gone = db.transaction(() => {
+          const ids = db.prepare('SELECT id FROM stars WHERE planet_id = ? AND deleted_at IS NULL').all(id).map((r) => r.id);
+          const trashed = trashStars(db, ids, { inFlight });
+          parkTrashedStars(db, id);
           db.prepare('DELETE FROM planets WHERE id = ?').run(id);
-          return rows;
+          return trashed;
         })();
-        app.ragSync?.markStars(removed.map((s) => s.id), 'planet_delete');
-        // DB 가 확정된 뒤에 파일을 지운다. 파일 정리가 실패해도 삭제는 이미 끝난 것이다.
-        for (const star of removed) {
-          try {
-            await app.removeStarFiles(star);
-          } catch (err) {
-            // logger: false 라 app.log 는 아무것도 남기지 않는다.
-            console.error(`removeStarFiles failed for star ${star.id}`, err);
-          }
-        }
+        if (gone.length) app.ragSync?.markStars(gone, 'planet_delete');
         return reply.code(204).send();
       }
 
       const deleted = db.transaction(() => {
-        const { c } = db.prepare('SELECT COUNT(*) AS c FROM stars WHERE planet_id = ?').get(id);
+        const { c } = db.prepare('SELECT COUNT(*) AS c FROM stars WHERE planet_id = ? AND deleted_at IS NULL').get(id);
         if (c > 0) return false;
+        parkTrashedStars(db, id); // 휴지통에만 남은 별은 미분류에 맡긴다
         db.prepare('DELETE FROM planets WHERE id = ?').run(id);
         return true;
       })();

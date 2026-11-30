@@ -80,7 +80,7 @@ async function request(method, path, body, { signal } = {}) {
 export const api = {
   health: () => request('GET', '/health'),
 
-  /** range = { from, to } (ISO). 없으면 전체. → { in_period, total, planets } */
+  /** range = { from, to } (ISO). 없으면 전체. → { in_period, total, planets, trash } (trash = 휴지통의 별 수) */
   summary: (range) => request('GET', `/summary${qs({ from: range?.from, to: range?.to })}`),
   planets: (range) => request('GET', `/planets${qs({ from: range?.from, to: range?.to })}`),
   nextLook: () => request('GET', '/planets/next-look'),
@@ -102,8 +102,20 @@ export const api = {
   patchStar: (starId, patch) => request('PATCH', `/stars/${id(starId)}`, patch),
   /** 별 여러 개를 한 행성으로. → { moved } */
   moveStars: (ids, planetId) => request('POST', '/stars/move', { ids, planet_id: planetId }),
+  /** 별 여러 개를 휴지통으로. → { deleted }(옮긴 수) */
   deleteStars: (ids) => request('POST', '/stars/delete', { ids }),
+  /** 별 하나를 휴지통으로(204). 없거나 이미 휴지통이면 404 */
   deleteStar: (starId) => request('DELETE', `/stars/${id(starId)}`),
+
+  /* ---------- 휴지통(30일 뒤 저절로 영구 삭제) ---------- */
+  /** → { days, stars }: 최근에 지운 순. 별마다 deleted_at · deleted_from(원래 행성 이름) · purge_at */
+  trash: () => request('GET', '/trash'),
+  /** → { restored, unsorted }: unsorted = 원래 행성이 없어 미분류로 돌아간 수 */
+  restoreTrash: (ids) => request('POST', '/trash/restore', { ids }),
+  /** 영구 삭제(보관함 사본까지). → { purged } */
+  purgeTrash: (ids) => request('POST', '/trash/purge', { ids }),
+  /** 휴지통 비우기. → { purged } */
+  emptyTrash: () => request('POST', '/trash/empty'),
   /** 봤음(상세를 열거나 챗봇 출처를 누름). 잠든 별 화면의 "나중에 다시"도 이것이다. → { id, seen_at } */
   seenStar: (starId) => request('POST', `/stars/${id(starId)}/seen`),
 

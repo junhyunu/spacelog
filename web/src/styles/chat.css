@@ -113,7 +113,7 @@ body:has(#left.drawer) #chatBtn{visibility:hidden}
 .cvb{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:8px 10px;background:var(--white);border:var(--line-row) solid var(--row-line);border-radius:var(--r-item);font:600 14px var(--f-body);color:var(--ink);cursor:pointer;text-align:left}
 @media (hover:hover){.cvb:hover{background:var(--hover)}}
 .cvb .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cvb .d{flex:none;font:500 11.5px var(--f-mono);color:var(--mute);font-variant-numeric:tabular-nums}
+.cvb .d{flex:none;font:500 11.5px var(--f-body);color:var(--mute);font-variant-numeric:tabular-nums}
 .cvb .dot{width:10px;height:10px;border-radius:50%;background:var(--chat-red);border:2px solid var(--ink);flex:none}
 .cv .del{width:36px;height:36px;flex:none}
 
@@ -163,7 +163,7 @@ button.src{cursor:pointer}
 .src .t{min-width:0;padding-block:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--mute);text-decoration-thickness:1.5px;text-underline-offset:3px}
 @media (hover:hover){button.src:hover .t{text-decoration-color:var(--ink)}}
 @media (hover:hover){button.src:hover{background:var(--hover)}}
-.src small{flex:none;font:500 11px var(--f-mono);color:var(--mute);font-variant-numeric:tabular-nums}
+.src small{flex:none;font:500 11px var(--f-body);color:var(--mute);font-variant-numeric:tabular-nums}
 .src.gone{color:var(--mute);cursor:default}
 .src.gone .t{text-decoration:none}
 .src.gone .pdot{opacity:.5}

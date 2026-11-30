@@ -1,0 +1,50 @@
+/* 휴지통: 행성 목록 맨 아래 "휴지통" 줄(#hsTrash 홈 · #wTrash 우주)과 휴지통 창(#trashWin, trash.js).
+   창의 틀(어두운 뒤 · 가운데 카드 · 머리)은 .authdlg(account.css)를 같이 쓴다. 값은 tokens.css의 토큰만 쓴다. */
+
+/* ---------- 목록 맨 아래 "휴지통" 줄 ----------
+   행성 줄과 같은 높이 · 글자, 위에 점선 구분. 목록이 길어도 스크롤 밖에 고정된다(목록 칸만 스크롤). */
+.trash-row{flex:none;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;box-sizing:border-box;margin-top:var(--gap-1);font:600 14px var(--f-body);color:var(--ink);background:transparent;border:0;border-top:1.5px dashed var(--row-line);border-radius:0;padding:10px 12px 4px 8px;cursor:pointer;text-align:left;white-space:nowrap}
+.trash-row .dot{width:22px;height:22px;flex:none;display:grid;place-items:center}
+.trash-row .t{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.trash-row .n{margin-left:auto;font-weight:800;font-size:13px;background:var(--ink);color:var(--yellow);border-radius:var(--r-pill);padding:1px 8px;font-variant-numeric:tabular-nums}
+.trash-row.zero{color:var(--mute)}
+.trash-row.zero .n{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 2px var(--mute)}
+.trash-row:focus-visible{outline:var(--ring) solid var(--sky);outline-offset:2px;border-radius:var(--r-item)}
+@media (hover:hover){.trash-row:hover{background:var(--hover);border-radius:var(--r-item)}}
+#side .sd-planets .trash-row{width:calc(100% - var(--dock-sbw,0px));margin-bottom:var(--gap-2)}
+
+/* ---------- 휴지통 창 ---------- */
+#trashWin .card{width:min(480px,100%);max-height:min(640px,100%)}
+#trashWin .tb-help{margin:-4px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}
+#trashWin .tb-empty{margin:0;padding:var(--gap-5) 0;display:flex;flex-direction:column;align-items:center;gap:var(--gap-2);font-weight:700;color:var(--mute);text-align:center}
+#trashWin .tb-tools{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-2);font-size:13px;font-weight:700;color:var(--mute)}
+#trashWin .tb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--gap-2);overflow-y:auto;min-height:0}
+#trashWin .tb-row{border:var(--line-row) solid var(--row-line);border-radius:var(--r-item);background:var(--white)}
+#trashWin .tb-row.open{border-color:var(--ink)}
+#trashWin .tb-line{display:flex;align-items:center;gap:var(--gap-2);padding-right:var(--gap-2)}
+#trashWin .tb-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;border:0;background:transparent;border-radius:var(--r-item);font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+#trashWin .tb-main .dot{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);flex:none;box-sizing:border-box}
+#trashWin .tb-main .tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+#trashWin .tb-main .tt{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#trashWin .tb-main small{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#trashWin .tb-main:focus-visible{outline:var(--ring) solid var(--sky);outline-offset:-3px}
+@media (hover:hover){#trashWin .tb-main:hover{background:var(--hover)}}
+#trashWin .tb-line .btn{flex:none}
+#trashWin .tb-peek{display:flex;flex-direction:column;gap:var(--gap-2);padding:0 12px 10px 38px}
+#trashWin .tb-body{margin:0;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
+#trashWin .tb-body.none{color:var(--mute)}
+#trashWin .tb-atts{margin:0;display:flex;gap:var(--gap-1);align-items:flex-start;font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+#trashWin .tb-atts .i{flex:none;margin-top:2px}
+/* 고르는 중: 줄 전체가 체크칸 */
+#trashWin .tb-row.pick .cb{width:20px;height:20px;flex:none;border:2px solid var(--ink);border-radius:6px;background:var(--white);box-sizing:border-box}
+#trashWin .tb-row.pick.on{background:color-mix(in srgb,var(--yellow) 22%,var(--white));border-color:var(--ink)}
+#trashWin .tb-row.pick.on .cb{background:var(--ink);box-shadow:inset 0 0 0 3px var(--white)}
+#trashWin .tb-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-2);flex-wrap:wrap;padding-top:var(--gap-2);border-top:1.5px dashed var(--row-line);font-size:13px;font-weight:700}
+#trashWin .tb-bar .acts{display:flex;gap:var(--gap-2)}
+#trashWin .tb-del{background:var(--white);color:var(--danger-text)}
+#trashWin .tb-emptyall{align-self:center}
+
+@media (max-width:760px){
+  #trashWin{padding:12px}
+  #trashWin .card{max-height:100%}
+}

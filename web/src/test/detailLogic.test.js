@@ -8,7 +8,6 @@ import {
   contentLabel,
   createMemoLedger,
   createMemoSaver,
-  deleteCopy,
   fileMeta,
   fitsKeepalive,
   flushDirty,
@@ -122,29 +121,6 @@ describe('actionsFor (attachment)', () => {
   test('unknown: none', () => {
     expect(actionsFor({ kind: 'text' })).toEqual({ open: null, reveal: false });
     expect(actionsFor(null)).toEqual({ open: null, reveal: false });
-  });
-});
-
-describe('deleteCopy', () => {
-  test('file and image attachments are counted', () => {
-    const star = {
-      title: '과제',
-      attachments: [{ kind: 'file' }, { kind: 'image' }, { kind: 'link' }],
-    };
-    expect(deleteCopy(star)).toEqual({
-      title: "별 '과제'을(를) 지울까요?",
-      desc: '기록과 첨부 파일 2개의 보관함 복사본이 함께 지워져요. 되돌릴 수 없어요.',
-      confirmLabel: '지우기',
-      confirmKind: 'pink',
-    });
-  });
-  test('no file attachments → only the record', () => {
-    expect(deleteCopy({ title: '메모', attachments: [] }).desc).toBe('기록이 지워져요. 되돌릴 수 없어요.');
-    expect(deleteCopy({ title: '링크', attachments: [{ kind: 'link' }] }).desc).toBe('기록이 지워져요. 되돌릴 수 없어요.');
-    expect(deleteCopy({ title: '옛 별' }).desc).toBe('기록이 지워져요. 되돌릴 수 없어요.');
-  });
-  test('empty title', () => {
-    expect(deleteCopy({ title: '' }).title).toBe("별 '제목 없음'을(를) 지울까요?");
   });
 });
 

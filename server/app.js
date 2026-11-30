@@ -11,6 +11,7 @@ import { registerChat } from './rag/chat.js';
 import { createSync } from './rag/sync.js';
 import { registerRemind } from './remind.js';
 import { registerStars } from './stars.js';
+import { registerTrash } from './trash.js';
 import { sweepVault } from './vault.js';
 
 export const DEFAULT_PORT = 4747;
@@ -34,6 +35,8 @@ export function buildApp({
   chat: chatOptions = {},
   // 잠든 별 블랙홀 옵션(테스트가 가짜 시계 now 를 넣는다). server/remind.js 참고.
   remind: remindOptions = {},
+  // 휴지통 옵션(테스트가 가짜 시계 now 를 넣는다). server/trash.js 참고.
+  trash: trashOptions = {},
 } = {}) {
   if (!dataDir) throw new Error('buildApp: dataDir is required');
 
@@ -117,6 +120,8 @@ export function buildApp({
   registerCharacter(app);
   registerChat(app, chatOptions);
   registerRemind(app, remindOptions);
+  // removeStarFiles(files.js)를 쓰므로 registerFiles 뒤에 둔다.
+  registerTrash(app, trashOptions);
 
   return app;
 }

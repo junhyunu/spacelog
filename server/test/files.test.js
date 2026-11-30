@@ -107,6 +107,11 @@ function call(method, url, target = app) {
   return target.inject({ method, url, headers: HOST });
 }
 
+// 휴지통 요청(본문이 있는 POST)
+function trash(action, ids) {
+  return app.inject({ method: 'POST', url: `/api/trash/${action}`, headers: { ...HOST, 'content-type': 'application/json' }, payload: ids ? { ids } : {} });
+}
+
 const dbRow = (id, target = app) => target.db.prepare('SELECT * FROM stars WHERE id = ?').get(id);
 const attRow = (id, target = app) => target.db.prepare('SELECT * FROM attachments WHERE id = ?').get(id);
 const starCount = (target = app) => target.db.prepare('SELECT COUNT(*) AS c FROM stars').get().c;
@@ -449,6 +454,7 @@ test('vault copy deleted from disk → file/open/reveal 404 file_missing', async
   // 별 자체는 그대로 있고, 지울 수도 있다.
   expect((await call('GET', `/api/stars/${starId}`)).statusCode).toBe(200);
   expect((await call('DELETE', `/api/stars/${starId}`)).statusCode).toBe(204);
+  expect((await trash('purge', [starId])).json()).toEqual({ purged: 1 });
   expect(dbRow(starId)).toBeUndefined();
 });
 
@@ -546,19 +552,38 @@ test('delete star removes vault copy and thumb; still 204 when copy already gone
   expect(vaultFiles()).toHaveLength(3);
   expect(thumbFiles()).toEqual([`${img.id}.webp`]);
 
+  // 휴지통으로 옮기면 파일은 그대로, 영구 삭제하면 사본과 축소본이 지워진다
   expect((await call('DELETE', `/api/stars/${img.star_id}`)).statusCode).toBe(204);
+  expect(vaultFiles()).toHaveLength(3);
+  expect(thumbFiles()).toEqual([`${img.id}.webp`]);
+  expect((await trash('purge', [img.star_id])).json()).toEqual({ purged: 1 });
   expect(vaultFiles()).toEqual([`${pdf.id}.pdf`, `${keep.id}.txt`].sort());
   expect(thumbFiles()).toEqual([]);
 
   fs.unlinkSync(path.join(dataDir, 'vault', `${pdf.id}.pdf`));
   expect((await call('DELETE', `/api/stars/${pdf.star_id}`)).statusCode).toBe(204);
+  expect((await trash('empty')).json()).toEqual({ purged: 1 });
   expect(dbRow(pdf.star_id)).toBeUndefined();
   expect(vaultFiles()).toEqual([`${keep.id}.txt`]);
 
-  // 지운 파일은 다시 담을 수 있다.
+  // 영구 삭제한 파일은 다시 담을 수 있다.
   const again = await uploadOk([file('a.png', buf, 'image/png')]);
   expect(again.skipped).toEqual([]);
   expect(again.created).toHaveLength(1);
+});
+
+test('a file whose star is in the trash is skipped as in_trash (not duplicate); a live copy stays duplicate', async () => {
+  const { created } = await uploadOk([file('a.txt', 'same content'), file('b.txt', 'other content')]);
+  expect((await call('DELETE', `/api/stars/${created[0].star_id}`)).statusCode).toBe(204);
+  // 이름이 달라도 내용이 같으면 같은 파일이다
+  const res = await upload([file('renamed.txt', 'same content'), file('b-copy.txt', 'other content'), file('new.txt', 'new')]);
+  expect(res.statusCode, res.body).toBe(201);
+  const body = res.json();
+  const skipped = Object.fromEntries(body.skipped.map((x) => [x.file_name, x.reason]));
+  expect(skipped).toEqual({ 'renamed.txt': 'in_trash', 'b-copy.txt': 'duplicate' });
+  // 되살리면 그 별로 돌아오고, 영구 삭제하면 다시 넣을 수 있다
+  expect((await trash('restore', [created[0].star_id])).json()).toEqual({ restored: 1, unsorted: 0 });
+  expect((await call('GET', `/api/stars/${created[0].star_id}`)).statusCode).toBe(200);
 });
 
 test('deleting a planet with stars=delete removes their vault copies and thumbs', async () => {
@@ -571,6 +596,9 @@ test('deleting a planet with stars=delete removes their vault copies and thumbs'
 
   const res = await call('DELETE', `/api/planets/${planet.id}?stars=delete`);
   expect(res.statusCode, res.body).toBe(204);
+  expect(vaultFiles()).toHaveLength(3); // 별은 휴지통으로: 파일은 아직 그대로
+  for (const star of gone.created) expect(dbRow(star.star_id).deleted_at).toEqual(expect.any(String));
+  expect((await trash('empty')).json()).toEqual({ purged: 2 });
   expect(vaultFiles()).toEqual([`${kept.created[0].id}.txt`]);
   expect(thumbFiles()).toEqual([]);
   for (const star of gone.created) expect(dbRow(star.star_id)).toBeUndefined();
@@ -1004,7 +1032,7 @@ test('image star only when both the MIME type and the extension say raster image
 
 // ---- 정리 실패 기록 ----
 
-test('a failing vault cleanup is logged with the star id and the delete still succeeds', async () => {
+test('a failing vault cleanup is logged with the star id and the purge still succeeds', async () => {
   const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
   const other = createPlanet(app.db, { name: '지울 행성' });
   const one = (await uploadOk([file('a.txt', 'aaa')])).created[0];
@@ -1012,12 +1040,15 @@ test('a failing vault cleanup is logged with the star id and the delete still su
   app.removeStarFiles = async () => { throw new Error('disk says no'); };
 
   expect((await call('DELETE', `/api/stars/${one.star_id}`)).statusCode).toBe(204);
+  expect(errors).toHaveBeenCalledTimes(0); // 휴지통으로 옮길 때는 파일을 건드리지 않는다
+  expect((await trash('purge', [one.star_id])).json()).toEqual({ purged: 1 });
   expect(dbRow(one.star_id)).toBeUndefined();
   expect(errors).toHaveBeenCalledTimes(1);
   expect(String(errors.mock.calls[0][0])).toContain(one.star_id);
   expect(errors.mock.calls[0][1]).toBeInstanceOf(Error);
 
   expect((await call('DELETE', `/api/planets/${other.id}?stars=delete`)).statusCode).toBe(204);
+  expect((await trash('empty')).json()).toEqual({ purged: 2 });
   expect(errors).toHaveBeenCalledTimes(3);
   const logged = errors.mock.calls.slice(1).map((c) => String(c[0])).join('\n');
   for (const star of two) expect(logged).toContain(star.star_id);

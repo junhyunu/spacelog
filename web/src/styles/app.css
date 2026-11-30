@@ -81,7 +81,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--space);color:var
 #panel .eyebrow{font-family:var(--f-body);font-weight:800;font-size:12px;color:var(--violet-text);letter-spacing:.06em}
 .recs{display:flex;flex-direction:column;gap:7px}
 .rec{display:flex;gap:10px;align-items:center;text-align:left;font:600 14px var(--f-body);color:var(--ink);background:var(--white);border:var(--line-row) solid var(--row-line);border-radius:12px;padding:8px 10px;cursor:pointer}
-.rec .d{margin-left:auto;font:500 11.5px var(--f-mono);color:var(--mute);flex:none;font-variant-numeric:tabular-nums}
+.rec .d{margin-left:auto;font:500 11.5px var(--f-body);color:var(--mute);flex:none;font-variant-numeric:tabular-nums}
 .rec .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rec .clip{flex:none;display:inline-flex;align-items:center;gap:2px;font:600 11.5px var(--f-mono);color:var(--mute);font-variant-numeric:tabular-nums}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -96,6 +96,10 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--space);color:var
 
 /* 토스트: 짧으면 한 줄, 길면 가운데 맞춰 3줄까지 줄을 바꾼다 */
 #toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:9px 16px;font-weight:700;font-size:14px;line-height:1.45;background:var(--yellow);pointer-events:none;text-align:center;width:max-content;max-width:min(560px,92vw);box-sizing:border-box}
+/* 버튼이 붙은 토스트(휴지통으로 옮긴 뒤 "되돌리기", toast.js의 action): 버튼만큼 누를 수 있게 하고 글 오른쪽에 둔다 */
+#toast:not([hidden]):has(.tact){display:flex;align-items:center;gap:14px;pointer-events:auto;text-align:left}
+#toast .tact{all:unset;flex:none;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;font-weight:900;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#toast .tact:focus-visible{outline:var(--ring) solid var(--sky);outline-offset:2px;border-radius:4px}
 #toast span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 
 /* layers */
@@ -242,7 +246,8 @@ body:has(#side:not([hidden])) #period{--left-w:280px}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13px}
 .meta dt{color:var(--mute)}
 .meta dd{margin:0;font-weight:600}
-.meta dd.mono{font-family:var(--f-mono);font-weight:500;font-variant-numeric:tabular-nums}
+/* 날짜 줄("2026-11-26 · 오늘")은 한글이 섞여 본문 서체 + 고정폭 숫자로 쓴다(mono에는 한글이 없어 "오늘" · "일 전" 사이가 벌어진다) */
+.meta dd.mono{font-family:var(--f-body);font-weight:500;font-variant-numeric:tabular-nums}
 #memo{width:100%;box-sizing:border-box;border:var(--line) solid var(--ink);border-radius:10px;padding:8px 10px;font:500 14px/1.55 var(--f-body);resize:vertical;background:var(--white);color:var(--ink);margin-top:-6px}
 #memo:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .st{font-size:11.5px;color:var(--mute);margin-top:-8px}

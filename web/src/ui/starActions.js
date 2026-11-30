@@ -1,11 +1,12 @@
-// 별 옮기기 · 지우기: 확인 창 → 서버 → 토스트 → 다시 받기. 우주의 행성 패널(panel.js)과 홈의 별 목록(homeList.js)이 함께 쓴다.
+// 별 옮기기 · 지우기(휴지통으로): 확인 창 → 서버 → 토스트 → 다시 받기. 우주의 행성 패널(panel.js)과 홈의 별 목록(homeList.js)이 함께 쓴다.
 // 성공하면 다시 받기 전에도 화면이 맞게 store.state.stars를 먼저 고쳐 둔다. 부르는 쪽은 돌아온 값을 보고 자기 화면만 다시 그리면 된다.
 import { api } from '../api.js';
 import { store } from '../store.js';
 import { ask } from './confirm.js';
-import { deleteCopy } from './detailLogic.js';
-import { deleteManyCopy, deleteManyToast, moveManyCopy, moveManyToast, moveTargets, partialFailToast, runBatches, vaultCopies } from './planetLogic.js';
+import { moveManyCopy, moveManyToast, moveTargets, partialFailToast, runBatches } from './planetLogic.js';
 import { toast } from './toast.js';
+import { trashedWithUndo } from './trash.js';
+import { trashManyCopy } from './trashLogic.js';
 
 const same = (a, b) => a !== null && a !== undefined && b !== null && b !== undefined && String(a) === String(b);
 
@@ -90,22 +91,20 @@ export function movePickedStars(pickedIds) {
 }
 
 /**
- * "여러 개 고르기"의 "지우기": "N개를 지울까요?"를 묻고 한 번에 지운다(우주 행성 패널 · 홈 목록이 같이 쓴다).
- * 보관함 복사본 수는 목록의 별(store.state.stars)에 이미 있는 attachments로 센다(목록 응답에도 첨부 목록이 있다).
- * 셀 수 없는 별이 섞이면 수를 말하지 않는 문구를 쓴다(별마다 api.star로 받지 않는다).
- * @returns {Promise<number|{ partial: true, doneIds: string[] }|null>} 서버가 지운 수(0이어도 돌려준다: 부르는 쪽은 고르기를 끝낸다).
- *   앞 묶음만 지우고 실패했으면 { partial: true, doneIds }(moveStars와 같다). 취소했거나 아무것도 못 했으면 null
+ * "여러 개 고르기"의 "지우기": "N개를 휴지통으로 옮길까요?"를 묻고 한 번에 옮긴다(우주 행성 패널 · 홈 목록이 같이 쓴다).
+ * 휴지통으로 옮기는 것은 되돌릴 수 있어 노랑 확정이고, 끝나면 "N개를 휴지통으로 옮겼어요 [되돌리기]" 토스트를 띄운다.
+ * @returns {Promise<number|{ partial: true, doneIds: string[] }|null>} 서버가 옮긴 수(0이어도 돌려준다: 부르는 쪽은 고르기를 끝낸다).
+ *   앞 묶음만 옮기고 실패했으면 { partial: true, doneIds }(moveStars와 같다). 취소했거나 아무것도 못 했으면 null
  */
 export async function deletePickedStars(pickedIds) {
   const ids = [...new Set([...(pickedIds ?? [])].map(String))];
   if (!ids.length) return null;
   const set = new Set(ids);
-  const stars = (store.state.stars ?? []).filter((s) => set.has(String(s.id)));
-  const ok = await ask(deleteManyCopy(ids.length, vaultCopies(stars, ids.length)));
+  const ok = await ask(trashManyCopy(ids.length));
   if (!ok) return null;
   const { count: deleted, doneIds, error: err } = await runBatches(ids, async (batch) => (await api.deleteStars(batch))?.deleted);
   if (err) {
-    // 앞 묶음은 지워졌을 수 있다: 그만큼 목록에서 빼고 다시 받는다
+    // 앞 묶음은 옮겨졌을 수 있다: 그만큼 목록에서 빼고 다시 받는다
     if (doneIds.length) {
       const done = new Set(doneIds);
       store.state.stars = store.state.stars.filter((s) => !done.has(String(s.id)));
@@ -115,7 +114,7 @@ export async function deletePickedStars(pickedIds) {
     return doneIds.length ? { partial: true, doneIds } : null;
   }
   store.state.stars = store.state.stars.filter((s) => !set.has(String(s.id))); // 다시 받기 전에도 목록에서 빠지게
-  toast(deleteManyToast(deleted));
+  trashedWithUndo(ids, deleted);
   store.reload().catch(() => {});
   return deleted;
 }
@@ -176,14 +175,12 @@ export async function renameStar(star, title) {
 }
 
 /**
- * 지울지 묻고 지운다(상세의 "이 별 지우기"와 같은 확인 창).
- * @returns {Promise<boolean>} 지웠으면 true(이미 지워진 별도 지운 것으로 본다)
+ * 별 하나를 휴지통으로 옮긴다(목록의 ⋯ 메뉴 "지우기"). 확인 창 없이 바로 옮기고 "휴지통으로 옮겼어요 [되돌리기]"를 띄운다.
+ * 휴지통에서 30일 동안 되살릴 수 있어서 묻지 않는다(DESIGN.md 4장).
+ * @returns {Promise<boolean>} 옮겼으면 true(이미 지워진 별도 지운 것으로 본다)
  */
 export async function deleteStar(star) {
-  // 목록의 별에는 첨부 목록이 없을 수 있다: 확인 창이 "보관함 복사본 N개"를 정확히 말하도록 전체를 받아 온다
-  const full = Array.isArray(star.attachments) ? star : await api.star(star.id).catch(() => star);
-  const ok = await ask(deleteCopy(full));
-  if (!ok) return false;
+  let moved = true;
   try {
     await api.deleteStar(star.id);
   } catch (err) {
@@ -192,9 +189,11 @@ export async function deleteStar(star) {
       if (err?.code !== 'offline') toast('지우지 못했어요. 다시 눌러 주세요');
       return false;
     }
+    moved = false;
   }
   store.state.stars = store.state.stars.filter((s) => !same(s.id, star.id));
-  toast('지웠어요');
+  if (moved) trashedWithUndo([star.id], 1);
+  else toast('그 별은 이미 지워졌어요');
   store.reload().catch(() => {});
   return true;
 }

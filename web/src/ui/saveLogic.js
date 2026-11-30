@@ -292,30 +292,41 @@ export function splitDropped(items) {
   return { files, folders };
 }
 
+// 같은 파일은 둘로 나눈다: 살아 있는 별에 있음(duplicate) · 휴지통의 별에 있음(in_trash). 서버가 내용 지문(SHA-256)으로 찾는다.
 function countSkips(skipped) {
   let dup = 0;
   let big = 0;
+  let trash = 0;
   for (const s of Array.from(skipped ?? [])) {
     if (s?.reason === 'duplicate') dup += 1;
+    else if (s?.reason === 'in_trash') trash += 1;
     else if (s?.reason === 'too_large') big += 1;
   }
-  return { dup, big };
+  return { dup, big, trash };
 }
+
+/** 휴지통에 같은 파일이 있을 때의 안내(토스트 · 칩 공통의 뜻). */
+export const IN_TRASH_TOAST = '휴지통에 같은 파일이 있어요. 휴지통에서 되살려 주세요';
 
 /** 별을 띄웠을 때(201)의 토스트. 빼고 저장한 파일이 있으면 함께 알린다. */
 export function resultToast(skipped) {
-  const { dup, big } = countSkips(skipped);
+  const { dup, big, trash } = countSkips(skipped);
   const parts = [];
   if (dup) parts.push(`이미 있는 파일 ${num(dup)}개`);
+  if (trash) parts.push(`휴지통에 있는 파일 ${num(trash)}개`);
   if (big) parts.push(`500MB보다 큰 파일 ${num(big)}개`);
-  return parts.length ? `별을 띄웠어요. ${parts.join('와 ')}는 빼고 띄웠어요` : '별을 띄웠어요';
+  // 셋이면 "A, B와 C"
+  const joined = parts.length > 2 ? `${parts.slice(0, -1).join(', ')}와 ${parts[parts.length - 1]}` : parts.join('와 ');
+  return parts.length ? `별을 띄웠어요. ${joined}는 빼고 띄웠어요` : '별을 띄웠어요';
 }
 
 /** 뺀 뒤 남는 것이 없어 별을 만들지 않았을 때(409 nothing_to_save)의 한 줄. */
 export function nothingToast(skipped) {
-  const { dup, big } = countSkips(skipped);
-  if (big && !dup) return TOO_BIG_TOAST;
-  if (big && dup) return '띄울 것이 없어요. 이미 있거나 너무 큰 파일이에요';
+  const { dup, big, trash } = countSkips(skipped);
+  if (trash && !dup && !big) return IN_TRASH_TOAST;
+  if (big && !dup && !trash) return TOO_BIG_TOAST;
+  if (big) return '띄울 것이 없어요. 이미 있거나 너무 큰 파일이에요';
+  if (trash) return '띄울 것이 없어요. 이미 있거나 휴지통에 있는 파일이에요';
   return '이미 있는 별이에요';
 }
 
@@ -349,7 +360,7 @@ export function serverFileName(raw) {
 
 /**
  * 서버가 뺀 파일(skipped)을 칩에 짝짓는다. 서버는 파일을 보낸 순서대로 다루므로 이름을 앞에서부터 짝짓는다.
- * → items와 같은 길이의 배열: 뺀 이유('duplicate' | 'too_large' | …) 또는 null.
+ * → items와 같은 길이의 배열: 뺀 이유('duplicate' | 'in_trash' | 'too_large' | …) 또는 null.
  */
 export function matchSkipped(items, skipped) {
   const list = Array.from(items ?? []);
@@ -366,6 +377,7 @@ export function matchSkipped(items, skipped) {
 /** 서버가 뺀 칩 아래에 보일 짧은 말. */
 export function skipNote(reason) {
   if (reason === 'duplicate') return '이미 있는 파일';
+  if (reason === 'in_trash') return '휴지통에 있어요. 거기서 되살려 주세요';
   if (reason === 'too_large') return '500MB보다 커서 뺐어요';
   return reason ? '저장하지 못한 파일' : '';
 }

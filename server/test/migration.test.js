@@ -100,7 +100,9 @@ test('a fresh data folder gets the new schema at the current version and no back
   const dataDir = tempDir();
   const db = openDb(dataDir);
   expect(db.pragma('user_version', { simple: true })).toBe(SCHEMA_VERSION);
-  expect(SCHEMA_VERSION).toBe(6);
+  expect(SCHEMA_VERSION).toBe(7);
+  const starCols = db.prepare("SELECT name FROM pragma_table_info('stars')").all().map((r) => r.name);
+  expect(starCols).toEqual(expect.arrayContaining(['deleted_at', 'deleted_from']));
   const cols = db.prepare("SELECT name FROM pragma_table_info('attachments')").all().map((r) => r.name);
   expect(cols).toEqual([
     'id', 'star_id', 'kind', 'position', 'file_name', 'file_ext', 'file_size', 'file_hash',
@@ -530,7 +532,7 @@ test('v5 → v6: stars get seen_at (= migration time, not created_at) and remind
 
   const before = Date.now();
   const db = openDb(dataDir);
-  expect(db.pragma('user_version', { simple: true })).toBe(6);
+  expect(db.pragma('user_version', { simple: true })).toBe(SCHEMA_VERSION);
   const row = db.prepare("SELECT title, created_at, fav, seen_at, remind_off_at FROM stars WHERE id = 's1'").get();
   expect(row).toMatchObject({ title: '제목', created_at: '2026-01-02T00:00:00.000Z', fav: 1, remind_off_at: null });
   // 옛 별은 옮긴 때를 본 때로 친다(오래된 별이 업데이트 첫날 한꺼번에 블랙홀로 가지 않게)
@@ -540,6 +542,27 @@ test('v5 → v6: stars get seen_at (= migration time, not created_at) and remind
   expect(again.prepare("SELECT seen_at FROM stars WHERE id = 's1'").get().seen_at).toBe(row.seen_at);
   again.close();
   expect(fs.readdirSync(dataDir).filter((n) => n.includes('bak'))).toEqual(['spacelog.db.bak-6']);
+});
+
+// --- 판 6 → 7 (휴지통) ---
+test('v6 → v7: stars get deleted_at · deleted_from (null = alive), backs up to bak-7, re-opening is a no-op', () => {
+  const dataDir = tempDir();
+  const db0 = openDb(dataDir);
+  db0.exec("INSERT INTO planets (id, name, color_index, deco, slot, created_at) VALUES ('p1', '행성', 1, 'town', 0, '2026-11-01T00:00:00.000Z')");
+  db0.exec("INSERT INTO stars (id, type, title, body, planet_id, created_at, search_text) VALUES ('s1', 'text', '제목', '글', 'p1', '2026-11-02T00:00:00.000Z', '제목 글')");
+  db0.exec('DROP INDEX stars_deleted');
+  db0.exec('ALTER TABLE stars DROP COLUMN deleted_at');
+  db0.exec('ALTER TABLE stars DROP COLUMN deleted_from');
+  db0.pragma('user_version = 6');
+  db0.close();
+
+  const db = openDb(dataDir);
+  expect(db.pragma('user_version', { simple: true })).toBe(SCHEMA_VERSION);
+  expect(db.prepare("SELECT title, deleted_at, deleted_from FROM stars WHERE id = 's1'").get()).toEqual({ title: '제목', deleted_at: null, deleted_from: null });
+  expect(db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'index' AND name = 'stars_deleted'").get()).toBeDefined();
+  db.close();
+  openDb(dataDir).close();
+  expect(fs.readdirSync(dataDir).filter((n) => n.includes('bak'))).toEqual(['spacelog.db.bak-7']);
 });
 
 test('opening a database without the unsorted planet adds exactly one, and reopening keeps one', () => {

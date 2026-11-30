@@ -142,6 +142,14 @@ export const STARS = [
   { p: 'gym', d: 32, t: '06:50', title: '운동 시작', body: '오늘부터 주 3회. 첫날은 걷기 30분.' },
 ];
 
+// 휴지통에 든 별(STARS 와 따로 센다: 목록 · 개수에는 나오지 않는다). trash = 지운 지 며칠 전(30일이 지나면 저절로 사라지므로 30보다 작게).
+// 원래 행성(p)이 지워진 경우를 보여 주려면 gone 에 그때의 행성 이름을 둔다(별은 미분류에 맡겨 두고, 되살리면 미분류로 온다).
+export const TRASHED = [
+  { p: 'ai', d: 4, t: '16:30', trash: 1, title: '과제 제출 링크(중복)', body: '위에 같은 링크를 이미 적어 둬서 지움.', links: ['https://example.com/assignment-week3'] },
+  { p: 'gym', d: 20, t: '20:05', trash: 6, title: '지난 시즌 운동 루틴', body: '월: 하체\n수: 등 · 가슴\n금: 러닝 5km\n\n새 루틴으로 바꿔서 정리함.' },
+  { d: 27, t: '10:15', trash: 26, gone: '스터디 모임', title: '스터디 모임 일정', body: '토요일 오전 10시, 강남역 스터디카페. 3주 차부터 온라인으로 바꿈.' },
+];
+
 // 대화 기록(API 를 부르지 않고 DB 에 바로 넣는다). ago = 지금부터 몇 시간 전. sources 는 별 key(파일 첨부면 { key, file: true }).
 export const CONVERSATIONS = [
   {
@@ -395,5 +403,11 @@ export function resolveSeed(anchor) {
   const planetAt = planetDate(stars.map((s) => s.created_at)).toISOString();
   const planets = PLANETS.map((p) => ({ ...p, created_at: planetAt }));
   const conversations = CONVERSATIONS.map((c) => layoutConversation(c, at.getTime()));
-  return { anchor: at.toISOString(), planetAt, planets, stars, conversations };
+  // 휴지통 예시: 시각 칸(초)이 겹치지 않게 STARS 다음 번호를 쓴다
+  const trashed = TRASHED.map((s, i) => {
+    const index = STARS.length + i;
+    const created = plannedDate(s.d, s.t, index, at);
+    return { ...s, index, created_at: created.toISOString(), seen_at: created.toISOString(), deleted_at: plannedDate(s.trash, '12:00', index, at).toISOString() };
+  });
+  return { anchor: at.toISOString(), planetAt, planets, stars, trashed, conversations };
 }

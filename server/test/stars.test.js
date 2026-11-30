@@ -484,13 +484,16 @@ test('patch planet_id moves star', async () => {
   expect(dbRow(star.id).memo).toBe('');
 });
 
-test('delete removes star', async () => {
+test('delete moves the star to the trash: it is gone from every read but the row stays', async () => {
   const star = await post({ type: 'text', body: '본문', planet_id: planet.id });
   const keep = await post({ type: 'text', body: '남는 별', planet_id: planet.id });
   const res = await call('DELETE', `/api/stars/${star.id}`);
   expect(res.statusCode).toBe(204);
   expect(res.body).toBe('');
-  expect(dbRow(star.id)).toBeUndefined();
+  expect(dbRow(star.id).deleted_at).toEqual(expect.any(String));
+  expect(dbRow(star.id).deleted_from).toBe(planet.name);
+  expect((await call('PATCH', `/api/stars/${star.id}`, { title: 'x' })).statusCode).toBe(404);
+  expect((await call('POST', `/api/stars/${star.id}/seen`)).statusCode).toBe(404);
   expect((await call('GET', `/api/stars/${star.id}`)).statusCode).toBe(404);
   expect((await call('GET', '/api/stars')).json().map((s) => s.id)).toEqual([keep.id]);
   expect((await call('DELETE', `/api/stars/${star.id}`)).statusCode).toBe(404);
@@ -556,7 +559,7 @@ test('title with <script> is stored verbatim', async () => {
 test('summary counts', async () => {
   const empty = await call('GET', '/api/summary');
   expect(empty.statusCode).toBe(200);
-  expect(empty.json()).toEqual({ in_period: 0, total: 0, planets: 2 });
+  expect(empty.json()).toEqual({ in_period: 0, total: 0, planets: 2, trash: 0 });
 
   createPlanet(app.db, { name: '빈 행성' });
   seed('2026-11-10T00:00:00.000Z');
@@ -565,11 +568,15 @@ test('summary counts', async () => {
   seed('2026-10-01T00:00:00.000Z');
 
   const period = await call('GET', '/api/summary?from=2026-11-10T00:00:00.000Z&to=2026-11-11T00:00:00.000Z');
-  expect(period.json()).toEqual({ in_period: 2, total: 4, planets: 3 });
+  expect(period.json()).toEqual({ in_period: 2, total: 4, planets: 3, trash: 0 });
   const all = await call('GET', '/api/summary');
-  expect(all.json()).toEqual({ in_period: 4, total: 4, planets: 3 });
+  expect(all.json()).toEqual({ in_period: 4, total: 4, planets: 3, trash: 0 });
   const fromOnly = await call('GET', '/api/summary?from=2026-11-11T00:00:00.000Z');
-  expect(fromOnly.json()).toEqual({ in_period: 1, total: 4, planets: 3 });
+  expect(fromOnly.json()).toEqual({ in_period: 1, total: 4, planets: 3, trash: 0 });
+  // 휴지통의 별은 개수에서 빠지고 trash 로 센다
+  const one = (await call('GET', '/api/stars?limit=1')).json()[0];
+  await call('DELETE', `/api/stars/${one.id}`);
+  expect((await call('GET', '/api/summary')).json()).toEqual({ in_period: 3, total: 3, planets: 3, trash: 1 });
 });
 
 test('"/api/stars/<word>" is a star id lookup: unknown words are 404 and /api/summary is unaffected', async () => {
@@ -577,7 +584,7 @@ test('"/api/stars/<word>" is a star id lookup: unknown words are 404 and /api/su
   expect(res.statusCode).toBe(404);
   expect(res.json()).toEqual({ error: 'not_found' });
   expect((await call('GET', '/api/stars/summary')).statusCode).toBe(404);
-  expect((await call('GET', '/api/summary')).json()).toEqual({ in_period: 0, total: 0, planets: 2 });
+  expect((await call('GET', '/api/summary')).json()).toEqual({ in_period: 0, total: 0, planets: 2, trash: 0 });
 });
 
 // --- 검토에서 나온 경우들 ---
@@ -650,9 +657,9 @@ test('delete many stars in one call', async () => {
   const res = await call('POST', '/api/stars/delete', { ids });
   expect(res.statusCode, res.body).toBe(200);
   expect(res.json()).toEqual({ deleted: 3 });
-  for (const id of ids) expect(dbRow(id)).toBeUndefined();
+  for (const id of ids) expect(dbRow(id).deleted_at).toEqual(expect.any(String));
   expect(marked).toEqual([[ids, 'delete']]);
-  expect(files.sort()).toEqual([...ids].sort());
+  expect(files).toEqual([]); // 보관함 파일은 휴지통에서 영구 삭제할 때 지운다
 });
 
 test('delete skips missing and duplicate ids and counts only real deletions', async () => {
@@ -665,16 +672,19 @@ test('delete skips missing and duplicate ids and counts only real deletions', as
   const res = await call('POST', '/api/stars/delete', { ids: [a, a, 'nope', b] });
   expect(res.json()).toEqual({ deleted: 2 });
   expect(marked).toEqual([[[a, b], 'delete']]);
-  expect(files).toEqual([a, b]);
+  expect(files).toEqual([]);
+  // 이미 휴지통인 별은 다시 세지 않는다
+  expect((await call('POST', '/api/stars/delete', { ids: [a] })).json()).toEqual({ deleted: 0 });
 });
 
-test('delete: removeStarFiles failure does not fail the request', async () => {
+test('purge: removeStarFiles failure does not fail the request', async () => {
   const a = mk('unsorted');
+  await call('POST', '/api/stars/delete', { ids: [a] });
   app.removeStarFiles = async () => { throw new Error('disk says no'); };
   const err = vi.spyOn(console, 'error').mockImplementation(() => {});
-  const res = await call('POST', '/api/stars/delete', { ids: [a] });
+  const res = await call('POST', '/api/trash/purge', { ids: [a] });
   err.mockRestore();
-  expect(res.json()).toEqual({ deleted: 1 });
+  expect(res.json()).toEqual({ purged: 1 });
   expect(dbRow(a)).toBeUndefined();
 });
 

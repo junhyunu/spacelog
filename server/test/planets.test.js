@@ -182,7 +182,7 @@ test('delete with stars and stars=move moves them', async () => {
   expect(gone.statusCode).toBe(404);
 });
 
-test('delete with stars and stars=delete removes them and calls removeStarFiles for each', async () => {
+test('delete with stars and stars=delete sends them to the trash (parked in 미분류, old name kept), files stay until purge', async () => {
   const a = await create({ name: 'a' });
   const b = await create({ name: 'b' });
   const s1 = addStar(a.id);
@@ -194,9 +194,25 @@ test('delete with stars and stars=delete removes them and calls removeStarFiles 
   };
   const res = await call('DELETE', `/api/planets/${a.id}?stars=delete`);
   expect(res.statusCode).toBe(204);
-  expect(seen.sort()).toEqual([s1, s2].sort());
-  expect(app.db.prepare('SELECT id FROM stars').all().map((r) => r.id)).toEqual([keep]);
+  expect(seen).toEqual([]);
+  const rows = app.db.prepare('SELECT id, planet_id, deleted_at, deleted_from FROM stars WHERE id IN (?, ?)').all(s1, s2);
+  for (const r of rows) {
+    expect(r.planet_id).toBe('unsorted');
+    expect(r.deleted_from).toBe('a');
+    expect(r.deleted_at).toEqual(expect.any(String));
+  }
+  expect(app.db.prepare('SELECT id FROM stars WHERE deleted_at IS NULL').all().map((r) => r.id)).toEqual([keep]);
   expect((await listMine()).map((p) => p.id)).toEqual([b.id]);
+});
+
+test('a planet with only trashed stars is empty: plain delete works and parks them in 미분류', async () => {
+  const a = await create({ name: 'a' });
+  const s1 = addStar(a.id);
+  app.db.prepare("UPDATE stars SET deleted_at = '2026-11-01T00:00:00.000Z', deleted_from = 'a' WHERE id = ?").run(s1);
+  expect((await listMine()).find((p) => p.id === a.id).count_total).toBe(0);
+  const res = await call('DELETE', `/api/planets/${a.id}`);
+  expect(res.statusCode).toBe(204);
+  expect(app.db.prepare('SELECT planet_id FROM stars WHERE id = ?').get(s1).planet_id).toBe('unsorted');
 });
 
 test('default removeStarFiles is a no-op function', async () => {

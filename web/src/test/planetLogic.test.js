@@ -37,9 +37,6 @@ import {
   pickAllState,
   toggleAll,
   pickAllHtml,
-  deleteManyCopy,
-  deleteManyToast,
-  vaultCopies,
   chunk,
   BATCH_MAX,
   runBatches,
@@ -68,15 +65,15 @@ describe('delete copy', () => {
     expect(deleteTitle('공부')).toBe("행성 '공부'을(를) 지울까요?");
   });
   test('warning formats the count', () => {
-    expect(deleteWarning(3)).toBe('별 3개의 기록과 보관함 복사본이 함께 지워져요. 되돌릴 수 없어요.');
-    expect(deleteWarning(1234)).toBe('별 1,234개의 기록과 보관함 복사본이 함께 지워져요. 되돌릴 수 없어요.');
+    expect(deleteWarning(3)).toBe('행성은 되돌릴 수 없어요. 별 3개는 휴지통에서 30일 동안 되살릴 수 있어요.');
+    expect(deleteWarning(1234)).toBe('행성은 되돌릴 수 없어요. 별 1,234개는 휴지통에서 30일 동안 되살릴 수 있어요.');
   });
   test('radio labels', () => {
     expect(moveLabel(1234)).toBe('별 1,234개를 다른 행성으로 옮기고 지우기');
-    expect(removeLabel(2)).toBe('별 2개도 함께 지우기');
+    expect(removeLabel(2)).toBe('별 2개는 휴지통으로 옮기고 지우기');
   });
   test('toast: deleted', () => {
-    expect(deleteToast({ name: '공부', choice: 'delete', count: 4 })).toBe("행성 '공부'을(를) 지웠어요");
+    expect(deleteToast({ name: '공부', choice: 'delete', count: 4 })).toBe("행성 '공부'을(를) 지웠어요. 별 4개는 휴지통에 있어요");
     expect(deleteToast({ name: '공부', choice: 'empty', count: 0 })).toBe("행성 '공부'을(를) 지웠어요");
   });
   test('toast: moved', () => {
@@ -461,29 +458,6 @@ describe('pick several stars (Task 6)', () => {
     expect(none).toContain('aria-checked="false"');
     expect(none).not.toContain('−');
   });
-  test('vaultCopies counts file and image attachments; null when any star lacks the list', () => {
-    const a = { id: '1', attachments: [{ kind: 'file' }, { kind: 'link' }, { kind: 'image' }] };
-    const b = { id: '2', attachments: [] };
-    expect(vaultCopies([a, b], 2)).toBe(2);
-    expect(vaultCopies([b], 1)).toBe(0);
-    expect(vaultCopies([a, { id: '3' }], 2)).toBeNull(); // 첨부 목록이 없는 별
-    expect(vaultCopies([a], 2)).toBeNull(); // 목록에 없는 별이 섞였다
-  });
-  test('deleteManyCopy: copies wording, no-copies wording, unknown wording, label and kind', () => {
-    expect(deleteManyCopy(3, 2)).toEqual({
-      title: '3개를 지울까요?',
-      desc: '기록과 첨부 파일 2개의 보관함 복사본이 함께 지워져요. 되돌릴 수 없어요.',
-      confirmLabel: '3개 지우기',
-      confirmKind: 'pink',
-    });
-    expect(deleteManyCopy(1200, 0)).toEqual({
-      title: '1,200개를 지울까요?',
-      desc: '기록 1,200개가 지워져요. 되돌릴 수 없어요.',
-      confirmLabel: '1,200개 지우기',
-      confirmKind: 'pink',
-    });
-    expect(deleteManyCopy(4, null).desc).toBe('기록 4개와 첨부 파일의 보관함 복사본이 함께 지워져요. 되돌릴 수 없어요.');
-  });
   test('chunk splits into pieces of at most size (500 by default), keeps order, does not mutate', () => {
     expect(BATCH_MAX).toBe(500);
     expect(chunk([], 500)).toEqual([]);
@@ -531,12 +505,7 @@ describe('pick several stars (Task 6)', () => {
   });
   test('partialFailToast: move / delete wording with the done count', () => {
     expect(partialFailToast('move', 500)).toBe('500개는 옮겼고 나머지는 옮기지 못했어요');
-    expect(partialFailToast('delete', 1000)).toBe('1,000개는 지웠고 나머지는 지우지 못했어요');
-  });
-  test('deleteManyToast: count, or already gone at 0', () => {
-    expect(deleteManyToast(3)).toBe('3개를 지웠어요');
-    expect(deleteManyToast(1200)).toBe('1,200개를 지웠어요');
-    expect(deleteManyToast(0)).toBe('그 별들은 이미 지워졌어요');
+    expect(partialFailToast('delete', 1000)).toBe('1,000개는 휴지통으로 옮겼고 나머지는 옮기지 못했어요');
   });
   test('togglePickedId adds or removes one id and returns a new set', () => {
     const a = new Set(['1']);

@@ -11,7 +11,7 @@ import {
   MISSING_URL,
   createMockApi,
 } from '../../demo/mockApi.js';
-import { CONVERSATIONS, PLANETS, STARS, makePng } from '../../demo/seed.js';
+import { CONVERSATIONS, PLANETS, STARS, TRASHED, makePng } from '../../demo/seed.js';
 import { STORAGE_ERROR_TOAST, buildEmptyState, memoryAdapter, openStore } from '../../demo/store.js';
 
 const HOST = { host: '127.0.0.1:4747' };
@@ -309,6 +309,32 @@ describe('계약: 실제 서버와 같은 응답 모양 · 오류 코드', () =>
     await both(['GET', '/api/planets/next-look'], () => api.nextLook());
   });
 
+  test('휴지통: 목록 · 같은 파일(in_trash) · 되살리기 · 영구 삭제 · 비우기 · 오류 코드', async () => {
+    // 위에서 지운 별(미분류 · 링크)과 행성 B 와 함께 지운 별이 들어 있다. 지운 시각이 같은 ms 일 수 있어 모양 · 수만 본다
+    const [st, mt] = await both(['GET', '/api/trash'], () => api.trash(), { compare: shape });
+    expect(mt.stars.length).toBe(st.stars.length);
+    expect(mt.stars.length).toBeGreaterThan(0);
+    // 휴지통의 별에 있는 파일을 다시 넣으면 in_trash(살아 있는 별에 있으면 duplicate)
+    await bothFail(
+      ['POST', '/api/stars', { multipart: [['field', 'planet_id', 'unsorted'], ['file', 'files', 'pic-again.png', 'image/png', Buffer.from(pngA)]] }],
+      () => api.createStar({ planet_id: 'unsorted', files: [file(pngA, 'pic-again.png', 'image/png')] }),
+      err(409, 'nothing_to_save'),
+    );
+    // 되살리기: 원래 행성(B)이 지워져 미분류로 온다
+    await both(['POST', '/api/trash/restore', { ids: [S.file[0], 'nope'] }], () => api.restoreTrash([S.file[1], 'nope']));
+    await both(['GET', `/api/stars/${S.file[0]}`], () => api.star(S.file[1]));
+    await both(['POST', '/api/trash/restore', { ids: [S.file[0]] }], () => api.restoreTrash([S.file[1]])); // 이미 살아 있음 → 0
+    for (const ids of [[], [1], 'x', null]) {
+      await bothFail(['POST', '/api/trash/restore', { ids }], () => api.restoreTrash(ids), err(400, 'invalid_ids'));
+      await bothFail(['POST', '/api/trash/purge', { ids }], () => api.purgeTrash(ids), err(400, 'invalid_ids'));
+    }
+    // 영구 삭제는 휴지통의 별만(살아 있는 별은 건너뛴다)
+    await both(['POST', '/api/trash/purge', { ids: [S.link[0], S.file[0]] }], () => api.purgeTrash([S.link[1], S.file[1]]));
+    await both(['POST', '/api/trash/empty', {}], () => api.emptyTrash());
+    await both(['GET', '/api/trash'], () => api.trash());
+    await both(['GET', '/api/summary'], () => api.summary());
+  });
+
   test('캐릭터', async () => {
     await both(['GET', '/api/character'], () => api.character());
     const look = { kind: 'cat', suit: 3, accent: 16, flame: 'blue' };
@@ -421,7 +447,9 @@ describe('동작: 체험판 안내 · 파일 · 멈추기', () => {
     const res = await b.createStar({ planet_id: 'unsorted', files: [file(pngA, 's.png', 'image/png')] });
     expect(res.star).toMatchObject({ type: 'image', has_thumb: false, thumb_attachment_id: null });
     // 지우면 바이트도 지운다
-    await a.deleteStar(star.id);
+    await a.deleteStar(star.id); // 휴지통으로: 원본은 아직 있다
+    expect(a.attachmentFileUrl(star.attachments[0].id)).not.toBe(MISSING_URL);
+    await a.purgeTrash([star.id]); // 영구 삭제하면 사라진다
     expect(a.attachmentFileUrl(star.attachments[0].id)).toBe(MISSING_URL);
   });
 
@@ -536,12 +564,12 @@ describe('동작: 더미 데이터 · 상대 날짜 · 저장소', () => {
   test('저장소를 읽지 못하면(깨짐 · 막힘) 처음 상태로 심고 돈다', async () => {
     const adapter = memoryAdapter({ failLoad: true });
     const store = await openStore({ adapter, now: () => T1 });
-    expect(store.state.stars).toHaveLength(STARS.length);
+    expect(store.state.stars).toHaveLength(STARS.length + TRASHED.length); // 휴지통 예시도 상태에는 있다
     expect(adapter.peek().state.anchor).toBe(T1.toISOString()); // 쓰기는 되므로 새로 심은 것을 저장했다
     // 쓰기까지 막힌 저장소(사이트 데이터 차단)도 메모리로 돈다
     const blocked = memoryAdapter({ failLoad: true, failState: true, failBlobs: true });
     const s2 = await openStore({ adapter: blocked, now: () => T1 });
-    expect(s2.state.stars).toHaveLength(STARS.length);
+    expect(s2.state.stars).toHaveLength(STARS.length + TRASHED.length);
     expect(s2.storageError?.message).toBe(STORAGE_ERROR_TOAST);
   });
 

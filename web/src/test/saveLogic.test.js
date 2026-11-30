@@ -288,6 +288,12 @@ describe('resultToast (201)', () => {
     );
     expect(resultToast(Array(1200).fill({ reason: 'duplicate' }))).toBe('별을 띄웠어요. 이미 있는 파일 1,200개는 빼고 띄웠어요');
   });
+  test('files whose copy is in the trash are counted on their own', () => {
+    expect(resultToast([{ reason: 'in_trash' }])).toBe('별을 띄웠어요. 휴지통에 있는 파일 1개는 빼고 띄웠어요');
+    expect(resultToast([{ reason: 'duplicate' }, { reason: 'in_trash' }, { reason: 'too_large' }])).toBe(
+      '별을 띄웠어요. 이미 있는 파일 1개, 휴지통에 있는 파일 1개와 500MB보다 큰 파일 1개는 빼고 띄웠어요',
+    );
+  });
 });
 
 test('nothingToast (409)', () => {
@@ -295,6 +301,8 @@ test('nothingToast (409)', () => {
   expect(nothingToast([])).toBe('이미 있는 별이에요');
   expect(nothingToast([{ reason: 'too_large' }])).toBe('500MB보다 큰 파일은 담을 수 없어요');
   expect(nothingToast([{ reason: 'duplicate' }, { reason: 'too_large' }])).toBe('띄울 것이 없어요. 이미 있거나 너무 큰 파일이에요');
+  expect(nothingToast([{ reason: 'in_trash' }])).toBe('휴지통에 같은 파일이 있어요. 휴지통에서 되살려 주세요');
+  expect(nothingToast([{ reason: 'in_trash' }, { reason: 'duplicate' }])).toBe('띄울 것이 없어요. 이미 있거나 휴지통에 있는 파일이에요');
 });
 
 describe('matchSkipped', () => {
@@ -346,6 +354,7 @@ describe('matchSkipped', () => {
 
 test('skipNote', () => {
   expect(skipNote('duplicate')).toBe('이미 있는 파일');
+  expect(skipNote('in_trash')).toBe('휴지통에 있어요. 거기서 되살려 주세요');
   expect(skipNote('too_large')).toBe('500MB보다 커서 뺐어요');
   expect(skipNote(null)).toBe('');
 });

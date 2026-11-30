@@ -92,19 +92,6 @@ export function actionsFor(att) {
   return { open: null, reveal: false };
 }
 
-/** "이 별 지우기" 확인 창의 글(스펙 6-9). 보관함 사본이 있는 첨부(파일 · 이미지) 수를 센다. ask()에 그대로 넘긴다. */
-export function deleteCopy(star) {
-  const copies = Array.isArray(star?.attachments) ? star.attachments.filter((a) => a?.kind === 'file' || a?.kind === 'image').length : 0;
-  return {
-    title: `별 '${star?.title || '제목 없음'}'을(를) 지울까요?`,
-    desc: copies
-      ? `기록과 첨부 파일 ${copies.toLocaleString('ko-KR')}개의 보관함 복사본이 함께 지워져요. 되돌릴 수 없어요.`
-      : '기록이 지워져요. 되돌릴 수 없어요.',
-    confirmLabel: '지우기',
-    confirmKind: 'pink',
-  };
-}
-
 /** 원본 열기('open') · 폴더에서 보기('reveal')가 실패했을 때의 토스트. */
 export function openFailToast(err, kind = 'open') {
   const code = err?.code;

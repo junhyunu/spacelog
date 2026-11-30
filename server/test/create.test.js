@@ -107,6 +107,11 @@ function call(method, url, target = app) {
   return target.inject({ method, url, headers: HOST });
 }
 
+// 휴지통 요청(본문이 있는 POST)
+function trash(action, ids) {
+  return app.inject({ method: 'POST', url: `/api/trash/${action}`, headers: { host: '127.0.0.1:4747', 'content-type': 'application/json' }, payload: ids ? { ids } : {} });
+}
+
 const count = (table, target = app) => target.db.prepare(`SELECT COUNT(*) AS c FROM ${table}`).get().c;
 const attRows = (starId) => app.db.prepare('SELECT * FROM attachments WHERE star_id = ? ORDER BY position').all(starId);
 const vaultFiles = (dir = dataDir) => fs.readdirSync(path.join(dir, 'vault')).sort();
@@ -632,11 +637,14 @@ test('deleting a star removes every attachment copy and thumbnail; planet stars=
   expect(thumbFiles()).toHaveLength(2);
 
   expect((await call('DELETE', `/api/stars/${a.star.id}`)).statusCode).toBe(204);
+  expect(count('attachments')).toBe(6); // 휴지통의 별은 첨부(링크 포함)와 파일을 그대로 가진다
+  expect((await trash('purge', [a.star.id])).json()).toEqual({ purged: 1 });
   expect(count('attachments')).toBe(3);
   expect(vaultFiles()).toHaveLength(3);
   expect(thumbFiles()).toEqual([`${b.star.attachments[0].id}.webp`]);
 
   expect((await call('DELETE', `/api/planets/${planet.id}?stars=delete`)).statusCode).toBe(204);
+  expect((await trash('empty')).json()).toEqual({ purged: 1 });
   expect(vaultFiles()).toEqual([`${keep.star.attachments[0].id}.txt`]);
   expect(thumbFiles()).toEqual([]);
   expect(count('attachments')).toBe(1);
@@ -650,6 +658,8 @@ test('removeStarFiles receives the star with its attachment rows', async () => {
   const seen = [];
   app.removeStarFiles = (s) => { seen.push([s.id, s.attachments.map((x) => x.vault_path)]); };
   expect((await call('DELETE', `/api/stars/${star.id}`)).statusCode).toBe(204);
+  expect(seen).toEqual([]);
+  expect((await trash('purge', [star.id])).json()).toEqual({ purged: 1 });
   expect(seen).toEqual([[star.id, star.attachments.map((x) => `vault/${x.id}.txt`)]]);
 });
 

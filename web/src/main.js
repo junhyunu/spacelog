@@ -15,6 +15,7 @@ import './styles/account.css';
 import './styles/home.css';
 import './styles/landing.css';
 import './styles/remind.css';
+import './styles/trash.css';
 import './styles/select.css'; // 선택 상자 화살표: 각 창의 선택 상자 규칙 뒤에 와야 한다
 import './styles/press.css'; // 누르는 순간의 반응: 모든 부품 규칙 뒤에 와야 한다
 
@@ -40,6 +41,7 @@ import { closePlanetDelete } from './ui/planetDelete.js';
 import { closePlanetForm, openPlanetForm } from './ui/planetForm.js';
 import { openSave } from './ui/saveModal.js';
 import { toast } from './ui/toast.js';
+import { initTrash } from './ui/trash.js';
 import { enterWorld, isTransitioning, leaveWorld } from './ui/transition.js';
 
 const $ = (id) => document.getElementById(id);
@@ -144,6 +146,7 @@ initSearch();
 // 잠든 별 블랙홀: 잠든 별 수를 센다('data' · 'seen' 때마다). 화면은 우주의 블랙홀('blackHole') · 홈 안내가 연다
 initRemind();
 initRemindTransition();
+initTrash();
 
 // Esc 순서(escape.js): 확인 창 → 행성 꾸미기 창 → 저장 창 → 전환 건너뛰기 → 좁은 화면의 왼쪽 서랍 → 상세에서 목록 → 챗봇 창 닫기 → 패널 닫기
 setEscapeGuards({ isAskOpen, isTransitioning });

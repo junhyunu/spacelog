@@ -13,7 +13,9 @@ import { ensureUnsorted } from './planets.js';
 // 6 = 잠든 별 블랙홀(리마인드). stars.seen_at = 마지막으로 본 때(상세를 열거나 챗봇 출처를 누른 때, 새 별은 넣은 때),
 //     stars.remind_off_at = 알림을 끈 때(비어 있으면 알림이 켜진 별). 옛 별은 옮긴 때를 본 때로 친다
 //     (업데이트 첫날 오래된 별이 한꺼번에 블랙홀로 몰리지 않게).
-export const SCHEMA_VERSION = 6;
+// 7 = 휴지통(server/trash.js). stars.deleted_at = 휴지통으로 옮긴 때(비어 있으면 살아 있는 별),
+//     stars.deleted_from = 옮길 때의 행성 이름(행성이 사라져도 "원래 어디 있었는지" 보여 준다).
+export const SCHEMA_VERSION = 7;
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS planets (
@@ -30,7 +32,8 @@ CREATE TABLE IF NOT EXISTS stars (
   vault_path TEXT, thumb_path TEXT, memo TEXT NOT NULL DEFAULT '',
   planet_id TEXT NOT NULL REFERENCES planets(id), created_at TEXT NOT NULL,
   search_text TEXT NOT NULL DEFAULT '', fav INTEGER NOT NULL DEFAULT 0,
-  seen_at TEXT, remind_off_at TEXT);
+  seen_at TEXT, remind_off_at TEXT,
+  deleted_at TEXT, deleted_from TEXT);
 CREATE INDEX IF NOT EXISTS stars_planet_created ON stars(planet_id, created_at);
 CREATE TABLE IF NOT EXISTS attachments (
   id TEXT PRIMARY KEY,
@@ -216,10 +219,15 @@ export function openDb(dataDir) {
           db.exec('ALTER TABLE stars ADD COLUMN seen_at TEXT');
           db.prepare('UPDATE stars SET seen_at = ? WHERE seen_at IS NULL').run(new Date().toISOString());
         }
+        // 6 → 7: 휴지통 칸. 옛 별은 모두 살아 있는 별이다(비어 있음)
+        if (!starCols.includes('deleted_at')) db.exec('ALTER TABLE stars ADD COLUMN deleted_at TEXT');
+        if (!starCols.includes('deleted_from')) db.exec('ALTER TABLE stars ADD COLUMN deleted_from TEXT');
         db.pragma(`user_version = ${SCHEMA_VERSION}`);
       }).immediate();
     }
     db.exec(SCHEMA);
+    // 휴지통 색인은 칸이 생긴 뒤에 만든다(옛 DB 는 위 SCHEMA 를 돌릴 때 아직 deleted_at 칸이 없다)
+    db.exec('CREATE INDEX IF NOT EXISTS stars_deleted ON stars(deleted_at)');
     // 옮긴 뒤에도 옛 서버가 옛 모양으로 쓴 별이 있으면 주워 담는다(없으면 아무 일도 없다).
     db.transaction(() => {
       const adopted = adoptLegacyStars(db);

@@ -288,7 +288,7 @@ describe('대화 · 흘려 보내기', () => {
     expect(chip.content).toContain('빼 두셨어요');
     expect(chip.sources).toEqual([]);
     const week = buildAnswer(store.state, '이번 주 기록 정리해 줘', META);
-    const ids = new Set(store.state.stars.filter((s) => s.planet_id === ai).map((s) => s.id));
+    const ids = new Set(store.state.stars.filter((s) => s.planet_id === ai && !s.deleted_at).map((s) => s.id)); // 휴지통의 별은 세지 않는다
     expect(week.sources.some((s) => ids.has(s.star_id))).toBe(false);
     expect(week.content).not.toContain('원티드 AI 교육');
     const st = await api.chatSettings();

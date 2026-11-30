@@ -23,7 +23,6 @@ import {
   contentLabel,
   createMemoLedger,
   createMemoSaver,
-  deleteCopy,
   fileMeta,
   fitsKeepalive,
   flushDirty,
@@ -38,6 +37,7 @@ import { clearGuestStar } from './hud.js';
 import { moveCopy, toggleFavStar } from './starActions.js';
 import { createTitleEditor, titleEditHtml } from './titleEdit.js';
 import { toast } from './toast.js';
+import { trashedWithUndo } from './trash.js';
 
 const same = (a, b) => a !== null && a !== undefined && b !== null && b !== undefined && String(a) === String(b);
 let current = null; // 지금 그려진 상세
@@ -467,20 +467,21 @@ async function move(ctx) {
   });
 }
 
+// "이 별 지우기": 확인 창 없이 휴지통으로 옮기고 "휴지통으로 옮겼어요 [되돌리기]"를 띄운다(30일 동안 되살릴 수 있다)
 async function remove(ctx) {
   if (ctx.deleting) return;
-  const ok = await ask(deleteCopy(ctx.star));
-  if (!ok || ctx.deleting) return;
   ctx.deleting = true;
+  let moved = true;
   try {
     await api.deleteStar(ctx.id);
   } catch (err) {
     // 이미 지워진 별(404)은 지운 것으로 본다
     if (err?.status !== 404) {
       ctx.deleting = false;
-      toast('지우지 못했어요. 다시 눌러 주세요');
+      if (err?.code !== 'offline') toast('지우지 못했어요. 다시 눌러 주세요');
       return;
     }
+    moved = false;
   }
   ctx.saver.dispose(); // 지운 별에 메모를 쓰지 않는다
   savers.delete(ctx.id);
@@ -491,7 +492,8 @@ async function remove(ctx) {
     ctx.handlers.onBack?.();
   }
   store.reload().catch(() => {});
-  toast('지웠어요');
+  if (moved) trashedWithUndo([ctx.id], 1);
+  else toast('그 별은 이미 지워졌어요');
 }
 
 // 크게 보기의 이미지를 못 받았을 때: 사본이 없는지(404), 브라우저가 못 그리는 형식인지 알아본다

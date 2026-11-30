@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import zlib from 'node:zlib';
 import Database from 'better-sqlite3';
-import { CONVERSATIONS, MIME, PLANETS, STARS, makePng, plannedDate } from '../web/demo/seed.js';
+import { CONVERSATIONS, MIME, PLANETS, STARS, TRASHED, makePng, plannedDate } from '../web/demo/seed.js';
 
 // 심을 데이터(행성 · 별 · 대화 기록)는 web/demo/seed.js 에 있다. 체험판(서버 없는 빌드)과 같이 쓴다.
 
@@ -171,10 +171,19 @@ async function seedViaApi() {
     process.stdout.write(`\r[demo] 별 ${i + 1}/${STARS.length}`);
   }
   process.stdout.write('\n');
-  return { planetId, created };
+  // 휴지통 예시: 만든 뒤 지운다(휴지통으로). 지운 날짜 · 원래 행성 이름은 writeDb 가 맞춘다
+  const trashed = [];
+  for (const [i, s] of TRASHED.entries()) {
+    const fields = { planet_id: planetId[s.p ?? 'unsorted'], title: s.title, body: s.body ?? '' };
+    if (s.links?.length) fields.links = s.links;
+    const res = await api('POST', '/api/stars', fields);
+    await api('DELETE', `/api/stars/${res.star.id}`);
+    trashed.push({ spec: s, star: res.star, index: STARS.length + i });
+  }
+  return { planetId, created, trashed };
 }
 
-function writeDb({ planetId, created }) {
+function writeDb({ planetId, created, trashed = [] }) {
   const db = new Database(path.join(DEMO_DIR, 'spacelog.db'));
   try {
     db.pragma('foreign_keys = ON');
@@ -190,6 +199,15 @@ function writeDb({ planetId, created }) {
         setStar.run(at.toISOString(), c.star.id);
         setAtt.run(at.toISOString(), c.star.id);
         if (c.spec.key) byKey.set(c.spec.key, c.star);
+      }
+      // 휴지통 예시: 만든 날 · 지운 날을 seed 와 같게. 원래 행성이 지워진 예시(gone)는 미분류에 두고 그 이름을 남긴다
+      const setTrash = db.prepare(`UPDATE stars SET created_at = @at, seen_at = @at, deleted_at = @del,
+        deleted_from = COALESCE(@gone, deleted_from), planet_id = CASE WHEN @gone IS NULL THEN planet_id ELSE 'unsorted' END
+        WHERE id = @id`);
+      for (const t of trashed) {
+        const at = plannedDate(t.spec.d, t.spec.t, t.index).toISOString();
+        setTrash.run({ id: t.star.id, at, del: plannedDate(t.spec.trash, '12:00', t.index).toISOString(), gone: t.spec.gone ?? null });
+        setAtt.run(at, t.star.id);
       }
       const planetAt = new Date(earliest - 86_400_000).toISOString();
       for (const id of Object.values(planetId)) setPlanet.run(planetAt, id);

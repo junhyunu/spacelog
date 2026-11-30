@@ -39,13 +39,16 @@ export function deleteMode({ countTotal, otherCount } = {}) {
 }
 
 export const deleteTitle = (name) => `행성 '${name}'을(를) 지울까요?`;
-export const deleteWarning = (count) => `별 ${num(count)}개의 기록과 보관함 복사본이 함께 지워져요. 되돌릴 수 없어요.`;
+// "별도 함께 지우기": 행성은 되돌릴 수 없지만 별은 휴지통에 30일 동안 남는다(server/trash.js). 되살리면 '미분류'로 돌아온다.
+export const deleteWarning = (count) => `행성은 되돌릴 수 없어요. 별 ${num(count)}개는 휴지통에서 30일 동안 되살릴 수 있어요.`;
 export const moveLabel = (count) => `별 ${num(count)}개를 다른 행성으로 옮기고 지우기`;
-export const removeLabel = (count) => `별 ${num(count)}개도 함께 지우기`;
+export const removeLabel = (count) => `별 ${num(count)}개는 휴지통으로 옮기고 지우기`;
 
 /** 지운 뒤의 토스트. choice: 'move'면 옮기고 지움, 그 밖에는 그냥 지움. */
 export function deleteToast({ name, choice, count, intoName } = {}) {
   if (choice === 'move') return `별 ${num(count)}개를 '${intoName}'(으)로 옮기고 지웠어요`;
+  // 별도 함께 지웠으면 별은 휴지통에 있다(30일 동안 되살릴 수 있다)
+  if (Number(count) > 0) return `행성 '${name}'을(를) 지웠어요. 별 ${num(count)}개는 휴지통에 있어요`;
   return `행성 '${name}'을(를) 지웠어요`;
 }
 
@@ -310,32 +313,6 @@ export function pickAllHtml({ state = 'none', focusAttr = 'data-focus' } = {}) {
   );
 }
 
-/**
- * 고른 별들의 보관함 복사본 수(파일 · 이미지 첨부, detailLogic.deleteCopy와 같은 셈). n = 고른 수.
- * 고른 별이 목록에 다 있지 않거나 첨부 목록(attachments)이 없는 별이 있으면 셀 수 없어 null.
- */
-export function vaultCopies(pickedStars, n) {
-  const stars = Array.isArray(pickedStars) ? pickedStars : [];
-  if (stars.length < (Number(n) || 0) || !stars.every((s) => Array.isArray(s?.attachments))) return null;
-  return stars.reduce((sum, s) => sum + s.attachments.filter((a) => a?.kind === 'file' || a?.kind === 'image').length, 0);
-}
-
-/** "N개를 지울까요?" 확인 창의 내용(ask() 인자). copies = vaultCopies()의 값(null이면 수를 말하지 않는다). */
-export function deleteManyCopy(n, copies) {
-  const count = num(n);
-  let desc;
-  if (copies === null || copies === undefined) desc = `기록 ${count}개와 첨부 파일의 보관함 복사본이 함께 지워져요. 되돌릴 수 없어요.`;
-  else if (Number(copies) > 0) desc = `기록과 첨부 파일 ${num(copies)}개의 보관함 복사본이 함께 지워져요. 되돌릴 수 없어요.`;
-  else desc = `기록 ${count}개가 지워져요. 되돌릴 수 없어요.`;
-  return { title: `${count}개를 지울까요?`, desc, confirmLabel: `${count}개 지우기`, confirmKind: 'pink' };
-}
-
-/** 여러 개 지운 뒤의 토스트. deleted = 서버가 실제로 지운 수. */
-export function deleteManyToast(deleted) {
-  const n = Number(deleted) || 0;
-  return n > 0 ? `${num(n)}개를 지웠어요` : '그 별들은 이미 지워졌어요';
-}
-
 /** 여러 별 요청 한 번에 보낼 수 있는 id 수(server/stars.js checkIds와 같다). */
 export const BATCH_MAX = 500;
 
@@ -369,7 +346,7 @@ export async function runBatches(ids, send, size = BATCH_MAX) {
 
 /** 앞 묶음은 처리됐고 뒤 묶음이 실패했을 때의 토스트. kind: 'move' | 'delete', n = 처리된 수. */
 export function partialFailToast(kind, n) {
-  return kind === 'move' ? `${num(n)}개는 옮겼고 나머지는 옮기지 못했어요` : `${num(n)}개는 지웠고 나머지는 지우지 못했어요`;
+  return kind === 'move' ? `${num(n)}개는 옮겼고 나머지는 옮기지 못했어요` : `${num(n)}개는 휴지통으로 옮겼고 나머지는 옮기지 못했어요`;
 }
 
 /** 고른 것에서 id 하나를 넣거나 뺀 새 Set(받은 것은 바꾸지 않는다). */

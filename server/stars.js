@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { recordRemovals } from './rag/sync.js';
+import { trashStars } from './trash.js';
 
 const TITLE_FROM_BODY_MAX = 40;
 const TITLE_MAX = 200;
@@ -145,8 +145,9 @@ export function insertStar(db, fields) {
   return toStarJson(row, atts);
 }
 
+// 살아 있는 별 하나(휴지통의 별은 없는 별로 본다: 404).
 function getRow(db, id) {
-  return db.prepare('SELECT * FROM stars WHERE id = ?').get(id);
+  return db.prepare('SELECT * FROM stars WHERE id = ? AND deleted_at IS NULL').get(id);
 }
 
 export function planetExists(db, id) {
@@ -239,7 +240,7 @@ export function registerStars(app) {
   };
 
   app.get('/api/stars', async (req) => {
-    const cond = [];
+    const cond = ['deleted_at IS NULL'];
     const params = {};
     periodCond(req.query, cond, params);
     const { planet_id: planetId, limit, fav } = req.query;
@@ -258,7 +259,7 @@ export function registerStars(app) {
       tail = 'LIMIT @limit';
       params.limit = Number(limit);
     }
-    const where = cond.length ? `WHERE ${cond.join(' AND ')}` : '';
+    const where = `WHERE ${cond.join(' AND ')}`;
     return starsToJson(db, db.prepare(`SELECT * FROM stars ${where} ORDER BY created_at DESC, rowid DESC ${tail}`).all(params));
   });
 
@@ -297,42 +298,21 @@ export function registerStars(app) {
   // 봤음: 상세를 열거나 챗봇 출처를 누르면 화면이 보낸다. 시각은 서버 시계로 적는다(잠든 별 블랙홀의 기준).
   app.post('/api/stars/:id/seen', async (req, reply) => {
     const seenAt = new Date().toISOString();
-    const res = db.prepare('UPDATE stars SET seen_at = ? WHERE id = ?').run(seenAt, req.params.id);
+    const res = db.prepare('UPDATE stars SET seen_at = ? WHERE id = ? AND deleted_at IS NULL').run(seenAt, req.params.id);
     if (res.changes === 0) return reply.code(404).send({ error: 'not_found' });
     return { id: req.params.id, seen_at: seenAt };
   });
 
-  // 별 여러 개를 한꺼번에 지운다. 없는 별 · 중복은 건너뛰고 실제로 지운 수를 돌려준다.
+  // 별 여러 개를 한꺼번에 휴지통으로 옮긴다(server/trash.js). 없는 별 · 중복 · 이미 휴지통인 별은 건너뛰고 실제로 옮긴 수를 돌려준다.
+  // 응답 이름은 그대로 deleted 다(화면이 "N개를 휴지통으로 옮겼어요"에 쓴다). 보관함 파일은 영구 삭제할 때 지운다.
   app.post('/api/stars/delete', async (req, reply) => {
     try {
       const { ids } = req.body && typeof req.body === 'object' ? req.body : {};
       checkIds(ids);
       const inFlight = app.ragSync?.inFlight?.() ?? null;
-      const rows = db.transaction(() => {
-        const found = [];
-        for (const id of new Set(ids)) {
-          const row = getRow(db, id);
-          if (!row) continue;
-          row.attachments = attachmentsOf(db, id);
-          found.push(row);
-        }
-        if (found.length) {
-          const gone = found.map((r) => r.id);
-          recordRemovals(db, gone, inFlight);
-          const del = db.prepare('DELETE FROM stars WHERE id = ?');
-          for (const id of gone) del.run(id);
-        }
-        return found;
-      })();
-      if (rows.length) app.ragSync?.markStars(rows.map((r) => r.id), 'delete');
-      for (const row of rows) {
-        try {
-          await app.removeStarFiles(row);
-        } catch (err) {
-          console.error(`removeStarFiles failed for star ${row.id}`, err);
-        }
-      }
-      return { deleted: rows.length };
+      const gone = db.transaction(() => trashStars(db, ids, { inFlight }))();
+      if (gone.length) app.ragSync?.markStars(gone, 'delete');
+      return { deleted: gone.length };
     } catch (err) {
       return fail(reply, err);
     }
@@ -344,7 +324,7 @@ export function registerStars(app) {
       const { ids, planet_id: planetId } = req.body && typeof req.body === 'object' ? req.body : {};
       checkIds(ids);
       if (!planetExists(db, planetId)) throw new ApiError(400, 'unknown_planet');
-      const upd = db.prepare('UPDATE stars SET planet_id = ? WHERE id = ? AND planet_id <> ?');
+      const upd = db.prepare('UPDATE stars SET planet_id = ? WHERE id = ? AND planet_id <> ? AND deleted_at IS NULL');
       const moved = db.transaction(() => [...new Set(ids)].filter((id) => upd.run(planetId, id, planetId).changes > 0))();
       if (moved.length) app.ragSync?.markStars(moved, 'patch');
       return { moved: moved.length };
@@ -353,39 +333,24 @@ export function registerStars(app) {
     }
   });
 
+  // 별 하나를 휴지통으로 옮긴다(server/trash.js). 없는 별 · 이미 휴지통인 별은 404.
   app.delete('/api/stars/:id', async (req, reply) => {
-    // 첨부 행은 별과 함께(ON DELETE CASCADE) 지워지므로 지우기 전에 읽어 둔다.
     const inFlight = app.ragSync?.inFlight?.() ?? null;
-    const row = db.transaction(() => {
-      const found = getRow(db, req.params.id);
-      if (!found) return null;
-      found.attachments = attachmentsOf(db, found.id);
-      // 챗봇 색인에서 지울 목록도 같은 트랜잭션에서(rag_status 행이 함께 지워지기 전에) 적는다.
-      recordRemovals(db, [found.id], inFlight);
-      db.prepare('DELETE FROM stars WHERE id = ?').run(found.id);
-      return found;
-    })();
-    if (!row) return reply.code(404).send({ error: 'not_found' });
-    app.ragSync?.markStars([row.id], 'delete');
-    // DB 가 확정된 뒤에 파일을 지운다. 파일 정리가 실패해도 삭제는 이미 끝난 것이다.
-    try {
-      await app.removeStarFiles(row);
-    } catch (err) {
-      // logger: false 라 app.log 는 아무것도 남기지 않는다.
-      console.error(`removeStarFiles failed for star ${row.id}`, err);
-    }
+    const gone = db.transaction(() => trashStars(db, [req.params.id], { inFlight }))();
+    if (!gone.length) return reply.code(404).send({ error: 'not_found' });
+    app.ragSync?.markStars(gone, 'delete');
     return reply.code(204).send();
   });
 
   app.get('/api/summary', async (req) => {
-    const cond = [];
+    const cond = ['deleted_at IS NULL'];
     const params = {};
     periodCond(req.query, cond, params);
-    const where = cond.length ? `WHERE ${cond.join(' AND ')}` : '';
     return {
-      in_period: db.prepare(`SELECT COUNT(*) AS c FROM stars ${where}`).get(params).c,
-      total: db.prepare('SELECT COUNT(*) AS c FROM stars').get().c,
+      in_period: db.prepare(`SELECT COUNT(*) AS c FROM stars WHERE ${cond.join(' AND ')}`).get(params).c,
+      total: db.prepare('SELECT COUNT(*) AS c FROM stars WHERE deleted_at IS NULL').get().c,
       planets: db.prepare('SELECT COUNT(*) AS c FROM planets').get().c,
+      trash: db.prepare('SELECT COUNT(*) AS c FROM stars WHERE deleted_at IS NOT NULL').get().c, // 휴지통의 별 수
     };
   });
 }

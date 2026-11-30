@@ -59,8 +59,13 @@ const clone = (v) => (v === undefined || v === null ? null : structuredClone(v))
 
 /* ---------- 응답 모양(서버의 toPlanetJson · toStarJson · toAttachmentJson) ---------- */
 
+// 휴지통(server/trash.js): deleted_at 이 있는 별은 휴지통에 있다. 목록 · 개수 · 블랙홀 · 관제탑에서 모두 뺀다.
+const TRASH_DAYS = 30;
+const alive = (s) => !s.deleted_at;
+const liveStars = (st) => st.stars.filter(alive);
+
 function planetJson(st, p, period = {}) {
-  const mine = st.stars.filter((s) => s.planet_id === p.id);
+  const mine = liveStars(st).filter((s) => s.planet_id === p.id);
   return {
     id: p.id,
     name: p.name,
@@ -118,7 +123,9 @@ function starJson(st, s) {
 }
 
 const findPlanet = (st, id) => st.planets.find((p) => p.id === id) ?? null;
-const findStar = (st, id) => st.stars.find((s) => s.id === id) ?? null;
+// 살아 있는 별만(휴지통의 별은 없는 별로 본다: 404)
+const findStar = (st, id) => st.stars.find((s) => s.id === id && alive(s)) ?? null;
+const findTrashed = (st, id) => st.stars.find((s) => s.id === id && !alive(s)) ?? null;
 const planetExists = (st, id) => typeof id === 'string' && id !== '' && Boolean(findPlanet(st, id));
 const byNewest = (a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : b.row - a.row);
 
@@ -212,6 +219,10 @@ export function createMockApi({
         s.commit().catch(() => {});
       }
       chat.recover(s); // 새로 고침으로 끊긴 답은 failed / interrupted(서버를 켤 때와 같다)
+      // 30일이 지난 휴지통 별을 영구 삭제한다(서버를 켤 때와 같다)
+      const cutoff = new Date(Date.now() - TRASH_DAYS * DAY_MS).toISOString();
+      const expired = s.state.stars.filter((x) => x.deleted_at && x.deleted_at < cutoff).map((x) => x.id);
+      if (expired.length) removeStars(s, expired).catch(() => {});
       s.on('storage-error', (e) => notice(e.message));
       if (s.storageError) notice(s.storageError.message);
       return s;
@@ -226,7 +237,26 @@ export function createMockApi({
     return clone(await fn(s, ...args));
   };
 
-  // 별(과 첨부)을 상태에서 빼고 Blob 을 지운다
+  // 별들을 휴지통으로(server/trash.js trashStars). 없는 별 · 이미 휴지통인 별은 건너뛴다. → 옮긴 id
+  function trashStars(s, ids) {
+    const at = new Date().toISOString();
+    const done = [];
+    for (const id of new Set(ids)) {
+      const star = findStar(s.state, id);
+      if (!star) continue;
+      star.deleted_at = at;
+      star.deleted_from = findPlanet(s.state, star.planet_id)?.name ?? '미분류';
+      done.push(id);
+    }
+    return done;
+  }
+
+  // 행성을 지우기 전에: 그 행성에 남은 휴지통 별을 미분류에 맡긴다(원래 이름은 deleted_from 에 남는다)
+  function parkTrashed(st, planetId) {
+    for (const x of st.stars) if (x.planet_id === planetId && x.deleted_at) x.planet_id = UNSORTED_ID;
+  }
+
+  // 별(과 첨부)을 상태에서 빼고 Blob 을 지운다(영구 삭제)
   async function removeStars(s, ids) {
     const gone = new Set(ids);
     const atts = s.state.attachments.filter((a) => gone.has(a.star_id));
@@ -286,7 +316,10 @@ export function createMockApi({
     }
     if (bytes.length > maxFileBytes) return { name, reason: 'too_large' };
     const hash = await hashBytes(bytes);
-    if (seen.has(hash) || s.state.attachments.some((a) => a.file_hash === hash)) return { name, reason: 'duplicate', hash };
+    if (seen.has(hash)) return { name, reason: 'duplicate', hash };
+    // 같은 파일(내용 지문)이 휴지통의 별에 있으면 in_trash(server/files.js hashState 와 같다)
+    const owner = s.state.attachments.find((a) => a.file_hash === hash);
+    if (owner) return { name, reason: findTrashed(s.state, owner.star_id) ? 'in_trash' : 'duplicate', hash };
     const type = String(file.type ?? '');
     const kind = isImageUpload(type, name.ext) ? 'image' : 'file';
     const blob = new Blob([bytes], { type: type || 'application/octet-stream' });
@@ -316,10 +349,12 @@ export function createMockApi({
     summary: route((s, range) => {
       const period = normalizePeriod({ from: q(range?.from), to: q(range?.to) });
       const st = s.state;
+      const live = liveStars(st);
       return {
-        in_period: st.stars.filter((x) => inPeriod(x.created_at, period)).length,
-        total: st.stars.length,
+        in_period: live.filter((x) => inPeriod(x.created_at, period)).length,
+        total: live.length,
         planets: st.planets.length,
+        trash: st.stars.length - live.length,
       };
     }),
 
@@ -374,8 +409,8 @@ export function createMockApi({
       let moved = 0;
       for (const star of s.state.stars) {
         if (star.planet_id === id) {
-          star.planet_id = target;
-          moved += 1;
+          star.planet_id = target; // 휴지통의 별도 함께 간다(되살리면 합친 행성으로)
+          if (alive(star)) moved += 1;
         }
       }
       s.state.planets = s.state.planets.filter((p) => p.id !== id);
@@ -398,12 +433,15 @@ export function createMockApi({
         return null; // 204
       }
       if (mode === 'delete') {
-        const ids = st.stars.filter((x) => x.planet_id === id).map((x) => x.id);
+        // 별은 휴지통으로(원래 이름을 남기고 미분류에 맡긴다). 행성만 사라진다
+        trashStars(s, liveStars(st).filter((x) => x.planet_id === id).map((x) => x.id));
+        parkTrashed(st, id);
         st.planets = st.planets.filter((p) => p.id !== id);
-        await removeStars(s, ids);
+        await s.commit();
         return null;
       }
-      if (st.stars.some((x) => x.planet_id === id)) throw fail(409, 'not_empty');
+      if (liveStars(st).some((x) => x.planet_id === id)) throw fail(409, 'not_empty');
+      parkTrashed(st, id);
       st.planets = st.planets.filter((p) => p.id !== id);
       await s.commit();
       return null;
@@ -423,7 +461,7 @@ export function createMockApi({
       const period = normalizePeriod({ from: q(from), to: q(to) });
       const pid = q(planet_id);
       const lim = q(limit);
-      let list = s.state.stars.filter((x) => inPeriod(x.created_at, period));
+      let list = liveStars(s.state).filter((x) => inPeriod(x.created_at, period));
       if (fav) list = list.filter((x) => x.fav);
       if (pid) list = list.filter((x) => x.planet_id === pid);
       list = [...list].sort(byNewest);
@@ -491,14 +529,14 @@ export function createMockApi({
       const days = remindDays(st);
       if (!days) return { days, total: 0, stars: [] };
       const cutoff = new Date(Date.now() - days * DAY_MS).toISOString();
-      const list = st.stars
+      const list = liveStars(st)
         .filter((x) => !x.remind_off_at && seenOf(st, x) < cutoff)
         .sort((a, b) => (seenOf(st, a) < seenOf(st, b) ? -1 : seenOf(st, a) > seenOf(st, b) ? 1 : a.row - b.row));
       return { days, total: list.length, stars: list.slice(0, n).map((x) => starJson(st, x)) };
     }),
 
     remindOff: route((s) => ({
-      stars: s.state.stars
+      stars: liveStars(s.state)
         .filter((x) => x.remind_off_at)
         .sort((a, b) => (a.remind_off_at < b.remind_off_at ? 1 : a.remind_off_at > b.remind_off_at ? -1 : b.row - a.row))
         .map((x) => starJson(s.state, x)),
@@ -547,19 +585,68 @@ export function createMockApi({
       return { moved };
     }),
 
+    // 지우기 = 휴지통으로(server/stars.js). 응답 이름은 그대로 deleted
     deleteStars: route(async (s, ids) => {
       const body = json({ ids }) ?? {};
       checkIds(body.ids);
-      const found = [...new Set(body.ids)].filter((id) => findStar(s.state, id));
-      if (found.length) await removeStars(s, found);
-      return { deleted: found.length };
+      const done = trashStars(s, body.ids);
+      if (done.length) await s.commit();
+      return { deleted: done.length };
     }),
 
     deleteStar: route(async (s, starId) => {
-      const star = findStar(s.state, String(starId));
-      if (!star) throw fail(404, 'not_found');
-      await removeStars(s, [star.id]);
+      const done = trashStars(s, [String(starId)]);
+      if (!done.length) throw fail(404, 'not_found');
+      await s.commit();
       return null; // 204
+    }),
+
+    /* ---------- 휴지통(server/trash.js) ---------- */
+    trash: route((s) => {
+      const st = s.state;
+      const list = st.stars
+        .filter((x) => !alive(x))
+        .sort((a, b) => (a.deleted_at < b.deleted_at ? 1 : a.deleted_at > b.deleted_at ? -1 : b.row - a.row));
+      return {
+        days: TRASH_DAYS,
+        stars: list.map((x) => ({
+          ...starJson(st, x),
+          deleted_at: x.deleted_at,
+          deleted_from: x.deleted_from ?? null,
+          purge_at: new Date(Date.parse(x.deleted_at) + TRASH_DAYS * DAY_MS).toISOString(),
+        })),
+      };
+    }),
+
+    restoreTrash: route(async (s, ids) => {
+      const body = json({ ids }) ?? {};
+      checkIds(body.ids);
+      const at = new Date().toISOString();
+      let restored = 0;
+      let unsorted = 0;
+      for (const id of new Set(body.ids)) {
+        const star = findTrashed(s.state, id);
+        if (!star) continue;
+        if (star.planet_id === UNSORTED_ID && star.deleted_from && star.deleted_from !== '미분류') unsorted += 1;
+        Object.assign(star, { deleted_at: null, deleted_from: null, seen_at: at }); // 되살리면 본 때도 지금으로
+        restored += 1;
+      }
+      if (restored) await s.commit();
+      return { restored, unsorted };
+    }),
+
+    purgeTrash: route(async (s, ids) => {
+      const body = json({ ids }) ?? {};
+      checkIds(body.ids);
+      const found = [...new Set(body.ids)].filter((id) => findTrashed(s.state, id));
+      if (found.length) await removeStars(s, found);
+      return { purged: found.length };
+    }),
+
+    emptyTrash: route(async (s) => {
+      const found = s.state.stars.filter((x) => !alive(x)).map((x) => x.id);
+      if (found.length) await removeStars(s, found);
+      return { purged: found.length };
     }),
 
     /**

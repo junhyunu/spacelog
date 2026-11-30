@@ -61,7 +61,8 @@ function view(state, { today, tz }) {
   const excluded = new Set(Array.isArray(state.chat?.excluded_planets) ? state.chat.excluded_planets : []);
   const planets = state.planets ?? [];
   const planetOf = (id) => planets.find((p) => p.id === id) ?? null;
-  const stars = (state.stars ?? []).filter((s) => !excluded.has(s.planet_id) && planetOf(s.planet_id));
+  // 휴지통의 별(deleted_at)은 관제탑이 읽지 않는다
+  const stars = (state.stars ?? []).filter((s) => !s.deleted_at && !excluded.has(s.planet_id) && planetOf(s.planet_id));
   const dayOf = (iso) => new Date(Date.parse(iso) + tz * 60_000).toISOString().slice(0, 10);
   const dayMs = (d) => Date.parse(`${d}T00:00:00Z`);
   const newest = (a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : (b.row ?? 0) - (a.row ?? 0));
@@ -376,7 +377,7 @@ export function createChat({ route, ready, tokenMs = 25, thinkMs = 400, persistM
 
   const findConv = (s, id) => s.state.conversations.find((c) => c.id === String(id)) ?? null;
   const findMsg = (s, id) => s.state.messages.find((m) => m.id === String(id)) ?? null;
-  const findStar = (s, id) => s.state.stars.find((x) => x.id === id) ?? null;
+  const findStar = (s, id) => s.state.stars.find((x) => x.id === id && !x.deleted_at) ?? null;
   const byTime = (a, b) => (a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : 0);
 
   function settingsRaw(s) {
@@ -399,9 +400,10 @@ export function createChat({ route, ready, tokenMs = 25, thinkMs = 400, persistM
   function settingsJson(s) {
     const c = settingsRaw(s);
     const ex = new Set(c.excluded_planets);
-    const total = s.state.stars.length;
-    const skipped = s.state.stars.filter((x) => ex.has(x.planet_id)).length;
-    const latest = s.state.stars.reduce((m, x) => (x.created_at > m ? x.created_at : m), s.state.chat_indexed_at ?? s.state.anchor ?? '');
+    const live = s.state.stars.filter((x) => !x.deleted_at);
+    const total = live.length;
+    const skipped = live.filter((x) => ex.has(x.planet_id)).length;
+    const latest = live.reduce((m, x) => (x.created_at > m ? x.created_at : m), s.state.chat_indexed_at ?? s.state.anchor ?? '');
     return {
       ...c,
       key: c.consented ? true : null,

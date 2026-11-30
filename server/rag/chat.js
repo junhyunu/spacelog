@@ -160,7 +160,7 @@ function registerConversations(app, { now, persistMs, heartbeatMs, log }) {
       WHERE conversation_id = ? AND status != 'running' AND content != ''
       ORDER BY created_at DESC, rowid DESC LIMIT ${HISTORY_MAX}`),
     message: db.prepare('SELECT * FROM messages WHERE id = ?'),
-    savedStar: db.prepare('SELECT id, planet_id, created_at FROM stars WHERE id = ?'),
+    savedStar: db.prepare('SELECT id, planet_id, created_at FROM stars WHERE id = ? AND deleted_at IS NULL'),
     setSavedStar: db.prepare('UPDATE messages SET saved_star_id = ? WHERE id = ?'),
     insertConversation: db.prepare('INSERT INTO conversations (id, title, created_at, updated_at, unread) VALUES (?, ?, ?, ?, 0)'),
     insertMessage: db.prepare(`INSERT INTO messages (id, conversation_id, role, content, sources, status, error, created_at)
@@ -170,7 +170,7 @@ function registerConversations(app, { now, persistMs, heartbeatMs, log }) {
     clearUnread: db.prepare('UPDATE conversations SET unread = 0 WHERE id = ?'),
     unreadCount: db.prepare('SELECT COUNT(*) AS n FROM conversations WHERE unread = 1'),
     deleteConversation: db.prepare('DELETE FROM conversations WHERE id = ?'),
-    star: db.prepare('SELECT id, title, planet_id, created_at FROM stars WHERE id = ?'),
+    star: db.prepare('SELECT id, title, planet_id, created_at FROM stars WHERE id = ? AND deleted_at IS NULL'), // 휴지통의 별은 없는 별로
     planets: db.prepare('SELECT id, name FROM planets ORDER BY slot'),
     planet: db.prepare('SELECT id, name FROM planets WHERE id = ?'),
     meta: db.prepare("SELECT value FROM meta WHERE key = 'chat_usage'"),

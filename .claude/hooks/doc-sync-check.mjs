@@ -1,0 +1,95 @@
+// Stop 훅: 코드를 고쳤는데 짝 문서(또는 체험판)를 안 고친 채 끝내려 하면 한 번 알려 준다.
+// 짝은 CLAUDE.md "바뀌면 같이 고칠 것" 표와 같다. 표를 고치면 아래 RULES 도 고친다.
+// 같은 변경 상태에 대해서는 한 번만 알린다(문서와 상관없는 변경이면 그냥 끝낼 수 있게).
+// 실패하는 검사(빠뜨리면 npm test 가 깨지는 것)는 web/src/test/docSync.test.js 에 있다. 이 훅은 그 밖의 것을 알리기만 한다.
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const TEST = /(^|\/)test\/|\.test\.js$/;
+
+// when: 바뀐 파일 중 이 규칙에 걸리는 것. docs: 이 중 하나라도 바뀌었으면 통과. what: 알릴 말
+const RULES = [
+  {
+    when: (p) => /^web\/(index\.html$|src\/(styles|ui|three)\/)/.test(p),
+    docs: ['DESIGN.md'],
+    what: '화면 파일이 바뀌었어요 → DESIGN.md 해당 장 + 15장 변경 이력(버전 올리기)',
+  },
+  {
+    when: (p) => /^server\/(?!rag\/).*\.js$/.test(p),
+    docs: ['DESIGN.md', 'web/demo/mockApi.js'],
+    what: '서버가 바뀌었어요 → 요청 · 응답이 바뀌었으면 DESIGN.md 7장과 체험판(web/demo/mockApi.js)',
+  },
+  {
+    when: (p) => p === 'package.json',
+    docs: ['CLAUDE.md', 'README.md'],
+    what: 'package.json 이 바뀌었어요 → 명령이 바뀌었으면 CLAUDE.md 명령어 표 · README',
+  },
+  {
+    when: (p) => /^rag\//.test(p),
+    docs: ['README.md'],
+    what: '관제탑 서버(rag/)가 바뀌었어요 → 설치 · 실행 · 알려진 제한이 바뀌었으면 README',
+  },
+  {
+    when: (p) => /^server\/(db|vault|trash)\.js$/.test(p),
+    docs: ['README.md'],
+    what: '데이터 저장 방식이 바뀌었어요 → 데이터 폴더 · 백업 설명이 바뀌었으면 README',
+  },
+];
+
+function git(args, cwd) {
+  return execFileSync('git', ['-c', 'core.quotepath=false', ...args], {
+    cwd,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+    maxBuffer: 64 * 1024 * 1024,
+  });
+}
+
+try {
+  let input = {};
+  try {
+    input = JSON.parse(readFileSync(0, 'utf8') || '{}');
+  } catch {}
+
+  const cwd = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
+
+  // 커밋되지 않은 변경(스테이지 포함)과 새 파일
+  const paths = git(['status', '--porcelain', '--untracked-files=all'], cwd)
+    .split('\n')
+    .filter(Boolean)
+    .map((l) => l.slice(3).split(' -> ').pop().replace(/^"|"$/g, ''));
+  const changed = new Set(paths);
+
+  const hits = [];
+  for (const rule of RULES) {
+    const files = paths.filter((p) => rule.when(p) && !TEST.test(p));
+    if (!files.length || rule.docs.some((d) => changed.has(d))) continue;
+    const shown = files.slice(0, 5).join(', ') + (files.length > 5 ? ` 외 ${files.length - 5}개` : '');
+    hits.push({ what: rule.what, shown });
+  }
+  if (hits.length === 0) process.exit(0);
+
+  // 같은 변경 상태에는 한 번만 알린다
+  const watched = [...new Set(paths.filter((p) => RULES.some((r) => r.when(p)) && !TEST.test(p)))].sort();
+  let diff = '';
+  try {
+    diff = git(['diff', 'HEAD', '--', ...watched], cwd);
+  } catch {}
+  const sig = createHash('sha1').update(watched.join('\n')).update(diff).digest('hex');
+  const mark = join(tmpdir(), `spacelog-doc-sync-${input.session_id || 'nosession'}.txt`);
+  if (existsSync(mark) && readFileSync(mark, 'utf8') === sig) process.exit(0);
+  writeFileSync(mark, sig);
+
+  const reason =
+    '짝 문서가 그대로예요. CLAUDE.md "바뀌면 같이 고칠 것" 표를 보고 확인하세요.\n' +
+    hits.map((h) => `- ${h.what} (바뀐 파일: ${h.shown})`).join('\n') +
+    '\n문서와 상관없는 변경(리팩터링 · 내부 동작 등)이면 고치지 말고, 그렇다고 사용자에게 한 줄로 알린 뒤 끝내세요.';
+
+  process.stdout.write(JSON.stringify({ decision: 'block', reason }));
+} catch {
+  // 훅이 실패해도 작업을 막지 않는다
+  process.exit(0);
+}

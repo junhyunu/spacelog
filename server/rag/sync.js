@@ -2,6 +2,7 @@
 // 원칙: 챗봇이 꺼져 있으면 파이썬에 아무 요청도 보내지 않는다. 빼 둔 행성의 별은 색인하지 않는다.
 // 상태는 rag_status 표에, 지워야 할 별 id 는 meta 'rag_removals' 에(별 행이 지워지면 rag_status 도 사라지므로) 남긴다.
 // 지울 목록은 별을 지우는 트랜잭션 안에서 적는다(recordRemovals). 커밋 뒤 서버가 꺼져도 잃지 않는다.
+// 휴지통의 별(deleted_at 이 있는 별)은 없는 별로 본다(server/trash.js). 되살리면 새 별처럼 다시 읽는다.
 import crypto from 'node:crypto';
 import path from 'node:path';
 
@@ -100,7 +101,7 @@ export function recordRemovals(db, ids, inFlight = null) {
 // --- 별 → 파이썬에 보낼 모양 ---
 export function starPayload(db, dataDir, id) {
   const star = db
-    .prepare('SELECT s.*, p.name AS planet_name FROM stars s JOIN planets p ON p.id = s.planet_id WHERE s.id = ?')
+    .prepare('SELECT s.*, p.name AS planet_name FROM stars s JOIN planets p ON p.id = s.planet_id WHERE s.id = ? AND s.deleted_at IS NULL')
     .get(id);
   if (!star) return null;
   const atts = db.prepare('SELECT * FROM attachments WHERE star_id = ? ORDER BY position').all(id);
@@ -144,7 +145,7 @@ export function contentHash({ payload, fileKeys }) {
 
 // 색인 상태 숫자. 상태 행이 없는 별(아직 한 번도 보지 않은 별)은 pending 으로 센다.
 export function indexCounts(db) {
-  const { total } = db.prepare('SELECT COUNT(*) AS total FROM stars').get();
+  const { total } = db.prepare('SELECT COUNT(*) AS total FROM stars WHERE deleted_at IS NULL').get();
   const counts = { done: 0, failed: 0, pending: 0, skipped: 0 };
   for (const r of db.prepare('SELECT status, COUNT(*) AS n FROM rag_status GROUP BY status').all()) counts[r.status] = r.n;
   return {
@@ -197,12 +198,12 @@ export function createSync({
 
   const q = {
     row: db.prepare('SELECT * FROM rag_status WHERE star_id = ?'),
-    exists: db.prepare('SELECT 1 FROM stars WHERE id = ?'),
-    planetOf: db.prepare('SELECT planet_id FROM stars WHERE id = ?'),
+    exists: db.prepare('SELECT 1 FROM stars WHERE id = ? AND deleted_at IS NULL'),
+    planetOf: db.prepare('SELECT planet_id FROM stars WHERE id = ? AND deleted_at IS NULL'),
     // 별이 그사이 지워졌으면 아무것도 쓰지 않는다(외래 키).
     upsert: db.prepare(`INSERT INTO rag_status (star_id, content_hash, status, error, notes, attempts, next_try_at, indexed_at)
       SELECT @star_id, @content_hash, @status, @error, @notes, @attempts, @next_try_at, @indexed_at
-       WHERE EXISTS (SELECT 1 FROM stars WHERE id = @star_id)
+       WHERE EXISTS (SELECT 1 FROM stars WHERE id = @star_id AND deleted_at IS NULL)
       ON CONFLICT(star_id) DO UPDATE SET content_hash = excluded.content_hash, status = excluded.status,
         error = excluded.error, notes = excluded.notes, attempts = excluded.attempts,
         next_try_at = excluded.next_try_at, indexed_at = excluded.indexed_at`),
@@ -485,7 +486,7 @@ export function createSync({
     }
 
     const excluded = new Set(readSettings(db).excluded_planets);
-    const stars = db.prepare('SELECT id, planet_id FROM stars ORDER BY created_at, id').all();
+    const stars = db.prepare('SELECT id, planet_id FROM stars WHERE deleted_at IS NULL ORDER BY created_at, id').all();
     const rows = new Map(db.prepare('SELECT * FROM rag_status').all().map((r) => [r.star_id, r]));
     const t = iso();
     for (const s of stars) {
@@ -572,13 +573,13 @@ export function createSync({
     // 지금 파이썬에 보내는 중인 별 id(없으면 null). 별을 지우는 트랜잭션이 recordRemovals 에 넘긴다.
     inFlight: () => current,
     markPlanet(planetId) {
-      markStars(db.prepare('SELECT id FROM stars WHERE planet_id = ?').all(planetId).map((r) => r.id), 'planet');
+      markStars(db.prepare('SELECT id FROM stars WHERE planet_id = ? AND deleted_at IS NULL').all(planetId).map((r) => r.id), 'planet');
     },
     // 새로 뺀 행성들: 그 별을 바로 skipped 로, 색인에 있었으면 지운다(켜져 있고 ready 면 지금, 아니면 켤 때).
     async excludePlanets(planetIds) {
       if (!planetIds.length) return;
       const stars = db
-        .prepare('SELECT id FROM stars WHERE planet_id IN (SELECT value FROM json_each(?))')
+        .prepare('SELECT id FROM stars WHERE planet_id IN (SELECT value FROM json_each(?)) AND deleted_at IS NULL')
         .all(JSON.stringify(planetIds))
         .map((r) => r.id);
       addRemovals(db, stars.filter((id) => wasSent(db, id, current)), log);

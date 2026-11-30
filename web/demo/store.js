@@ -217,7 +217,9 @@ export async function buildSeedState(anchor) {
   });
 
   const byKey = new Map();
-  for (const s of seed.stars) {
+  // 휴지통 예시(seed.trashed)도 같은 모양으로 넣고 deleted_at · deleted_from 을 붙인다(server/trash.js 와 같은 칸)
+  const planetName = (key) => (key ? seed.planets.find((p) => p.key === key)?.name : null) ?? '미분류';
+  for (const s of [...seed.stars, ...(seed.trashed ?? [])]) {
     const id = uuid();
     const atts = [];
     for (const f of s.files ?? []) {
@@ -251,6 +253,11 @@ export async function buildSeedState(anchor) {
       id, title, body, memo: '', fav: Boolean(s.fav), planet_id: planetId[s.p ?? 'unsorted'], created_at: s.created_at,
       seen_at: s.seen_at, row: state.row,
     };
+    if (s.deleted_at) {
+      // 원래 행성이 지워진 예시(gone)는 미분류에 맡겨 두고 그때의 이름을 남긴다
+      Object.assign(star, { deleted_at: s.deleted_at, deleted_from: s.gone ?? planetName(s.p) });
+      if (s.gone) star.planet_id = UNSORTED_ID;
+    }
     state.stars.push(star);
     if (s.key) byKey.set(s.key, { star, atts });
   }

@@ -31,7 +31,7 @@ export function createAnswers({ db, rag, now = Date.now, persistMs = PERSIST_MS,
     save: db.prepare('UPDATE messages SET content = ?, sources = ? WHERE id = ?'),
     finish: db.prepare('UPDATE messages SET content = ?, sources = ?, status = ?, error = ? WHERE id = ?'),
     touch: db.prepare('UPDATE conversations SET updated_at = ?, unread = CASE WHEN ? = 1 THEN 1 ELSE unread END WHERE id = ?'),
-    planetOf: db.prepare('SELECT planet_id FROM stars WHERE id = ?'),
+    planetOf: db.prepare('SELECT planet_id FROM stars WHERE id = ? AND deleted_at IS NULL'), // 휴지통의 별은 출처로 쓰지 않는다
   };
 
   function persist(j) {

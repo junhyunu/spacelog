@@ -147,7 +147,17 @@ export function registerFiles(app) {
     throw err;
   };
 
-  const hashExists = (hash) => db.prepare('SELECT 1 FROM attachments WHERE file_hash = ?').get(hash) !== undefined;
+  // 같은 파일(내용의 SHA-256 지문)을 찾는 곳은 여기 하나다. → null(없음) | 'duplicate'(살아 있는 별에 있음) | 'in_trash'(휴지통에 있음)
+  // 휴지통의 별도 첨부 행과 지문을 그대로 가지므로, 지운 파일을 다시 넣으면 "휴지통에서 되살려 주세요"라고 알린다.
+  // 출시(여러 사용자) 때: 지문 비교를 그 사용자의 별로만 좁힌다(attachments_hash 유일 색인도 (사용자, 지문)으로).
+  // 다른 사람이 같은 파일을 가졌는지는 알려 주지 않는다. docs/launch-notes.md 참고.
+  const hashQuery = db.prepare('SELECT s.deleted_at FROM attachments a JOIN stars s ON s.id = a.star_id WHERE a.file_hash = ?');
+  const hashState = (hash) => {
+    const row = hashQuery.get(hash);
+    if (row === undefined) return null;
+    return row.deleted_at ? 'in_trash' : 'duplicate';
+  };
+  const hashExists = (hash) => hashState(hash) !== null;
 
   // 링크 제목을 못 가져오면(오류 포함) null. 저장은 그래도 된다.
   async function linkTitleFor(url) {
@@ -160,12 +170,12 @@ export function registerFiles(app) {
   }
 
   // 파일 조각 하나를 보관함에 vault/<id>.<ext> 로 쓴다(흘려 쓰며 해시, 임시 파일은 saveUpload 가 치운다).
-  // → { attachment, stem } | { reason: 'too_large' | 'duplicate', hash? }. attachment 를 돌려준 뒤에는 부르는 쪽이 파일을 책임진다.
+  // → { attachment, stem } | { reason: 'too_large' | 'duplicate' | 'in_trash', hash? }. attachment 를 돌려준 뒤에는 부르는 쪽이 파일을 책임진다.
   async function storePart(part, id, isDuplicate) {
     const name = parseFileName(part.filename);
     const saved = await saveUpload(dataDir, part.file, { id, ext: name.ext, maxBytes, isDuplicate });
     if (saved.tooLarge) return { name, reason: 'too_large' };
-    if (saved.duplicate) return { name, reason: 'duplicate', hash: saved.hash };
+    if (saved.duplicate) return { name, reason: hashState(saved.hash) ?? 'duplicate', hash: saved.hash };
     const kind = isImageUpload(part.mimetype, name.ext) ? 'image' : 'file';
     // makeThumb 는 실패해도 던지지 않는다(null).
     const thumbPath = kind === 'image' ? await makeThumb(dataDir, saved.vaultPath, id) : null;
@@ -208,7 +218,7 @@ export function registerFiles(app) {
         if (taken.length === 0) throw err;
         for (const att of taken) {
           files.splice(files.indexOf(att), 1);
-          skipped.push({ file_name: att.file_name, reason: 'duplicate' });
+          skipped.push({ file_name: att.file_name, reason: hashState(att.file_hash) ?? 'duplicate' });
           await removeQuiet(att);
         }
       }

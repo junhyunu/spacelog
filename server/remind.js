@@ -53,7 +53,7 @@ export function registerRemind(app, { now = () => Date.now() } = {}) {
     const { days } = readRemindSettings(db);
     const cutoff = remindCutoff(now(), days);
     if (!cutoff) return { days, total: 0, stars: [] };
-    const where = 'WHERE remind_off_at IS NULL AND COALESCE(seen_at, created_at) < @cutoff';
+    const where = 'WHERE deleted_at IS NULL AND remind_off_at IS NULL AND COALESCE(seen_at, created_at) < @cutoff';
     const total = db.prepare(`SELECT COUNT(*) AS c FROM stars ${where}`).get({ cutoff }).c;
     const rows = db
       .prepare(`SELECT * FROM stars ${where} ORDER BY COALESCE(seen_at, created_at) ASC, rowid ASC LIMIT @n`)
@@ -62,7 +62,7 @@ export function registerRemind(app, { now = () => Date.now() } = {}) {
   });
 
   app.get('/api/remind/off', async () => ({
-    stars: starsToJson(db, db.prepare('SELECT * FROM stars WHERE remind_off_at IS NOT NULL ORDER BY remind_off_at DESC, rowid DESC').all()),
+    stars: starsToJson(db, db.prepare('SELECT * FROM stars WHERE deleted_at IS NULL AND remind_off_at IS NOT NULL ORDER BY remind_off_at DESC, rowid DESC').all()),
   }));
 
   app.post('/api/remind/off', async (req, reply) => {
@@ -73,8 +73,8 @@ export function registerRemind(app, { now = () => Date.now() } = {}) {
       const at = new Date(now()).toISOString();
       // 끄기: 끈 때를 적는다. 다시 받기: 끈 때를 지우고 본 때를 지금으로(바로 다시 블랙홀로 가지 않게)
       const upd = off
-        ? db.prepare('UPDATE stars SET remind_off_at = @at WHERE id = @id')
-        : db.prepare('UPDATE stars SET remind_off_at = NULL, seen_at = @at WHERE id = @id AND remind_off_at IS NOT NULL');
+        ? db.prepare('UPDATE stars SET remind_off_at = @at WHERE id = @id AND deleted_at IS NULL')
+        : db.prepare('UPDATE stars SET remind_off_at = NULL, seen_at = @at WHERE id = @id AND remind_off_at IS NOT NULL AND deleted_at IS NULL');
       const changed = db.transaction(() => [...new Set(ids)].filter((id) => upd.run({ id, at }).changes > 0).length)();
       return { changed };
     } catch (err) {

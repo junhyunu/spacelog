@@ -56,6 +56,8 @@
         <div class="hs-planets">
           <button type="button" id="hsNew" data-act="newPlanet"><span class="dot" aria-hidden="true"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>새 행성</button>
           <div class="dock" id="hDock" role="group" aria-labelledby="hDockLabel"></div>
+          <!-- 휴지통: 행성 목록 맨 아래에 고정. 누르면 휴지통 창(trash.js). 수는 trash.js가 채운다 -->
+          <button type="button" class="trash-row zero" id="hsTrash" aria-label="휴지통"><span class="dot" aria-hidden="true"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></span><span class="t">휴지통</span><span class="n">0</span></button>
         </div>
       </aside>
       <section id="hList" aria-label="별 목록">
@@ -118,6 +120,7 @@
       <div class="label" id="dockLabel">행성으로 바로 날아가기</div>
       <button type="button" id="wNewPlanet" data-act="newPlanet"><span class="dot" aria-hidden="true"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span><span class="t">새 행성</span></button>
       <div id="dock" class="dock" role="group" aria-labelledby="dockLabel"></div>
+      <button type="button" class="trash-row zero" id="wTrash" aria-label="휴지통"><span class="dot" aria-hidden="true"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></span><span class="t">휴지통</span><span class="n">0</span></button>
     </div>
     <div id="help" class="big">
       <button type="button" id="helpToggle" aria-expanded="true" aria-controls="helpKeys"><b class="ht">처음이라면, 이렇게 날아요</b><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -298,6 +301,11 @@
     <div class="row"><button type="button" class="btn ghost" id="acNo">취소</button><button type="submit" class="btn yellow" id="acYes">저장하기</button></div>
     <button type="button" class="leave" id="acLeave">회원 탈퇴</button>
   </form>
+</div>
+
+<!-- 휴지통 창: 지운 별을 30일 동안 둔다. 홈 · 우주 행성 목록 맨 아래 "휴지통"이 연다. 내용은 trash.js가 채운다 -->
+<div id="trashWin" class="authdlg" hidden>
+  <div class="card" id="tbCard" role="dialog" aria-modal="true" aria-labelledby="tbTitle"></div>
 </div>
 
 <div id="planetDel" hidden>
