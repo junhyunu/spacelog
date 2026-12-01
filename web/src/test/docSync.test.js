@@ -3,7 +3,8 @@
 // 2. api.js 의 모든 메서드 → 체험판 가짜 서버(web/demo/mockApi.js)에도 있다(새 기능은 체험판에도)
 // 3. DESIGN.md 맨 위 버전 = 15장 변경 이력의 마지막 버전
 // 4. package.json 의 모든 npm 스크립트 → CLAUDE.md 또는 README.md 에 적혀 있다
-// 5. 서비스 정책 문서(docs/service-policy.html · .md) = 데이터 파일(service-policy.data.mjs)로 만든 것, 근거가 있는 파일 · 줄을 가리킨다
+// 5. 서비스 정책 · 디자인 시스템 문서 = 각 데이터 파일로 만든 것, 근거가 있는 파일 · 줄을 가리킨다
+// 6. 디자인 시스템 미리보기의 클래스 · id 가 앱(CSS · 마크업)에 있다(미리보기 구조를 지어내지 않는다)
 // 내용이 맞는지는 여기서 알 수 없다. 이 검사는 "빠뜨림"만 잡는다.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -71,21 +72,30 @@ describe('문서', () => {
     expect({ version: head[1], date: head[2] }).toEqual({ version: last[1], date: last[2] });
   });
 
-  test('서비스 정책 문서(html · md)가 데이터 파일로 만든 것과 같다', async () => {
-    const { buildPolicy } = await import('../../../scripts/build-policy.mjs');
-    const { html, md } = await buildPolicy();
+  // 질문 카드 문서(서비스 정책 · 디자인 시스템): scripts/build-docs.mjs 의 DOCS
+  test.each([
+    ['서비스 정책', 'service-policy'],
+    ['디자인 시스템', 'design-system'],
+  ])('%s 문서(html · md)가 데이터 파일로 만든 것과 같다', async (name, base) => {
+    const { DOCS } = await import('../../../scripts/build-docs.mjs');
+    const build = DOCS.find((d) => d[0] === name)[1];
+    const { html, md } = await build();
     const lf = (s) => s.replace(/\r\n/g, '\n');
-    const hint = 'docs/service-policy.data.mjs 를 고친 뒤 npm run build:policy 를 돌린다(html · md 를 손으로 고치지 않는다)';
-    expect(lf(read('docs/service-policy.html')) === lf(html), hint).toBe(true);
-    expect(lf(read('docs/service-policy.md')) === lf(md), hint).toBe(true);
+    const hint = `docs/${base}.data.mjs 를 고친 뒤 npm run build:docs 를 돌린다(html · md 를 손으로 고치지 않는다)`;
+    expect(lf(read(`docs/${base}.html`)) === lf(html), hint).toBe(true);
+    expect(lf(read(`docs/${base}.md`)) === lf(md), hint).toBe(true);
   });
 
-  test('서비스 정책 문서의 근거(파일:줄 · DESIGN.md:미정 ID)가 저장소에 있는 파일 · 줄 · ID를 가리킨다', async () => {
-    const { TOPICS } = await import('../../../docs/service-policy.data.mjs');
+  test.each([['service-policy'], ['design-system']])('%s 문서의 근거(파일:줄 · DESIGN.md:미정 ID)가 저장소에 있는 파일 · 줄 · ID를 가리킨다', async (base) => {
+    const data = await import(`../../../docs/${base}.data.mjs`);
+    const { itemSources } = await import('../../../scripts/design-system/build.mjs');
+    // 서비스 정책은 질문 카드(TOPICS), 디자인 시스템은 항목(ITEMS)
+    const all = data.TOPICS ? data.TOPICS.flatMap((t) => t.qas).flatMap((qa) => qa.src) : data.ITEMS.flatMap(itemSources);
+    expect(all.length).toBeGreaterThan(10);
     const bad = [];
     const design = read('DESIGN.md');
-    for (const qa of TOPICS.flatMap((t) => t.qas)) {
-      for (const s of qa.src) {
+    {
+      for (const s of all) {
         // DESIGN.md 14장 미정 사항은 ID로 적는다(DESIGN.md:N1). 그 ID의 줄이 14장 표에 있어야 한다
         const id = /^DESIGN\.md:(N\d+)$/.exec(s);
         if (id) {
@@ -101,6 +111,26 @@ describe('문서', () => {
       }
     }
     expect(bad, `없는 파일 · 줄을 가리키는 근거: ${bad.join(', ')}`).toEqual([]);
+  });
+
+  // 디자인 시스템의 미리보기는 앱 CSS를 그대로 쓴다. 미리보기에 쓴 클래스 · id가 앱 CSS에 없으면 앱과 다른 모양을 지어낸 것이다
+  test('디자인 시스템 미리보기의 클래스 · id가 앱 CSS에 있다', async () => {
+    const { ITEMS } = await import('../../../docs/design-system.data.mjs');
+    const { itemPreviews, appCss } = await import('../../../scripts/design-system/build.mjs');
+    const css = appCss();
+    // 앱의 마크업(index.html · 화면 코드)에 그대로 있는 이름도 된다(스타일이 없는 id 등)
+    const ui = fs.readdirSync(path.join(ROOT, 'web/src/ui')).filter((f) => f.endsWith('.js')).map((f) => read(`web/src/ui/${f}`));
+    const markup = [read('web/index.html'), read('web/src/util.js'), ...ui].join('\n');
+    const inCss = (sel) => new RegExp(`${sel.replace(/[.#-]/g, '\\$&')}(?![\\w-])`).test(css);
+    const inMarkup = (name) => new RegExp(`["' ]${name.replace(/-/g, '\\-')}["' ]`).test(markup);
+    const bad = new Set();
+    for (const it of ITEMS) {
+      for (const h of itemPreviews(it)) {
+        for (const m of h.matchAll(/class="([^"]*)"/g)) for (const c of m[1].split(/\s+/).filter(Boolean)) if (!/^(st|dsx)-/.test(c) && !inCss(`.${c}`) && !inMarkup(c)) bad.add(`${it.id}: .${c}`);
+        for (const m of h.matchAll(/\sid="([^"]+)"/g)) if (!inCss(`#${m[1]}`) && !inMarkup(m[1])) bad.add(`${it.id}: #${m[1]}`);
+      }
+    }
+    expect([...bad], `앱 CSS에 없는 클래스 · id(미리보기 구조를 앱에서 그대로 가져온다): ${[...bad].join(', ')}`).toEqual([]);
   });
 
   test('package.json 의 모든 npm 스크립트가 CLAUDE.md 또는 README.md 에 적혀 있다', () => {

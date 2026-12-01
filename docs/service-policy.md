@@ -10,7 +10,7 @@ _서비스 담당자용 · 실제 앱 기준_
 
 기준: 저장소 `a963e7d 2026-12-01 14:46` · 만든 날 2026-11-30 · 근거는 카드마다 '근거' 줄에 있습니다.
 
-> 이 파일과 service-policy.html 은 `docs/service-policy.data.mjs`에서 `npm run build:policy`로 만든다. 직접 고치지 않는다.
+> 이 파일과 service-policy.html 은 `docs/service-policy.data.mjs`에서 `npm run build:docs`로 만든다. 직접 고치지 않는다.
 
 ## 핵심 숫자
 

@@ -1,4 +1,4 @@
-// 서비스 정책 문서(docs/service-policy.html · .md)의 내용. 이 파일만 고치고 `npm run build:policy`로 두 파일을 다시 만든다.
+// 서비스 정책 문서(docs/service-policy.html · .md)의 내용. 이 파일만 고치고 `npm run build:docs`로 두 파일을 다시 만든다.
 // 두 파일을 손으로 고치면 npm test(docSync.test.js)가 실패한다.
 // 카드마다 근거(파일:줄 또는 파일:시작-끝)를 단다. DESIGN.md 14장 미정 사항은 줄 대신 ID로 적는다(DESIGN.md:N1): 앞 장이 바뀌어 줄이 밀려도 맞다.
 // 근거가 없는 내용은 넣지 않는다.

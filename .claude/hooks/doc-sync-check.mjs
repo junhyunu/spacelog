@@ -44,10 +44,16 @@ const RULES = [
     what: '데이터 저장 방식이 바뀌었어요 → 데이터 폴더 · 백업 설명이 바뀌었으면 README',
   },
   {
+    // 화면 스타일: 디자인 시스템 문서의 항목 · 근거 줄(토큰 표 · 미리보기 모양 · 상태 표 값은 앱 CSS에서 저절로 따라온다)
+    when: (p) => /^web\/src\/styles\/.+\.css$/.test(p),
+    docs: ['docs/design-system.data.mjs'],
+    what: '화면 스타일이 바뀌었어요 → 부품 모양 · 규칙이 바뀌었거나 근거 줄이 밀렸으면 docs/design-system.data.mjs(항목 · 근거 줄 범위 · 기준 커밋 · 바뀐 것 한 줄)를 고치고 npm run build:docs',
+  },
+  {
     // 정책(한도 · 기간 · 보내는 것 · 미정 사항)이 들어 있는 곳
     when: (p) => /^(server\/.*\.js|rag\/.*|web\/src\/ui\/\w+Logic\.js|web\/src\/api\.js|docs\/launch-notes\.md)$/.test(p),
     docs: ['docs/service-policy.data.mjs'],
-    what: '정책이 들어 있는 파일이 바뀌었어요 → 한도 · 기간 · 동작 · 미정 사항이 바뀌었거나 근거 줄이 밀렸으면 docs/service-policy.data.mjs(카드 · 근거 줄 범위 · 기준 커밋 · 바뀐 것 한 줄)를 고치고 npm run build:policy',
+    what: '정책이 들어 있는 파일이 바뀌었어요 → 한도 · 기간 · 동작 · 미정 사항이 바뀌었거나 근거 줄이 밀렸으면 docs/service-policy.data.mjs(카드 · 근거 줄 범위 · 기준 커밋 · 바뀐 것 한 줄)를 고치고 npm run build:docs',
   },
 ];
 

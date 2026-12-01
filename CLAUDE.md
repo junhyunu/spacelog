@@ -5,7 +5,8 @@
 - 개인 프로젝트다(혼자 작업). 범위는 웹 하나. 탐사선 · 수집 앱은 만들지 않는다.
 - 설치 · 실행 · 데이터 폴더 · 챗봇(화면 이름 "관제탑") · 체험판 배포는 `README.md`에 있다.
 - 실제 서비스로 출시할 때 다시 볼 결정은 `docs/launch-notes.md`에 모은다.
-- 지금까지 정한 서비스 정책(한도 · 기간 · 동작 · 미정)은 `docs/service-policy.md`(+ 같은 내용의 `.html`)에 있다. 실제 앱 기준이고, 카드마다 저장소 근거(파일:줄 범위, DESIGN.md 미정 사항은 ID)가 붙는다. 근거 없는 내용은 넣지 않는다. 내용은 `docs/service-policy.data.mjs`에서만 고치고 `npm run build:policy`로 두 파일을 만든다.
+- 지금까지 정한 서비스 정책(한도 · 기간 · 동작 · 미정)은 `docs/service-policy.md`(+ 같은 내용의 `.html`)에 있다. 실제 앱 기준이고, 카드마다 저장소 근거(파일:줄 범위, DESIGN.md 미정 사항은 ID)가 붙는다. 근거 없는 내용은 넣지 않는다. 내용은 `docs/service-policy.data.mjs`에서만 고치고 `npm run build:docs`로 두 파일을 만든다.
+- 화면을 만들 때 찾아보는 디자인 시스템(부품 명세서: 토큰 · 부품 · 규칙, 실제 부품 미리보기 · 상태 표)은 `docs/design-system.html`(+ `.md`)에 있다. 원본은 DESIGN.md이고, 정책 문서와 같은 근거 규칙으로 `docs/design-system.data.mjs`에서 만든다. 미리보기는 앱 CSS를 그대로 써서 그리고(`scripts/design-system/`), 상태 표의 값은 문서를 연 브라우저가 그림에서 바로 잰다. 미리보기의 구조 · 문구는 앱에서 그대로 가져온다(지어내지 않는다).
 - 화면의 모양 · 동작 · 문구 규칙은 `DESIGN.md`에 있다. **화면을 만들거나 고치기 전에 DESIGN.md 0장의 읽는 순서를 따른다.**
 
 ## 구조
@@ -21,6 +22,7 @@
 | `docs/superpowers/` | 기능별 스펙 · 계획 문서 |
 | `docs/launch-notes.md` | 출시(여러 사용자 · 배포) 때 고칠 것. 지금은 개인용이라 미뤄 둔 결정 |
 | `docs/service-policy.md` · `.html` · `.data.mjs` | 서비스 정책 문서(서비스 담당자용, 실제 앱 기준). 내용은 `.data.mjs` 하나에 두고 두 파일을 만든다 |
+| `docs/design-system.md` · `.html` · `.data.mjs` | 디자인 시스템 문서(화면을 만드는 사람용). 부품 명세서 형식, 만드는 법은 `scripts/design-system/` |
 
 ## 명령어
 
@@ -33,7 +35,7 @@
 | `npm run build:demo` · `preview:demo` | 서버 없는 체험판 빌드 · 미리보기(4850) |
 | `npm run deploy:demo` | 체험판을 Vercel에 올린다(밖으로 나가는 일이라 허락받고 한다) |
 | `npm run build:abtest` | 비교 테스트용 `universe.html` 다시 만들기 |
-| `npm run build:policy` | `docs/service-policy.data.mjs`로 서비스 정책 문서 `.html` · `.md`를 함께 만든다 |
+| `npm run build:docs` | 문서 두 개(서비스 정책 · 디자인 시스템)를 각 `.data.mjs`로 `.html` · `.md` 함께 만든다(`scripts/build-docs.mjs`) |
 
 ## 작업 규칙
 
@@ -59,12 +61,13 @@
 | 관제탑 서버(`rag/`) · 설치 · 실행 방법 | README |
 | 출시 때 다시 볼 결정(개인용이라 미룬 것) | `docs/launch-notes.md` |
 | 기능 하나를 새로 만듦 | `docs/superpowers/specs/`에 스펙 한 장 |
-| 정책(한도 · 기간 · 동작 · 보내는 것 · 미정 사항)이 바뀜: `server/` · `rag/` · `web/src/ui/*Logic.js` · `web/src/api.js` · `docs/launch-notes.md` | `docs/service-policy.data.mjs`(해당 카드 · 근거 줄 범위 · 기준 커밋 · 바뀐 것 한 줄) → `npm run build:policy`로 `.md` · `.html`을 다시 만든다 |
+| 정책(한도 · 기간 · 동작 · 보내는 것 · 미정 사항)이 바뀜: `server/` · `rag/` · `web/src/ui/*Logic.js` · `web/src/api.js` · `docs/launch-notes.md` | `docs/service-policy.data.mjs`(해당 카드 · 근거 줄 범위 · 기준 커밋 · 바뀐 것 한 줄) → `npm run build:docs`로 `.md` · `.html`을 다시 만든다 |
+| 화면 스타일(`web/src/styles/*.css`, 특히 `tokens.css`) · 부품 모양 · 문구 규칙 | `docs/design-system.data.mjs`(해당 항목 · 근거 줄 범위 · 기준 커밋 · 바뀐 것 한 줄) → `npm run build:docs`. 토큰 표 · 미리보기 모양 · 상태 표 값은 저절로 따라온다 |
 
 빠뜨림을 잡는 장치는 둘이다.
 
 - **훅(`.claude/hooks/doc-sync-check.mjs`)**: 위 표의 앞쪽 파일이 바뀌었는데 짝이 그대로인 채 끝내려 하면 한 번 알려 준다. 같은 상태에서는 다시 알리지 않는다. 짝과 상관없는 변경(리팩터링 · 내부 동작)이면 그렇다고 사용자에게 한 줄로 말하고 끝낸다. 표를 고치면 훅의 `RULES`도 고친다.
-- **테스트(`web/src/test/docSync.test.js`, `npm test`)**: 놓치면 안 되는 것은 실패로 막는다. 서버의 모든 `/api` 요청이 `api.js`에 있는지, `api.js`의 모든 메서드가 체험판에 있는지, DESIGN.md 맨 위 버전이 15장 마지막 이력과 같은지, 모든 npm 스크립트가 문서에 있는지, 서비스 정책 문서 두 파일이 데이터 파일로 만든 것과 같고 근거가 있는 파일 · 줄 · 미정 ID를 가리키는지. 체험판의 응답 모양은 `demoApi.test.js`가 실제 서버와 맞대어 본다.
+- **테스트(`web/src/test/docSync.test.js`, `npm test`)**: 놓치면 안 되는 것은 실패로 막는다. 서버의 모든 `/api` 요청이 `api.js`에 있는지, `api.js`의 모든 메서드가 체험판에 있는지, DESIGN.md 맨 위 버전이 15장 마지막 이력과 같은지, 모든 npm 스크립트가 문서에 있는지, 서비스 정책 · 디자인 시스템 문서가 각 데이터 파일로 만든 것과 같고 근거가 있는 파일 · 줄 · 미정 ID를 가리키는지. 체험판의 응답 모양은 `demoApi.test.js`가 실제 서버와 맞대어 본다.
 
 두 장치는 빠뜨림만 잡는다. 문서 내용이 맞는지는 바뀐 것을 보여 줄 때 함께 확인받는다.
 
