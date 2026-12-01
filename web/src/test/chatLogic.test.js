@@ -23,6 +23,7 @@ import {
   sourceCardModel,
   titleFrom,
   unavailableMessage,
+  answerBlocks,
 } from '../ui/chatLogic.js';
 
 const planets = [
@@ -338,4 +339,41 @@ describe('isLongAnswer', () => {
   test('599 chars → no', () => expect(isLongAnswer('가'.repeat(599))).toBe(false));
   test('12 lines → yes', () => expect(isLongAnswer(Array.from({ length: 12 }, (_, i) => `${i + 1}. 항목`).join('\n'))).toBe(true));
   test('11 lines → no', () => expect(isLongAnswer(Array.from({ length: 11 }, (_, i) => `${i + 1}. 항목`).join('\n'))).toBe(false));
+});
+
+describe('answerBlocks: 답 글의 소제목 · 목록 · 문단', () => {
+  test('번호 소제목 · 라벨 목록 · 문단으로 나눈다', () => {
+    const text = '정리했어요.\n\n1. 수업 개요\n- 기간: 3주\n- 방식: 오전 이론\n\n2. 주차별로 배운 것\n- 1주차: Flask\n그 뒤로 이어진 문단이에요.';
+    expect(answerBlocks(text)).toEqual([
+      { type: 'p', text: '정리했어요.' },
+      { type: 'h', text: '1. 수업 개요' },
+      { type: 'ul', items: [{ label: '기간:', text: ' 3주' }, { label: '방식:', text: ' 오전 이론' }] },
+      { type: 'h', text: '2. 주차별로 배운 것' },
+      { type: 'ul', items: [{ label: '1주차:', text: ' Flask' }] },
+      { type: 'p', text: '그 뒤로 이어진 문단이에요.' },
+    ]);
+  });
+  test('마침표로 끝나거나 긴 번호 줄은 소제목이 아니라 문단이다', () => {
+    expect(answerBlocks('1. 파이썬을 복습했어요.')).toEqual([{ type: 'p', text: '1. 파이썬을 복습했어요.' }]);
+    const long = '1. 이 줄은 소제목이라고 하기에는 너무 길어서 삼십 자를 훌쩍 넘는 줄';
+    expect(answerBlocks(long)[0].type).toBe('p');
+  });
+  test('라벨은 짧고 ":" 뒤가 띄어쓰기일 때만(주소 · 긴 문장은 라벨이 아니다)', () => {
+    expect(answerBlocks('- https://example.com 링크')[0].items[0]).toEqual({ label: '', text: 'https://example.com 링크' });
+    expect(answerBlocks('- 이 문장은 라벨이라고 보기에는 너무 길어요: 내용')[0].items[0].label).toBe('');
+    expect(answerBlocks('- 메모:')[0].items[0]).toEqual({ label: '메모:', text: '' });
+  });
+  test('이어진 줄은 한 문단(줄바꿈 유지), 빈 줄은 끊는다 · 빈 글은 빈 목록', () => {
+    expect(answerBlocks('첫 줄\n둘째 줄\n\n셋째')).toEqual([{ type: 'p', text: '첫 줄\n둘째 줄' }, { type: 'p', text: '셋째' }]);
+    expect(answerBlocks('')).toEqual([]);
+    expect(answerBlocks(null)).toEqual([]);
+  });
+  test('번호 목록(":"가 있거나 번호 줄이 이어지면)은 소제목이 아니다', () => {
+    expect(answerBlocks('1. 읽기: 글로 바꾸기\n2. 자르기: 500자')).toEqual([{ type: 'p', text: '1. 읽기: 글로 바꾸기\n2. 자르기: 500자' }]);
+    expect(answerBlocks('1. 개인 기록 검색 챗봇\n2. 강의 자료 요약기')[0].type).toBe('p');
+    expect(answerBlocks('1. 과정에 대한 생각\n- 좋았어요')[0]).toEqual({ type: 'h', text: '1. 과정에 대한 생각' });
+  });
+  test('HTML처럼 보이는 글도 글자 그대로 둔다(그리는 쪽이 textContent로 넣는다)', () => {
+    expect(answerBlocks('<b>굵게</b>')).toEqual([{ type: 'p', text: '<b>굵게</b>' }]);
+  });
 });

@@ -148,6 +148,17 @@ body:has(#left.drawer) #chatBtn{visibility:hidden}
 .b.bot{align-self:flex-start;background:var(--white);border-bottom-left-radius:4px;max-width:94%}
 .b .tx{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .b .tx:empty{display:none}
+/* 관제탑 답의 계층(answerText.js · chatLogic.js answerBlocks): 소제목 15.5px / 800 · 목록 라벨 700 · 본문 500(말풍선 글자 그대로).
+   간격도 계층이다: 섹션 위 14px, 문단 · 목록 사이 8px, 목록 항목 사이 6px. 목록은 "- " 대신 점, 둘째 줄부터 점 뒤에 맞춰 들여 쓴다 */
+.fmt,.b .tx.fmt{white-space:normal}
+.fmt p{margin:0 0 8px;white-space:pre-wrap}
+.fmt .ah{margin:14px 0 4px;font-size:15.5px;font-weight:800;line-height:1.4}
+.fmt ul{margin:0 0 8px;padding:0;list-style:none}
+.fmt li{position:relative;margin:0 0 6px;padding-left:14px}
+.fmt li::before{content:"";position:absolute;left:3px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--mute)}
+.fmt .lb{font-weight:700}
+.fmt>:first-child{margin-top:0}
+.fmt>:last-child{margin-bottom:0}
 .b .note{margin:0;font-size:12.5px;color:var(--mute)}
 .b .tx:not(:empty)+.note{margin-top:4px}
 .b .note.err{color:var(--danger-text);font-weight:600}
@@ -236,6 +247,12 @@ button.src{cursor:pointer}
 #chatRead .btn.cr-back{display:none} /* 넓은 화면은 ✕만, 좁은 화면은 ←만 */
 #chatRead .cr-body{flex:1;min-height:0;overflow-y:auto;padding:18px 24px 20px;outline:0}
 #chatRead .cr-tx{margin:0;font-size:16px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+/* 크게 보기(본문 16px): 소제목 17px, 섹션 위 18px, 점 자리 16px */
+#chatRead .cr-tx.fmt{white-space:normal}
+#chatRead .fmt .ah{font-size:17px;margin-top:18px}
+#chatRead .fmt>:first-child{margin-top:0}
+#chatRead .fmt li{padding-left:16px}
+#chatRead .fmt li::before{top:.8em}
 #chatRead .cr-srcs:empty{display:none}
 #chatRead .cr-srcs{margin-top:20px}
 #chatRead .cr-foot{flex:none;display:flex;justify-content:flex-end;gap:var(--gap-2);flex-wrap:wrap;padding:12px 16px;border-top:var(--line) solid var(--ink);background:var(--panel-2)}

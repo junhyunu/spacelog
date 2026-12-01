@@ -228,3 +228,67 @@ export function isLongAnswer(content) {
   if (!t) return false;
   return t.length >= LONG_ANSWER_CHARS || t.split('\n').length >= LONG_ANSWER_LINES;
 }
+
+// ---------- 답 글의 계층(소제목 · 목록 · 문단) ----------
+// 관제탑은 마크다운 기호를 쓰지 않고(rag/prompts.py), 섹션 제목은 "1. 제목" 한 줄로, 목록은 "- 라벨: 내용"으로 쓴다.
+// 그 줄 모양만 알아보아 덩어리로 나눈다. 글은 그대로 두고(화면은 textContent로만 넣는다) 모양만 다르게 그린다.
+const HEADING_MAX = 30; // 소제목으로 볼 줄의 최대 글자 수(코드 포인트)
+const LABEL_MAX = 12; // 목록 줄 첫 ":" 앞을 라벨로 볼 최대 글자 수
+const HEADING = /^\d{1,2}[.)]\s+\S/;
+const BULLET = /^[-•*]\s+(.*)$/;
+
+/** 목록 줄 하나 → { label, text }. 첫 ":" 앞이 짧고(12자 이하) ":" 뒤가 띄어쓰기거나 끝이면 그 앞(":" 포함)이 라벨이다(주소의 "https:"는 라벨이 아니다). */
+function listItem(body) {
+  const i = body.indexOf(':');
+  const after = body[i + 1];
+  if (i > 0 && chars(body.slice(0, i)).length <= LABEL_MAX && (after === undefined || after === ' ')) {
+    return { label: body.slice(0, i + 1), text: body.slice(i + 1) };
+  }
+  return { label: '', text: body };
+}
+
+/**
+ * 답 글 → 덩어리 목록. { type: 'h', text } 소제목 · { type: 'ul', items: [{ label, text }] } 목록 · { type: 'p', text } 문단.
+ * 소제목: "1. 제목"처럼 번호로 시작하고 30자 이하이며 마침표 · 물음표 · 느낌표로 끝나지 않는 줄(문장이 아닌 줄).
+ *   ":"가 있거나(번호 목록 "1. 읽기: …") 다음 줄도 번호 줄이면(이어진 번호 목록) 소제목이 아니라 문단 줄로 둔다.
+ * 목록: "- " · "• " · "* "로 시작하는 줄. 빈 줄은 문단 · 목록을 끊는다. 이어진 보통 줄은 한 문단(줄바꿈은 남긴다).
+ */
+export function answerBlocks(text) {
+  const out = [];
+  let para = null;
+  let list = null;
+  const lines = String(text ?? '').split('\n').map((l) => l.trim());
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line) {
+      para = null;
+      list = null;
+      continue;
+    }
+    const next = lines.slice(i + 1).find(Boolean) ?? '';
+    const heading = HEADING.test(line) && chars(line).length <= HEADING_MAX && !/[.?!]$/.test(line) && !line.includes(':') && !HEADING.test(next);
+    if (heading) {
+      para = null;
+      list = null;
+      out.push({ type: 'h', text: line });
+      continue;
+    }
+    const b = BULLET.exec(line);
+    if (b) {
+      para = null;
+      if (!list) {
+        list = { type: 'ul', items: [] };
+        out.push(list);
+      }
+      list.items.push(listItem(b[1]));
+      continue;
+    }
+    list = null;
+    if (para) para.text += `\n${line}`;
+    else {
+      para = { type: 'p', text: line };
+      out.push(para);
+    }
+  }
+  return out;
+}

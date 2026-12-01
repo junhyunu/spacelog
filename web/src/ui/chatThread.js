@@ -1,10 +1,12 @@
 // 챗봇 대화 화면(2차 스펙 7장 "대화 화면"): 말풍선 · 흘려 받기(SSE) · 멈추기 · 출처 카드 · 별로 저장 · 입력칸.
-// 답 글은 마크다운으로 그리지 않는다: textContent(줄바꿈은 CSS pre-wrap). 서버 · 모델 글은 모두 textContent나 esc().
+// 답 글은 마크다운으로 그리지 않는다: 줄 모양(소제목 · 목록 · 문단)만 알아보아 textContent로 나눠 넣는다(answerText.js).
+// 사용자 글은 textContent 그대로(줄바꿈은 CSS pre-wrap). 서버 · 모델 글은 모두 textContent나 esc().
 // 흘려 받기를 구독하는 동안 서버는 "보고 있음"으로 친다(읽지 않음을 켜지 않는다). 그래서 화면을 떠나면 바로 끊는다.
 import { api } from '../api.js';
 import { store } from '../store.js';
 import { esc, ico } from '../util.js';
 import { answerAnnouncement, askMeta, canSend, counterText, errorMessage, isLongAnswer, quickQuestions, savedStarSource, sourceCardModel, titleFrom } from './chatLogic.js';
+import { paintAnswer } from './answerText.js';
 import { openRead } from './chatRead.js';
 import { toast } from './toast.js';
 
@@ -200,13 +202,13 @@ function paintAll(t) {
   scrollDown(t, true);
 }
 
-// 말풍선 하나. 사용자 · 모델 글은 textContent로만 넣는다.
+// 말풍선 하나. 사용자 · 모델 글은 textContent로만 넣는다. 답은 소제목 · 목록 · 문단으로 나눠 그리므로 div(.tx.fmt)다.
 function bubble(m) {
   const li = document.createElement('div');
   li.className = `b ${m.role === 'user' ? 'user' : 'bot'}`;
   li.dataset.id = m.id;
-  const tx = document.createElement('p');
-  tx.className = 'tx';
+  const tx = document.createElement(m.role === 'user' ? 'p' : 'div');
+  tx.className = m.role === 'user' ? 'tx' : 'tx fmt';
   li.appendChild(tx);
   if (m.role === 'user') {
     tx.textContent = m.content ?? '';
@@ -219,7 +221,7 @@ function bubble(m) {
 function paintBot(li, m) {
   const tx = li.querySelector('.tx');
   const running = m.status === 'running';
-  tx.textContent = m.content ?? '';
+  paintAnswer(tx, m.content ?? '');
   li.classList.toggle('running', running);
   li.setAttribute('aria-busy', String(running));
   // 상태 줄: 만드는 중 · 멈춤 · 실패
@@ -398,7 +400,7 @@ function subscribe(t, m) {
       m.content = `${m.content ?? ''}${text}`;
       const el = msgEl(t, m.id);
       if (el) {
-        el.querySelector('.tx').textContent = m.content;
+        paintAnswer(el.querySelector('.tx'), m.content);
         el.querySelector('.note')?.remove();
       }
       scrollDown(t);

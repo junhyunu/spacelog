@@ -1,9 +1,10 @@
 // 챗봇 긴 답 "크게 보기"(chatThread.js 말풍선의 [크게 보기]). 답 하나를 넓게 읽는 창.
 // 넓은 화면: 뒤를 어둡게 덮고 가운데에 읽기 창(폭 680px). 좁은 화면(760px 이하): 챗봇 위에 꽉 찬 화면, 머리 왼쪽 ← "대화로".
-// 위: 물어본 말 한 줄. 가운데: 답 전체(말풍선과 같이 textContent · 줄바꿈 그대로, 마크다운은 그리지 않는다) · 근거.
+// 위: 물어본 말 한 줄. 가운데: 답 전체(말풍선과 같이 소제목 · 목록 · 문단으로 나눠 textContent로, 마크다운은 그리지 않는다) · 근거.
 // 아래: [복사] [별로 저장 | 띄운 별 보기 →]. 저장 · 근거 · 띄운 별은 창을 닫고 말풍선의 같은 동작을 한다.
 // 닫기: ✕ · ← · Esc · 바깥(어두운 곳) 누르기. 닫으면 초점은 그 말풍선의 [크게 보기]로 돌아간다.
 import { esc, ico } from '../util.js';
+import { paintAnswer } from './answerText.js';
 import { savedStarSource, sourceCardModel } from './chatLogic.js';
 import { registerEscape } from './escape.js';
 import { trapTab } from './planetForm.js';
@@ -26,7 +27,7 @@ function build() {
     '<div class="cr-hd"><h2 id="crTitle">답 크게 보기</h2><p class="cr-q" id="crQ"></p></div>' +
     `<button type="button" class="btn x cr-x" data-cr="close" aria-label="닫기">${ico('x')}</button>` +
     '</header>' +
-    '<div class="cr-body" tabindex="-1"><p class="cr-tx" id="crText"></p><div class="cr-srcs srcs" id="crSrcs"></div></div>' +
+    '<div class="cr-body" tabindex="-1"><div class="cr-tx fmt" id="crText"></div><div class="cr-srcs srcs" id="crSrcs"></div></div>' +
     '<footer class="cr-foot" id="crFoot"></footer>' +
     '</section>';
   document.body.appendChild(box);
@@ -78,7 +79,7 @@ export function openRead(m, question, actions = {}, returnTo = () => null) {
   current = { m, actions, returnTo };
   $('crQ').textContent = question ? `Q. ${question}` : '';
   $('crQ').hidden = !question;
-  $('crText').textContent = m.content ?? '';
+  paintAnswer($('crText'), m.content ?? '');
   $('crSrcs').innerHTML = sourcesHtml(m);
   $('crFoot').innerHTML = footHtml(m);
   box.hidden = false;
