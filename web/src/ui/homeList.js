@@ -48,6 +48,7 @@ let all = null; // 검색용: 모든 기간의 별. null이면 필요할 때 다
 let allLoading = null;
 let ready = false;
 let onOpenStar = () => {};
+let closeOnReturn = false; // "우주에서 보기"로 나갔다: 돌아오면 상세를 닫는다
 let backY = 0; // 상세를 열기 전의 스크롤 자리(목록으로 돌아올 때 되돌린다)
 let sideOpen = false; // 좁은 화면의 행성 서랍이 열려 있는지
 let sideOpener = null; // 서랍을 연 버튼(로고 옆 아이콘 · 행성 버튼). 닫으면 초점을 거기로 돌린다
@@ -265,7 +266,8 @@ export function renderHomeList() {
   paintPeriod();
   paintSide(planets, stars);
   const selPlanet = S.planet === 'all' ? null : planets.find((p) => same(p.id, S.planet));
-  $('hPlanetBtnName').textContent = selPlanet ? selPlanet.name : '전체 보기';
+  // 좁은 화면(360px 폰)에서는 "전체 보기"가 "전체 …"로 잘려 "전체"로 줄인다(DESIGN.md 6장 거르기 줄). 화면 폭이 바뀌면 다시 그린다
+  $('hPlanetBtnName').textContent = selPlanet ? selPlanet.name : narrowMq.matches ? '전체' : '전체 보기';
   const pdot = $('hPlanetBtn').querySelector('.dot');
   pdot.classList.toggle('all', !selPlanet);
   pdot.style.background = selPlanet ? faceOf(selPlanet) : '';
@@ -305,7 +307,11 @@ function paintDetail(planets, list) {
       total,
       onPrev: () => stepDetail(-1),
       onNext: () => stepDetail(1),
-      onFly: () => flushMemo().then(() => onOpenStar(star)),
+      // 우주에서 돌아오면 목록으로(DESIGN.md 6장 홈 상세). 닫는 것은 돌아올 때(leavingWorld): 빨려 들어가는 중인 상세를 갈아 끼우지 않게
+      onFly: () => flushMemo().then(() => {
+        closeOnReturn = true;
+        onOpenStar(star);
+      }),
       // 행성을 옮겼다: 다시 그리면 목록에 남았는지에 따라 상세에 머물거나 목록으로 돌아간다
       onMoved: () => {
         renderHomeList();
@@ -627,6 +633,7 @@ export function initHomeList({ openStar } = {}) {
   narrowMq.addEventListener?.('change', () => {
     setSide(false, { focus: false });
     setPeriodOpen(false);
+    if (!store.state.inWorld && !$('home').hidden && !$('home').inert) renderHomeList(); // 행성 버튼 글자(전체 / 전체 보기)
   });
   // Esc: 서랍(맨 위 층) → 펼친 기간 바. 우주의 왼쪽 서랍(35) · 기간 바(34)와 같은 자리다
   registerEscape(35, () => {
@@ -682,6 +689,13 @@ export function initHomeList({ openStar } = {}) {
     if (!store.state.inWorld && !$('home').hidden) renderHomeList();
   });
   store.on('starChanged', onStarChanged);
+  // 우주에서 홈으로 나가는 중(홈은 아직 잉크 막 뒤): "우주에서 보기"로 나갔으면 상세를 닫고 목록을 그려 둔다
+  store.on('leavingWorld', () => {
+    if (!closeOnReturn) return;
+    closeOnReturn = false;
+    S.detail = null;
+    renderHomeList();
+  });
   store.on('dayChanged', () => renderHomeList()); // 목록 날짜(오늘 · 어제 …)를 새 날 기준으로
   store.on('data', () => {
     all = null; // 받아 둔 모든 별은 낡았다

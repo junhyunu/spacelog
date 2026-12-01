@@ -14,6 +14,12 @@
   --sky:#5ec8ff;      /* 키보드 포커스 링 */
   --notice:#fff4c2;   /* 띠 배너 */
   --danger-text:#c2185b; /* "이 별 지우기" 글자 링크 */
+  --line-dash:#b7b0e0;  /* 점선(행성 패널 메뉴 · 빈 칸 · 조작 안내 · 잠든 별 설정) */
+  --text-off:#9a94bd;   /* 잠긴 메뉴 항목 · 어두운 띠 위 잠긴 버튼의 글자 */
+  --star-off:#a9a3cc;   /* 꺼진 ☆ */
+  --chat-face:#a99fff;  /* 관제탑 버튼 바탕 */
+  --chat-red:#ff3b3b;   /* 관제탑의 빨간 점(안 읽음 · 꺼짐) */
+  --chat-ball:#5b4fd6;  /* 관제탑 버튼의 원자 그림 바탕 */
 
   /* 3-2 타이포그래피. 이름은 npm 서체 패키지가 등록하는 font-family와 같아야 한다
      (pretendard → 'Pretendard Variable', @fontsource → 'Black Han Sans' · 'IBM Plex Mono'). */
@@ -44,8 +50,8 @@
   --edge:14px; /* 화면 가장자리에서 떨어지는 거리 */
 
   /* 쌓임 순서 */
-  --z-stage:1; --z-hud:2; --z-state:3; --z-home:20; --z-veil:30;
-  --z-drop:42; --z-save:43; --z-planet-form:44; --z-confirm:45; --z-toast:50;
+  --z-stage:1; --z-hud:2; --z-state:3; --z-home:20; --z-chat:21; --z-chat-panel:22; --z-veil:30;
+  --z-menu:40; --z-cover:41; --z-drop:42; --z-save:43; --z-planet-form:44; --z-confirm:45; --z-toast:50;
 
   color-scheme:dark;
 }

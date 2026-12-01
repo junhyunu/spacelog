@@ -106,7 +106,7 @@
 .smemo{min-width:0;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sdate{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* 자주 찾음 ☆: 줄 맨 왼쪽 고정 칸 */
-.sfav{flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;color:#a9a3cc;cursor:pointer;display:grid;place-items:center}
+.sfav{flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--star-off);cursor:pointer;display:grid;place-items:center}
 @media (hover:hover){.sfav:hover{background:var(--hover)}}
 .sfav:focus-visible{outline:var(--ring) solid var(--sky);outline-offset:1px}
 .sfav[aria-pressed="true"]{color:var(--ink)}

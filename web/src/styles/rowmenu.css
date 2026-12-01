@@ -36,12 +36,12 @@
 @media (prefers-reduced-motion:reduce){.drow .more,.recw .more{transition:none}}
 
 /* 떠 있는 메뉴: 화면 기준(position:fixed). 패널 위, 꾸미기 · 확인 창 아래 */
-#rowMenu{position:fixed;z-index:40;min-width:168px;max-width:calc(100vw - 16px);box-sizing:border-box;padding:6px;display:flex;flex-direction:column;box-shadow:var(--drop-card),0 14px 28px rgba(10,6,30,.35);animation:rowMenuIn .12s ease-out}
+#rowMenu{position:fixed;z-index:var(--z-menu);min-width:168px;max-width:calc(100vw - 16px);box-sizing:border-box;padding:6px;display:flex;flex-direction:column;box-shadow:var(--drop-card);animation:rowMenuIn .12s ease-out}
 @keyframes rowMenuIn{from{opacity:0;transform:translateY(-4px)}}
 #rowMenu button{font:600 14px var(--f-body);text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
 @media (hover:hover){#rowMenu button:hover:not(:disabled){background:var(--hover)}}
 #rowMenu button:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
-#rowMenu button:disabled{color:#9a94bd;cursor:not-allowed}
+#rowMenu button:disabled{color:var(--text-off);cursor:not-allowed}
 #rowMenu button.danger{color:var(--danger-text);border-top:1.5px solid #d6d1f2;border-radius:0 0 10px 10px;margin-top:4px}
 @media (prefers-reduced-motion:reduce){#rowMenu{animation:none}}
 

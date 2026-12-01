@@ -34,6 +34,7 @@ export const CHANGES = [
   ['2026-12-01', '질문 카드를 부품 명세서(항목)로 바꿈. 미리보기를 앱 CSS 그대로 그리고, 상태 표는 그림에서 바로 잰 값으로.'],
   ['2026-12-01', '근거를 줄 번호 대신 표시(파일@글자)로, 글로 적은 CSS 값 일부를 {{선택자|속성}}으로 바꿈. 근거 줄에 없는 px 값은 npm test 가 잡음.'],
   ['2026-12-01', '앱의 글자 크기를 정수 px로 맞춘 것(DESIGN.md v0.9.3)을 반영.'],
+  ['2026-12-01', '조율 중 12건 · 미정 3건을 정리(DESIGN.md v0.9.4). 미정 항목 세 개를 지우고 정한 것을 해당 항목 규칙으로 옮김.'],
 ];
 
 export const GROUPS = [
@@ -313,7 +314,7 @@ export const ITEMS = ordered([
     sub: '버튼',
     title: '버튼',
     code: '.btn',
-    st: 'mid',
+    st: 'ok',
     rule: '종류는 바탕색으로 나눈다. 노랑은 그 창의 주된 행동 하나에만 쓴다.',
     stage: {
       surface: 'panel',
@@ -361,12 +362,6 @@ export const ITEMS = ordered([
       src: 'DESIGN.md@- 창 하나에 기본(노랑) 버튼은 하나만 둔다. 까닭:',
       ok: { cap: '취소는 고스트, 확정만 노랑', html: inRow('<button type="button" class="btn ghost">취소</button><button type="button" class="btn yellow">3개 옮기기</button>') },
       bad: { cap: '둘 다 노랑', html: inRow('<button type="button" class="btn yellow">취소</button><button type="button" class="btn yellow">3개 옮기기</button>') },
-    },
-    mid: {
-      what: '버튼 글자 서체',
-      doc: { cap: 'DESIGN.md 3-2 표: display 서체(Black Han Sans)', src: 'DESIGN.md@| 버튼 | display | 15px (작은 버튼 1', html: '<button type="button" class="btn yellow" style="font-family:var(--f-display);font-weight:400">별 띄우기</button>' },
-      code: { cap: 'Pretendard 800', src: 'web/src/styles/app.css@.btn{font-family:var(--f-body)', html: '<button type="button" class="btn yellow">별 띄우기</button>' },
-      note: '같은 장 152줄은 "버튼 · 라벨 · 배지 · 탭 같은 작은 글씨는 Pretendard 800"이라고 적었다. 3-2 표 141줄만 다르다.',
     },
     snippet: '<!-- index.html:329 확인 창. 확정 버튼의 글자 · 색(yellow | pink)은 confirm.js:128-129가 바꾼다 -->\n<div class="row">\n  <button type="button" class="btn ghost" id="cNo">취소</button>\n  <button type="button" class="btn pink" id="cYes">확인</button>\n</div>',
     src: ['web/src/styles/app.css@.btn{font-family:var(--f-body)+18', 'web/src/styles/app.css@.btn.sm{', 'web/src/styles/app.css@.btn:disabled{', 'web/src/styles/app.css@.btn,.seg button,.ic,.linkdel{+1', 'DESIGN.md@### 5-2. 버튼+23', 'DESIGN.md@- **Black Han Sans는 18px 이상 제목'],
@@ -680,8 +675,16 @@ export const ITEMS = ordered([
     group: 'base',
     sub: '색',
     title: '토큰 밖의 색',
-    st: 'mid',
-    rule: 'DESIGN.md 는 토큰 밖 색을 네 가지로 정했다. 코드에는 그 밖에 직접 쓴 색이 더 있다.',
+    st: 'ok',
+    rule: '토큰 밖 색은 아래 네 가지만 쓴다. 그 밖의 색은 모두 토큰이다(새 색이 필요하면 토큰을 더한다).',
+    tokens: [
+      { name: '--line-dash', use: '점선(행성 패널 메뉴 · 빈 칸 · 조작 안내 · 잠든 별 설정)' },
+      { name: '--text-off', use: '잠긴 메뉴 항목 · 어두운 띠 위 잠긴 버튼의 글자' },
+      { name: '--star-off', use: '꺼진 ☆' },
+      { name: '--chat-face', use: '관제탑 버튼 바탕' },
+      { name: '--chat-red', use: '관제탑의 빨간 점(안 읽음 · 꺼짐)' },
+      { name: '--chat-ball', use: '관제탑 버튼의 원자 그림 바탕' },
+    ],
     table: {
       title: 'DESIGN.md 에 정해 둔 네 가지',
       head: ['색', '쓰는 곳', '근거'],
@@ -693,17 +696,10 @@ export const ITEMS = ordered([
         ['rgba(20,12,50,.10)', '누르는 순간 덧씌우는 어두운 막', ['DESIGN.md@| `rgba(20, 12, 50, .10)` | 누르', 'web/src/styles/press.css@:where(.rec,.dock button,.wsr,#rowMenu button,.menu button,.me-menu button,button.src,.cvb,#planetDel .opt,.authdlg .leave):active:not(:disa']],
       ],
     },
-    mid: {
-      what: '코드에 직접 쓴 다른 색',
-      doc: { cap: '토큰 밖 색은 네 가지', src: 'DESIGN.md@토큰에 없는 색 네 가지를 정해 둔다.+7', text: '#d6d1f2 · #8a84ad · rgba(10,6,30,.6) · rgba(20,12,50,.10) 네 가지만 적혀 있다.' },
-      code: {
-        cap: '그 밖에 쓰는 색',
-        src: ['web/src/styles/app.css@.menu button{', 'web/src/styles/app.css@.menu button:disabled{', 'web/src/styles/rowmenu.css@#rowMenu button:disabled{', 'web/src/styles/home.css@.sfav{', 'web/src/styles/chat.css@:root{'],
-        text: '점선 #b7b0e0(행성 패널 메뉴 · 빈 칸 · 조작 안내), 잠긴 메뉴 항목 글자 #9a94bd, 꺼진 ☆ #a9a3cc, 관제탑 버튼 바탕 --chat-face(#a99fff) · 빨간 점 --chat-red(#ff3b3b). 관제탑 색은 chat.css 맨 위에서 따로 정한다.',
-      },
-      note: '이 색들은 tokens.css · DESIGN.md 어디에도 없다.',
-    },
-    src: ['DESIGN.md@토큰에 없는 색 네 가지를 정해 둔다.+7', 'web/src/styles/app.css@.empty{'],
+    rules: [
+      { t: '토큰 밖 색은 네 가지만 정해 둔다. 그 밖의 색은 모두 토큰으로 쓴다.', src: 'DESIGN.md@토큰에 없는 색 네 가지를 정해 둔다.' },
+    ],
+    src: ['DESIGN.md@토큰에 없는 색 네 가지를 정해 둔다.+7', 'web/src/styles/tokens.css@--line-dash:#b7b0e0;+5', 'web/src/styles/app.css@.empty{'],
   },
   {
     id: 'color-planet',
@@ -805,17 +801,11 @@ export const ITEMS = ordered([
     sub: '글자',
     title: '라벨',
     code: '.lbl · .eyebrow',
-    st: 'mid',
-    rule: '칸 이름표 · "첨부 1개" · "메모" 같은 라벨은 12px, 자간 0.06em, --violet-text 다.',
+    st: 'ok',
+    rule: '칸 이름표 · "첨부 1개" · "메모" 같은 라벨은 Pretendard 800, 12px, 자간 0.06em, --violet-text 다.',
     tokens: [{ name: '--violet-text', use: '라벨 글자색' }],
     stage: { surface: 'panel', caption: '기록하기 창의 칸 이름표(index.html:222 · 225 · 230)', html: '<span class="lbl">제목</span><label class="lbl">메모</label><label class="lbl">행성</label>' },
-    mid: {
-      what: '라벨 서체',
-      doc: { cap: 'DESIGN.md 3-2 표: display 서체', src: 'DESIGN.md@| 라벨 | display | 12px, 자간 0.06', html: '<label class="lbl" style="font-family:var(--f-display);font-weight:400">메모</label>' },
-      code: { cap: 'Pretendard 800', src: ['web/src/styles/app.css@.lbl{font-family:var(--f-body)', 'web/src/styles/app.css@#panel .eyebrow{'], html: '<label class="lbl">메모</label>' },
-      note: '같은 장 152줄은 "버튼 · 라벨 · 배지 · 탭 같은 작은 글씨는 Pretendard 800"이라고 적었다.',
-    },
-    src: ['DESIGN.md@| 라벨 | display | 12px, 자간 0.06', 'DESIGN.md@- **Black Han Sans는 18px 이상 제목'],
+    src: ['DESIGN.md@| 라벨 | ', 'DESIGN.md@- **Black Han Sans는 18px 이상 제목'],
   },
   {
     id: 'type-logo',
@@ -823,8 +813,8 @@ export const ITEMS = ordered([
     sub: '글자',
     title: '로고 글자',
     code: '.logo · #side h1',
-    st: 'mid',
-    rule: '로고는 display 서체이고 "Log" 는 --violet 이다. 자리마다 크기가 다르다.',
+    st: 'ok',
+    rule: '로고는 display 서체이고 "Log" 는 --violet 이다. 자리마다 크기가 다르고, 모두 18px 이상이다(Black Han Sans는 18px 이상).',
     stage: {
       surface: 'space',
       caption: '홈 위 줄 로고(index.html:20) · 우주 왼쪽 패널 제목(index.html:110)',
@@ -833,14 +823,9 @@ export const ITEMS = ordered([
     spec: [
       ['홈 위 줄 로고', '24px (좁은 화면 18px)', ['web/src/styles/app.css@.home-top .logo{', 'web/src/styles/home.css@.home-top .logo{']],
       ['우주 펼친 왼쪽 패널 제목', '26px', 'web/src/styles/app.css@#side h1{'],
-      ['우주 접힌 로고 버튼', '20px (좁은 화면 16px)', ['web/src/styles/app.css@#sideOpen .logo{', 'web/src/styles/app.css@#sideOpen .logo{font-size:16px']],
+      ['우주 접힌 로고 버튼', '20px (좁은 화면 18px)', ['web/src/styles/app.css@#sideOpen .logo{', 'web/src/styles/app.css@#sideOpen .logo{font-size:18px']],
     ],
-    mid: {
-      what: '로고 크기',
-      doc: { cap: '로고 24px(좁은 화면 18px) 하나', src: 'DESIGN.md@| 로고 | display | 24px (좁은 화면 1', text: 'DESIGN.md 3-2 표는 로고를 24px(좁은 화면 18px) 하나로 적었다.' },
-      code: { cap: '자리마다 24 · 26 · 20px, 좁은 화면 18 · 16px', src: ['web/src/styles/app.css@#side h1{', 'web/src/styles/app.css@#sideOpen .logo{font-size:16px'], text: '펼친 왼쪽 패널 제목 26px, 접힌 로고 버튼 20px이고, 좁은 화면 로고 버튼 16px은 "Black Han Sans는 18px 이상"(152줄)과도 어긋난다.' },
-    },
-    src: ['DESIGN.md@| 로고 | display | 24px (좁은 화면 1', 'DESIGN.md@- **Black Han Sans는 18px 이상 제목'],
+    src: ['DESIGN.md@| 로고 | display | 홈 위', 'DESIGN.md@- **Black Han Sans는 18px 이상 제목'],
   },
   {
     id: 'type-answer',
@@ -941,7 +926,7 @@ export const ITEMS = ordered([
     sub: '모양 · 선 · 그림자',
     title: '모서리',
     code: '--r-card · --r-btn · --r-item · --r-thumb · --r-pill',
-    st: 'mid',
+    st: 'ok',
     rule: '카드 16 · 버튼 12 · 목록 항목 12 · 그림 칸 8 · 입력칸 10 · 알약 999px. 카드 안 버튼은 안쪽 모서리 공식을 따른다.',
     tokens: [
       { name: '--r-card', use: '카드' },
@@ -969,6 +954,7 @@ export const ITEMS = ordered([
     ],
     stage: { surface: 'space', caption: '우주 기간 바(index.html:154-155): 카드 16px 안에 5px 여백, 버튼 8px', html: a_period() },
     rules: [
+      { t: '모서리는 숫자 대신 토큰(--r-*)으로 쓴다. .card · .btn 도 --r-card · --r-btn 을 쓴다.', src: ['web/src/styles/app.css@.card{', 'web/src/styles/app.css@.btn{font-family:var(--f-body)'] },
       { t: '안쪽 모서리 = 바깥 모서리 − 테두리 − 안쪽 여백. 카드(16px) 안 5px 여백의 버튼은 8px.', why: '그래야 바깥과 안쪽 테두리가 같은 곡선으로 휜다.', src: ['DESIGN.md@- **안쪽 모서리 = 바깥 모서리 − 테두리 − 안쪽', 'web/src/styles/app.css@/* 기간 버튼: 모서리는 바깥 카드에 맞춘 8px(카+2', 'web/src/styles/home.css@/* 스위치 덩어리: 안쪽 여백 5px을 고르게. 스위+2'] },
       { t: '카드 안에 버튼을 줄지어 넣을 때 안쪽 여백은 사방 5px로 고르게 한다.', why: '위아래와 좌우가 다르면 안쪽 것이 떠 보인다.', src: 'DESIGN.md@- 카드 안에 버튼을 줄지어 넣을 때 안쪽 여백은 사방' },
       { t: '둥근 사각형 카드 안에 알약(999px) 버튼을 넣지 않는다.', src: 'DESIGN.md@- 둥근 사각형 카드 안에 알약(999px) 버튼을 넣' },
@@ -981,11 +967,6 @@ export const ITEMS = ordered([
       ok: { cap: '기간 버튼 8px', html: a_period() },
       bad: { cap: '기간 버튼을 알약으로', html: a_period('border-radius:999px') },
     },
-    mid: {
-      what: '모서리 값을 토큰으로 쓰는지',
-      doc: { cap: '토큰 --r-card 16px · --r-btn 12px', src: ['web/src/styles/tokens.css@--r-card:16px; --r-btn:12px; -', 'DESIGN.md@--r-card: 16px; --r-btn: 12px;'], text: 'tokens.css 에 --r-card · --r-btn 토큰이 있다.' },
-      code: { cap: '.card · .btn 은 16px · 12px 을 직접 쓴다', src: ['web/src/styles/app.css@.card{', 'web/src/styles/app.css@.btn{font-family:var(--f-body)'], text: '.card 의 border-radius:16px, .btn 의 border-radius:12px 이 토큰 대신 숫자로 적혀 있다. 값은 같다.' },
-    },
     src: ['web/src/styles/tokens.css@--r-card:16px; --r-btn:12px; -', 'DESIGN.md@--r-card: 16px; --r-btn: 12px;', 'DESIGN.md@| 행성 줄 | 흰 바탕, 1.5px `--row-li'],
   },
   {
@@ -994,7 +975,7 @@ export const ITEMS = ordered([
     sub: '모양 · 선 · 그림자',
     title: '그림자',
     code: '--drop-card · --drop-btn',
-    st: 'mid',
+    st: 'ok',
     rule: '그림자는 흐리지 않고 아래로 떨어지는 단색 잉크 0 3px 0 이다. 좁은 띠 안의 작은 기본 버튼만 0 2px 0.',
     tokens: [
       { name: '--drop-card', use: '카드 · 창 그림자' },
@@ -1015,15 +996,10 @@ export const ITEMS = ordered([
       },
     ],
     rules: [
+      { t: '떠 있는 메뉴(⋯ 메뉴 · 사람 아이콘 메뉴)도 --drop-card 하나만 쓴다. 흐린 그림자를 더하지 않는다.', src: ['DESIGN.md@- 그림자는 흐리지 않는다. 항상 아래로 떨어지는 단색', 'web/src/styles/rowmenu.css@#rowMenu{', 'web/src/styles/account.css@.me-menu{'] },
       { t: '그림자는 흐리지 않는다. 항상 아래로 떨어지는 단색 잉크 그림자.', src: ['DESIGN.md@- 그림자는 흐리지 않는다. 항상 아래로 떨어지는 단색', 'web/src/styles/tokens.css@--drop-card:0 3px 0 var(--ink)+1'] },
       { t: '좁은 띠 안의 작은 기본 버튼(띠 배너의 버튼, 관제탑 막힘 안내 띠의 버튼, 보내기 동그라미)은 0 2px 0.', why: '띠 높이 안에 들어가게 하려는 것이다.', src: ['DESIGN.md@- 예외: 좁은 띠 안에 들어가는 작은 기본 버튼(띠 ', 'web/src/styles/app.css@.banner .btn{', 'web/src/styles/chat.css@.ct-block .btn{', 'web/src/styles/chat.css@.ct-go{'] },
     ],
-    mid: {
-      what: '떠 있는 메뉴의 흐린 그림자',
-      doc: { cap: '흐린 그림자를 하지 않는다', src: ['DESIGN.md@| 2D UI는 잉크 테두리 + 아래로 떨어지는 단색 ', 'DESIGN.md@- 그림자는 흐리지 않는다. 항상 아래로 떨어지는 단색', 'DESIGN.md@- 메뉴: 카드, 최소 너비 168px, 안쪽 여백 6'], html: a_rowMenu('box-shadow:var(--drop-card)') },
-      code: { cap: '--drop-card + 0 14px 28px rgba(10,6,30,.35)', src: ['web/src/styles/rowmenu.css@#rowMenu{', 'web/src/styles/account.css@.me-menu{'], html: a_rowMenu() },
-      note: '⋯ 메뉴와 사람 아이콘 메뉴가 흐린 그림자를 더한다. DESIGN.md 5-6(417줄)은 메뉴를 카드라고만 적었다.',
-    },
     src: ['web/src/styles/tokens.css@--drop-card:0 3px 0 var(--ink)+1', 'DESIGN.md@- 그림자는 흐리지 않는다. 항상 아래로 떨어지는 단색', 'DESIGN.md@- 예외: 좁은 띠 안에 들어가는 작은 기본 버튼(띠 '],
   },
 
@@ -1109,37 +1085,34 @@ export const ITEMS = ordered([
     sub: '쌓임 순서',
     title: '층 순서',
     code: 'z-index · --z-*',
-    st: 'mid',
-    rule: '아래에서 위로 3D 1 → 우주 위 UI 2 → … → 확인 창 45 → 토스트 50. 새 층은 이 표에 끼워 넣는다.',
+    st: 'ok',
+    rule: '아래에서 위로 3D 1 → 우주 위 UI 2 → … → 확인 창 45 → 토스트 50. 층은 토큰(--z-*)으로 쓰고, 새 층은 이 표에 끼워 넣는다.',
     table: {
       title: '층(아래에서 위로)',
-      head: ['층', 'z-index', '무엇', '근거'],
-      src: 3,
+      head: ['층', 'z-index', '토큰', '무엇', '근거'],
+      src: 4,
       rows: [
-        ['3D', '1', '우주 캔버스', ['DESIGN.md@| 3D | 1 | 우주 캔버스 |', 'web/src/styles/app.css@#stage{z-index:1}']],
-        ['우주 위 UI', '2', '왼쪽 패널, 기간 바, 행성 패널, 기록하기', ['DESIGN.md@| 우주 위 UI | 2 | 왼쪽 패널, 기간 바, 행', 'web/src/styles/app.css@#left,#near,#panel{', 'web/src/styles/app.css@#period{', 'web/src/styles/app.css@#wLog{position:fixed;right:cal']],
-        ['상태 카드', '3', '빈 상태 · 오류 카드', ['DESIGN.md@| 상태 카드 | 3 | 빈 상태 · 오류 카드 |', 'web/src/styles/app.css@#worldMsg{']],
-        ['홈', '20', '홈 전체. 그 안에서 붙은 상단 줄 6, 서랍 뒤 막 8, 서랍 9', ['DESIGN.md@| 홈 | 20 | W-00 전체. 그 안에서 붙은 상', 'web/src/styles/app.css@#home{', 'web/src/styles/home.css@.home-top{', 'web/src/styles/home.css@body.hside-open #hSide{+2']],
-        ['관제탑 버튼', '21', '홈 · 우주 오른쪽 아래', ['DESIGN.md@| 챗봇 버튼 | 21 | 홈 · 우주 모두에서 오른쪽', 'web/src/styles/chat.css@#chatBtn{']],
-        ['전환 막', '30', '블랙홀 전환. 좁은 화면의 꽉 찬 행성 패널도 이 층', ['DESIGN.md@| 전환 막 | 30 | 블랙홀 전환. 좁은 화면에서 ', 'web/src/styles/app.css@#veil{', 'web/src/styles/app.css@#panel{inset:0;width:auto;heig']],
-        ['떠 있는 메뉴', '40', '⋯ 메뉴', ['DESIGN.md@| 떠 있는 메뉴 | 40 | ⋯ 메뉴 |', 'web/src/styles/rowmenu.css@#rowMenu{']],
-        ['화면을 덮는 것', '41', '잠든 별 화면, 관제탑 긴 답 크게 보기', ['DESIGN.md@| 화면을 덮는 것 | 41 | 잠든 별 블랙홀 화면,', 'web/src/styles/remind.css@#remind{', 'web/src/styles/chat.css@#chatRead{']],
-        ['놓기 막', '42', '파일을 끌고 올 때', ['DESIGN.md@| 놓기 막 | 42 | 파일을 끌고 올 때 |', 'web/src/styles/save.css@#dropveil{']],
-        ['기록하기 창', '43', '', ['DESIGN.md@| 기록하기 창 | 43 | |', 'web/src/styles/save.css@#save{']],
-        ['꾸미기 · 지우기 · 로그인 창', '44', '행성 꾸미기, 행성 지우기, 캐릭터 꾸미기, 로그인, 계정', ['DESIGN.md@| 꾸미기 · 지우기 · 로그인 창 | 44 | 행성 ', 'web/src/styles/planet.css@#planetForm,#planetDel,#charForm{', 'web/src/styles/account.css@.authdlg{']],
-        ['확인 창', '45', '다른 창 위에서도 뜬다', ['DESIGN.md@| 확인 창 | 45 | 다른 창 위에서도 뜬다 |', 'web/src/styles/app.css@#confirm{']],
-        ['토스트', '50', '가장 위 층', ['DESIGN.md@| 토스트 | 50 | |', 'web/src/styles/app.css@#toast{z-index:50}']],
+        ['3D', '1', '--z-stage', '우주 캔버스', ['DESIGN.md@| 3D | 1 | ', 'web/src/styles/app.css@#stage{z-index:']],
+        ['우주 위 UI', '2', '--z-hud', '왼쪽 패널, 기간 바, 행성 패널, 기록하기', ['DESIGN.md@| 우주 위 UI | 2 | ', 'web/src/styles/app.css@#left,#near,#panel{', 'web/src/styles/app.css@#period{', 'web/src/styles/app.css@#wLog{position:fixed;right:cal']],
+        ['상태 카드', '3', '--z-state', '빈 상태 · 오류 카드', ['DESIGN.md@| 상태 카드 | 3 | ', 'web/src/styles/app.css@#worldMsg{']],
+        ['홈', '20', '--z-home', '홈 전체. 그 안에서 붙은 상단 줄 6, 서랍 뒤 막 8, 서랍 9', ['DESIGN.md@| 홈 | 20 | ', 'web/src/styles/app.css@#home{', 'web/src/styles/home.css@.home-top{', 'web/src/styles/home.css@body.hside-open #hSide{+2']],
+        ['관제탑 버튼', '21', '--z-chat', '홈 · 우주 오른쪽 아래', ['DESIGN.md@| 챗봇 버튼 | 21 | ', 'web/src/styles/chat.css@#chatBtn{']],
+        ['관제탑 창', '22', '--z-chat-panel', '관제탑 창', ['DESIGN.md@| 챗봇 창 | 22 |', 'web/src/styles/chat.css@#chatPanel{']],
+        ['전환 막', '30', '--z-veil', '블랙홀 전환. 좁은 화면의 꽉 찬 행성 패널도 이 층', ['DESIGN.md@| 전환 막 | 30 | ', 'web/src/styles/app.css@#veil{', 'web/src/styles/app.css@#panel{inset:0;width:auto;heig']],
+        ['떠 있는 메뉴', '40', '--z-menu', '⋯ 메뉴', ['DESIGN.md@| 떠 있는 메뉴 | 40 | ', 'web/src/styles/rowmenu.css@#rowMenu{']],
+        ['화면을 덮는 것', '41', '--z-cover', '잠든 별 화면, 관제탑 긴 답 크게 보기', ['DESIGN.md@| 화면을 덮는 것 | 41 | ', 'web/src/styles/remind.css@#remind{', 'web/src/styles/chat.css@#chatRead{']],
+        ['놓기 막', '42', '--z-drop', '파일을 끌고 올 때', ['DESIGN.md@| 놓기 막 | 42 | ', 'web/src/styles/save.css@#dropveil{']],
+        ['기록하기 창', '43', '--z-save', '', ['DESIGN.md@| 기록하기 창 | 43 | ', 'web/src/styles/save.css@#save{']],
+        ['꾸미기 · 지우기 · 로그인 창', '44', '--z-planet-form', '행성 꾸미기, 행성 지우기, 캐릭터 꾸미기, 로그인, 계정', ['DESIGN.md@| 꾸미기 · 지우기 · 로그인 창 | 44 | ', 'web/src/styles/planet.css@#planetForm,#planetDel,#charForm{', 'web/src/styles/account.css@.authdlg{']],
+        ['확인 창', '45', '--z-confirm', '다른 창 위에서도 뜬다', ['DESIGN.md@| 확인 창 | 45 | ', 'web/src/styles/app.css@#confirm{']],
+        ['토스트', '50', '--z-toast', '가장 위 층', ['DESIGN.md@| 토스트 | 50 | ', 'web/src/styles/app.css@#toast{z-index:']],
       ],
     },
     rules: [
-      { t: '확인 창(45)은 다른 창 위에서도 뜬다. 토스트(50)는 가장 위 층이다.', src: ['DESIGN.md@| 확인 창 | 45 | 다른 창 위에서도 뜬다 |+1', 'web/src/styles/app.css@#confirm{', 'web/src/styles/app.css@#toast{z-index:50}'] },
-      { t: '좁은 화면의 꽉 찬 행성 패널은 30, 그 위에 머리의 "행성 이름 ▾"로 연 왼쪽 서랍이 31이다. 토스트 · 확인 창 · 꾸미기 창은 그보다 위다.', src: ['DESIGN.md@| 전환 막 | 30 | 블랙홀 전환. 좁은 화면에서 ', 'web/src/styles/app.css@#panel{inset:0;width:auto;heig', 'web/src/styles/app.css@/* 머리의 "행성 이름 ▾"(panel.js)로 연 +1'] },
+      { t: '이 표의 층은 숫자 대신 토큰(--z-*)으로 쓴다. 부품 안의 순서는 숫자로 둔다.', src: ['DESIGN.md@- 이 표의 층은 숫자 대신 토큰으로 쓴다', 'web/src/styles/tokens.css@--z-stage:1;+1'] },
+      { t: '확인 창(45)은 다른 창 위에서도 뜬다. 토스트(50)는 가장 위 층이다.', src: ['DESIGN.md@| 확인 창 | 45 | +1', 'web/src/styles/app.css@#confirm{', 'web/src/styles/app.css@#toast{z-index:'] },
+      { t: '좁은 화면의 꽉 찬 행성 패널은 30, 그 위에 머리의 "행성 이름 ▾"로 연 왼쪽 서랍이 31이다. 토스트 · 확인 창 · 꾸미기 창은 그보다 위다.', src: ['DESIGN.md@| 전환 막 | 30 | ', 'web/src/styles/app.css@#panel{inset:0;width:auto;heig', 'web/src/styles/app.css@/* 머리의 "행성 이름 ▾"(panel.js)로 연 +1'] },
     ],
-    mid: {
-      what: '쌓임 값을 토큰으로 쓰는지',
-      doc: { cap: 'tokens.css 에 --z-* 토큰이 있다', src: ['web/src/styles/tokens.css@--z-stage:1; --z-hud:2; --z-st+1', 'DESIGN.md@**쌓임 순서**(아래에서 위로)+16'], text: '--z-stage · --z-hud · --z-home · --z-veil · --z-confirm · --z-toast 등이 있고, DESIGN.md 표에는 관제탑 창 22가 없다.' },
-      code: { cap: '일부만 토큰, 나머지는 숫자', src: ['web/src/styles/app.css@#stage{z-index:1}+5', 'web/src/styles/app.css@#veil{', 'web/src/styles/app.css@#confirm{', 'web/src/styles/save.css@#dropveil{', 'web/src/styles/save.css@#save{', 'web/src/styles/planet.css@#planetForm,#planetDel,#charForm{', 'web/src/styles/chat.css@#chatPanel{'], text: '놓기 막 · 기록하기 · 꾸미기 창만 --z-drop · --z-save · --z-planet-form 을 쓰고, 1 · 2 · 3 · 20 · 30 · 45 · 50은 숫자로 쓴다. 관제탑 버튼 21 · 창 22, ⋯ 메뉴 40, 화면을 덮는 것 41은 토큰이 없다.' },
-    },
     src: ['DESIGN.md@**쌓임 순서**(아래에서 위로)+16', 'web/src/styles/tokens.css@/* 쌓임 순서 */+2'],
   },
 
@@ -1204,7 +1177,7 @@ export const ITEMS = ordered([
     sub: '상태 · 반응',
     title: '누르는 순간',
     code: 'press.css',
-    st: 'mid',
+    st: 'ok',
     rule: '누를 수 있는 것은 모두 누르는 순간 셋 중 하나로 반응한다: 꺼짐 · 어두워짐 · 어두워짐 + 줄어듦.',
     table: {
       title: '세 가지',
@@ -1222,18 +1195,13 @@ export const ITEMS = ordered([
       { name: '③ 어두워짐 + 줄어듦', surface: 'panel', target: '.seg button[data-p="week"]', states: ['기본', '누름'], html: b_seg('all', { week: '{S}' }), rows: [{ label: '누름 막', kind: 'shadow' }, { label: '움직임', kind: 'move' }] },
     ],
     rules: [
+      { t: '기본 버튼(.btn) · 관제탑 버튼도 같다: 누르는 즉시(:active 에서 전환 0초), 떼면 0.15초 ease-out.', src: ['DESIGN.md@- 누르는 즉시 나타나고(전환 0초), 손을 떼면 0.', 'web/src/styles/app.css@.btn:active{', 'web/src/styles/chat.css@#chatBtn:active{'] },
       { t: '새로 만든 부품은 press.css 의 목록에 더한다.', src: 'DESIGN.md@폰에는 올림이 없어서, 누르는 순간 반응이 없으면 "눌' },
       { t: '"어두워짐"은 색 바꾸기가 아니라 막 덧씌우기다.', why: '바탕이 흰색 · 노랑 · 연보라 어느 것이든 같은 만큼 어두워져서, 부품마다 누름 색을 따로 정하지 않아도 된다.', src: 'DESIGN.md@- "어두워짐"을 색 바꾸기가 아니라 막 덧씌우기로 하' },
       { t: '브라우저의 기본 탭 하이라이트는 끈다.', src: ['DESIGN.md@- 브라우저의 기본 탭 하이라이트(회색 네모)는 끈다(', 'web/src/styles/press.css@/* 브라우저 기본 탭 하이라이트(회색 네모)는 끈다:+1'] },
       { t: 'main.js 의 빈 touchstart 리스너는 지우지 않는다.', why: 'iOS Safari는 터치 리스너가 하나도 없으면 :active를 보여 주지 않는다.', src: 'DESIGN.md@- iOS Safari는 터치 리스너가 하나도 없으면 ' },
       { t: '모션 줄이기 설정이면 꺼짐 · 줄어듦은 빼고 색만 바뀐다.', src: ['DESIGN.md@- 모션 줄이기 설정이면 꺼짐 · 줄어듦은 빼고 색만 ', 'web/src/styles/press.css@/* 움직임 줄이기: 꺼짐 · 줄어듦은 빼고 색만 바뀐+5'] },
     ],
-    mid: {
-      what: '누르는 반응의 시간',
-      doc: { cap: '누르는 즉시(0초), 손을 떼면 0.15초 ease-out', src: ['DESIGN.md@- 누르는 즉시 나타나고(전환 0초), 손을 떼면 0.', 'DESIGN.md@| 누르는 반응 | 누르는 즉시(0초), 떼면 0.15'], text: 'press.css 목록의 부품은 이대로다(press.css:17-18 · 21-22 · 25-26).' },
-      code: { cap: '.btn · 관제탑 버튼은 누를 때와 뗄 때 모두 0.08초', src: ['web/src/styles/app.css@.btn{font-family:var(--f-body)', 'web/src/styles/chat.css@#chatBtn{'], text: 'transition:transform .08s,box-shadow .08s,background-color .08s' },
-      note: '.btn · #chatBtn 은 app.css:9 · chat.css:11 의 0.08초 전환을 쓴다.',
-    },
     src: ['DESIGN.md@### 4-2. 누르는 순간의 반응+14', 'web/src/styles/press.css@/* 누르는 순간의 반응. 폰(호버가 없음)에서도 "눌+34', 'web/src/styles/app.css@.btn:active{', 'web/src/styles/app.css@.btn:is(.ghost,.x):active:not(:disabled){'],
   },
   {
@@ -1423,7 +1391,7 @@ export const ITEMS = ordered([
     group: 'comp',
     sub: '창',
     title: '창 크기',
-    st: 'mid',
+    st: 'ok',
     rule: '창은 모두 카드이고 뒤에 rgba(10,6,30,.6) 막을 깐다. 종류마다 최대 너비가 정해져 있다.',
     shots: [
       { file: 'planet-form.png', cap: '꾸미기 창(행성 꾸미기)' },
@@ -1435,7 +1403,7 @@ export const ITEMS = ordered([
       src: 4,
       rows: [
         ['확인 창', '400px', '제목(17px) · 설명 · (선택 상자나 입력칸) · 취소 + 확정', '휴지통으로 · 영구 삭제 · 비우기 · 옮기기 · 합치기 · 버리기', ['DESIGN.md@| 확인 창 | 최대 400px | 제목(17px) ·', 'web/src/styles/app.css@#confirm .card{']],
-        ['꾸미기 창', '440px(캐릭터 480px)', '머리(제목 20px + ✕) · 칸들 · 오류 · 취소 + 확정', '행성 꾸미기 · 캐릭터 꾸미기', ['DESIGN.md@| 꾸미기 창 | 최대 440px(캐릭터 480px) ', 'web/src/styles/planet.css@#planetForm .card{', 'web/src/styles/character.css@#charForm .card{']],
+        ['꾸미기 창', '440px(캐릭터 480px, 로그인 · 계정 400px)', '머리(제목 20px + ✕) · 칸들 · 오류 · 취소 + 확정', '행성 꾸미기 · 캐릭터 꾸미기', ['DESIGN.md@| 꾸미기 창 | 최대 440px(캐', 'web/src/styles/planet.css@#planetForm .card{', 'web/src/styles/character.css@#charForm .card{']],
         ['목록 창', '480px, 높이 640px까지', '머리 · 안내 한 줄 · 목록(스크롤) · 아래 글자 링크', '휴지통', ['DESIGN.md@| 목록 창 | 최대 480px, 높이 640px까지 ', 'web/src/styles/trash.css@#trashWin .card{']],
         ['기록하기 창', '520px, 높이 86vh까지', '머리(아래 2px 선) · 본문(스크롤) · 발(--panel-2, 위 2px 선)', '별 띄우기', ['DESIGN.md@| 기록하기 창 | 최대 520px, 높이 86vh까지', 'web/src/styles/save.css@#save{+1']],
       ],
@@ -1446,11 +1414,6 @@ export const ITEMS = ordered([
       { t: '처음 초점: 되돌릴 수 없는 일(핑크 확정)은 취소, 그 밖에는 첫 입력칸.', src: 'DESIGN.md@- **처음 초점**: 되돌릴 수 없는 일(핑크 확정)' },
       { t: '같은 일을 하는 창은 홈과 우주에서 같은 것을 쓴다.', src: 'DESIGN.md@- 같은 일을 하는 창은 홈과 우주에서 같은 것을 쓴다' },
     ],
-    mid: {
-      what: '로그인 · 계정 창의 너비',
-      doc: { cap: '5-4 표는 꾸미기 창과 같은 440px, 6장은 400px', src: ['DESIGN.md@| 꾸미기 창 | 최대 440px(캐릭터 480px) ', 'DESIGN.md@계정 기능은 아직 화면만 있다(서버에 계정이 없다. 아'], text: '같은 문서 안에서 두 값이 다르다.' },
-      code: { cap: '최대 400px', src: 'web/src/styles/account.css@.authdlg{+1', text: '.authdlg .card 의 너비' },
-    },
     src: ['DESIGN.md@### 5-4. 창+17', 'web/src/styles/app.css@#confirm{+1'],
   },
   {
@@ -1571,7 +1534,7 @@ export const ITEMS = ordered([
     sub: '목록',
     title: '홈 별 목록 줄',
     code: '.srow',
-    st: 'mid',
+    st: 'ok',
     rule: '바깥 카드 하나 안을 1.5px #d6d1f2 선으로 나눈 줄. [☆ · 그림 38px + 제목/종류 · 행성 · 메모 첫 줄 · 넣은 날].',
     stage: {
       surface: 'space',
@@ -1605,17 +1568,12 @@ export const ITEMS = ordered([
       ['묶음 머리', '색 점 16px · 이름 800 15px · 개수 배지, 다음 줄 위 2px 잉크 선', ['web/src/styles/home.css@.sgrp{+3']],
     ],
     rules: [
+      { t: '묶음 머리의 행성 이름 · 개수 배지는 Pretendard 800 이다.', src: ['DESIGN.md@| 묶음 머리 | 색 점 16px ·', 'web/src/styles/home.css@.sgrp{+2'] },
+      { t: '상세의 "우주에서 보기"로 나갔다가 홈으로 돌아오면 상세를 닫고 목록을 보인다.', src: ['DESIGN.md@다만 상세의 "우주에서 보기"로 나갔으면', 'web/src/ui/homeList.js@store.on(\'leavingWorld\''] },
       { t: '올리면 제목에 밑줄, 넣은 날 자리에 ⋯가 나오고 날짜는 숨는다.', src: ['web/src/styles/home.css@@media (hover:hover){.sttl:hov', 'web/src/styles/home.css@.srow:is(:hover,:focus-within) .more,.srow .more[aria-expanded="true"]{+1'] },
       { t: '"자주 찾음만" 보는 중에 ☆를 끈 줄은 바로 빼지 않고 흐리게(45%) 남긴다.', src: 'web/src/styles/home.css@.srow.dim > :not(.c-fav){' },
       { t: '900px 이하에서는 메모 칸을 먼저 숨긴다.', src: 'DESIGN.md@- 900px 이하에서는 홈 목록의 메모 칸을 먼저 숨' },
     ],
-    mid: {
-      what: '묶음 머리 · 개수 배지의 서체',
-      doc: { cap: '묶음 머리 이름 display 15px, 배지 display 12 ~ 13px', src: ['DESIGN.md@| 묶음 머리 | 색 점 16px · 행성 이름(dis', 'DESIGN.md@- 개수 배지: `--ink` 바탕, `--yellow'], html: `<div id="hTable" class="card" style="width:100%">${b_sgrp(b_P('ai'), b_count('ai')).replace('class="sgrp"', 'class="sgrp" style="font-family:var(--f-display);font-weight:400"').replace('class="n"', 'class="n" style="font-family:var(--f-display);font-weight:400"')}</div>` },
-      code: { cap: 'Pretendard 800', src: ['web/src/styles/home.css@.sgrp{+2', 'web/src/styles/app.css@.dock button .n{'], html: `<div id="hTable" class="card" style="width:100%">${b_sgrp(b_P('ai'), b_count('ai'))}</div>` },
-      note: 'DESIGN.md 3-2의 "Black Han Sans는 18px 이상 제목에만"(152줄)과도 어긋난다.',
-      surface: 'space',
-    },
     src: ['DESIGN.md@| 별 줄(표) | 바깥 카드 하나 안에서 얇은 선(1+3', 'web/src/ui/homeList.js@function rowHtml(s, planet, q) {+38', 'web/src/styles/home.css@#hTable{+56'],
   },
   {
@@ -1624,7 +1582,7 @@ export const ITEMS = ordered([
     sub: '목록',
     title: '⋯ 메뉴',
     code: '#rowMenu',
-    st: 'mid',
+    st: 'ok',
     rule: '줄 하나에 대한 일은 그 줄의 ⋯ 메뉴에 모은다. 지우기는 맨 아래.',
     stage: {
       surface: 'panel',
@@ -1667,15 +1625,11 @@ export const ITEMS = ordered([
       ['지우기', '--danger-text, 위 1.5px #d6d1f2 구분선', ['DESIGN.md@- 항목: 높이 44px, 본문 14px / 600. ', 'web/src/styles/rowmenu.css@#rowMenu button.danger{']],
     ],
     rules: [
+      { t: '메뉴는 카드다. 그림자는 --drop-card 하나(흐린 그림자를 더하지 않는다).', src: ['DESIGN.md@- 메뉴: 카드, 최소 너비 168px, 안쪽 여백 6', 'web/src/styles/rowmenu.css@#rowMenu{'] },
       { t: '누른 ⋯ 바로 아래, 오른쪽 끝을 맞춘다. 아래 자리가 없으면 위로 뜬다. 화면에 하나만 뜬다.', src: 'DESIGN.md@- 메뉴: 카드, 최소 너비 168px, 안쪽 여백 6' },
       { t: '바깥 누르기 · Esc · 화면 크기 변경 · 목록을 다시 그릴 때 닫히고, 초점은 ⋯로 돌아간다.', src: 'DESIGN.md@- 닫힘: 바깥 누르기, Esc, 화면 크기 변경, 목' },
       { t: '터치 화면에서는 ⋯를 숨기고 줄을 0.5초 길게 누르면 그 자리에 메뉴가 뜬다.', src: ['DESIGN.md@- **터치 화면: 길게 누르기**(`longPress', 'web/src/ui/longPress.js@const HOLD_MS = 500;+1'] },
     ],
-    mid: {
-      what: '메뉴의 흐린 그림자',
-      doc: { cap: '그림자는 흐리지 않는다, 메뉴는 카드', src: ['DESIGN.md@| 2D UI는 잉크 테두리 + 아래로 떨어지는 단색 ', 'DESIGN.md@- 그림자는 흐리지 않는다. 항상 아래로 떨어지는 단색', 'DESIGN.md@- 메뉴: 카드, 최소 너비 168px, 안쪽 여백 6'], html: b_menu.replace('class="card" role="menu"', 'class="card" style="box-shadow:var(--drop-card)" role="menu"') },
-      code: { cap: '--drop-card + 0 14px 28px rgba(10,6,30,.35)', src: ['web/src/styles/rowmenu.css@#rowMenu{', 'web/src/styles/account.css@.me-menu{'], html: b_menu },
-    },
     src: ['DESIGN.md@### 5-6. ⋯ 메뉴+19', 'web/src/ui/rowMenu.js:12-20', 'web/src/ui/rowMenu.js:88-100', 'web/src/styles/rowmenu.css@/* 목록 행의 ⋯ 버튼과 떠 있는 메뉴(rowMenu+45'],
   },
   {
@@ -1684,7 +1638,7 @@ export const ITEMS = ordered([
     sub: '거르기 · 도구',
     title: '스위치',
     code: '.gsw',
-    st: 'mid',
+    st: 'ok',
     rule: '트랙 40 × 24px(2px 잉크, --panel-2) + 손잡이 15px(--ink). 켜면 트랙이 --yellow, 손잡이가 오른쪽.',
     stage: {
       surface: 'space',
@@ -1712,15 +1666,11 @@ export const ITEMS = ordered([
       },
     ],
     rules: [
+      { t: '관제탑 설정의 켜기 스위치(.cp-sw)도 같은 모양이다.', src: ['DESIGN.md@관제탑 설정의 켜기(`.cp-sw`)도 같은 모양이다', 'web/src/styles/chat.css@.cp-sw .knob{'] },
       { t: '이름이나 아이콘을 옆에 두고 role="switch", aria-checked 를 준다.', src: ['DESIGN.md@| 스위치 | 트랙 40 × 24px(2px 테두리, ', 'web/index.html@<button type="button" class="g+1'] },
       { t: '보이는 높이는 34px, 누르는 영역은 44px(::after).', src: ['web/src/styles/home.css@.gsw{position:relative;display+1'] },
       { t: '손잡이는 0.12초에 옮긴다.', src: 'web/src/styles/home.css@.gsw .knob{' },
     ],
-    mid: {
-      what: '관제탑 설정의 스위치 모양',
-      doc: { cap: '스위치는 40 × 24px · 노랑 트랙 한 모양, 관제탑 켜기도 스위치', src: ['DESIGN.md@| 스위치 | 트랙 40 × 24px(2px 테두리, ', 'DESIGN.md@| 1 | 관제탑 켜기 | 스위치 |'], html: `<div class="card" id="hSw">${b_gsw(true)}</div>` },
-      code: { cap: '52 × 30px 트랙 · 흰 손잡이, 켜면 --violet 트랙 · --yellow 손잡이, 0.15초', src: 'web/src/styles/chat.css@.cp-sw{+7', html: b_cpSw(false) + b_cpSw(true) },
-    },
     src: ['DESIGN.md@| 스위치 | 트랙 40 × 24px(2px 테두리, ', 'web/src/styles/home.css@/* 스위치 덩어리: 안쪽 여백 5px을 고르게. 스위+14', 'web/index.html@<!-- 행성별로 묶기: "전체 보기"일 때만 보인다(+3'],
   },
   {
@@ -1849,7 +1799,7 @@ export const ITEMS = ordered([
       ['최대 너비', 'min(560px, 화면 − 양옆 버튼 폭)', 'web/src/styles/app.css@#toast{'],
       ['되돌리기 버튼', '900, 밑줄, 누르는 높이 32px', ['DESIGN.md@| 되돌리기 토스트 | 토스트 + 글 오른쪽에 글자 버', 'web/src/styles/app.css@#toast .tact{']],
       ['보이는 시간', '2.2초 / 되돌리기 7초', ['web/src/ui/toast.js@/** 버튼이 붙은 토스트(되돌리기)는 누를 틈이 있게+1', 'web/src/ui/toast.js@export function toast(message, {+1']],
-      ['쌓임', '50(가장 위)', 'web/src/styles/app.css@#toast{z-index:50}'],
+      ['쌓임', '50(가장 위)', 'web/src/styles/app.css@#toast{z-index:'],
     ],
     rules: [
       { t: '홈 · 우주 · 잠든 별 화면 어디서나 화면 아래 가운데. 넓은 화면은 오른쪽 아래 버튼 폭만큼 양옆을 비운다.', src: ['DESIGN.md@| 토스트 | 노랑 카드, 본문 14px / 700, ', 'web/src/styles/app.css@/* 토스트: 홈 · 우주 어디서나 화면 아래 가운데 +3'] },
@@ -2023,6 +1973,7 @@ export const ITEMS = ordered([
       ],
     },
     rules: [
+      { t: '전환은 매번 전체 길이로 한다. 짧게 넘기려면 클릭 · Esc(건너뛰기).', src: ['DESIGN.md@- v0.9.4에서 정했다', 'DESIGN.md@- 건너뛰기: 1 ~ 3단계 중 클릭이나 Esc'] },
       { t: '1 ~ 3단계 중 클릭이나 Esc면 남은 흡입을 생략하고 닫힘을 120ms로 줄인다.', src: ['DESIGN.md@- 건너뛰기: 1 ~ 3단계 중 클릭이나 Esc면 남은', 'web/src/ui/transition.js@await tween(skip ? 120 : 300, '] },
       { t: '모션 줄이기 설정이면 블랙홀 · 흡입 없이 200ms 잉크 페이드 → 200ms 페이드 아웃이다.', src: ['DESIGN.md@- 모션 줄이기 설정: 블랙홀과 흡입 없이 200ms ', 'web/src/ui/transition.js@if (reduce) {+4'] },
       { t: '빨려 들어가는 요소에는 data-suck 을 붙인다. 홈에 새 덩어리를 넣으면 이것도 붙인다.', src: 'DESIGN.md@- 빨려 들어가는 요소에는 `data-suck`을 붙인' },
@@ -2099,6 +2050,9 @@ export const ITEMS = ordered([
       ['멈춤', '자동 비행 중 이동 키를 누르면 멈춘다', 'DESIGN.md@- 자동 비행 중 이동 키를 누르면 자동 비행을 멈춘다'],
     ],
     specTitle: '값',
+    rules: [
+      { t: '자동 비행은 거리와 상관없이 1.2초로 한다.', src: ['DESIGN.md@- v0.9.4에서 정했다', 'web/src/three/controls.js@A.t = Math.min(1, A.t + dt / 1'] },
+    ],
     src: ['DESIGN.md@| 자동 비행 | 거리와 상관없이 1.2초. 천천히 출', 'web/src/three/controls.js:406-410'],
   },
   {
@@ -2150,18 +2104,6 @@ export const ITEMS = ordered([
       ],
     },
     src: ['DESIGN.md@- 모션 줄이기 설정이면 꺼짐 · 줄어듦은 빼고 색만 ', 'DESIGN.md@모션 줄이기 설정이면 전환 · 튀어 오름 · 깜빡임 ·', 'web/src/styles/app.css@@media (prefers-reduced-motion:reduce){', 'web/src/styles/press.css@/* 움직임 줄이기: 꺼짐 · 줄어듦은 빼고 색만 바뀐+5', 'web/src/styles/chat.css@@media (prefers-reduced-motion:reduce){+4'],
-  },
-  {
-    id: 'motion-open',
-    group: 'base',
-    sub: '모션',
-    title: '모션의 미정 사항',
-    st: 'open',
-    rule: '전환 길이와 자동 비행 시간은 지금 값으로 동작하지만, 바꿀지 아직 정하지 않았다.',
-    open: [
-      { q: '블랙홀 전환을 매번 전체 길이로 하나요?', a: '아직 정하지 않았다. 두 번째부터 짧게 할지 미정이다.', src: ['DESIGN.md:N5'] },
-      { q: '자동 비행 1.2초는 먼 행성에서도 그대로인가요?', a: '지금은 거리와 상관없이 1.2초다. 먼 행성에서 너무 빠른지는 아직 정하지 않았다.', src: ['DESIGN.md:N6', 'web/src/three/controls.js@A.t = Math.min(1, A.t + dt / 1'] },
-    ],
   },
 
   /* ───────────── 좁은 화면 · 터치 ───────────── */
@@ -2249,6 +2191,7 @@ export const ITEMS = ordered([
       ['홈 위 줄 버튼', '모두 44px 높이, 우주로 들어가기는 아이콘만(글자는 화면에서만 숨김)', 'web/src/styles/home.css@/* 상단 줄: 버튼이 하나 늘어도(우주로 들어가기) +12'],
     ],
     rules: [
+      { t: '거르기 줄의 행성 버튼은 "전체 보기"를 "전체"로 줄인다(360px 폰에서 잘리기 때문).', src: ['DESIGN.md@좁은 화면에서는 "전체 보기"를 "전체"로 줄인다', 'web/src/ui/homeList.js@narrowMq.matches ? \'전체\''] },
       { t: '자리가 모자란 버튼은 아이콘만 남기고 이름은 aria-label이나 화면에서만 숨긴 글자로 둔다.', src: ['DESIGN.md@| 글자가 있는 버튼 | 자리가 모자라면 아이콘만 남긴', 'web/src/styles/home.css@/* 글자는 화면에서만 숨기고 버튼 이름으로 남긴다 *+1'] },
       { t: '패널이 열린 동안 위 줄 · 아래 버튼은 visibility:hidden 으로 숨긴다.', why: '가려진 채 초점을 받지 않게 한다.', src: ['web/src/styles/app.css@위 줄(로고 버튼 · 🔍 🕐 · 띠 배너)과 아래 ', 'web/src/styles/app.css@body:has(#panel:not([hidden])) :is(#left:not('] },
     ],
@@ -2315,15 +2258,6 @@ export const ITEMS = ordered([
     ],
     specTitle: '쓰는 곳',
     src: ['web/index.html@<meta name="viewport" content=', 'web/src/styles/app.css@.home-wrap{', 'web/src/styles/app.css@#panel{inset:0;width:auto;heig', 'web/src/styles/chat.css@#chatPanel{inset:0;width:auto;'],
-  },
-  {
-    id: 'narrow-open',
-    group: 'narrow',
-    sub: '기준',
-    title: '좁은 화면의 미정 사항',
-    st: 'open',
-    rule: '좁은 화면 거르기 줄의 행성 버튼 이름이 잘리는 것을 어떻게 할지 아직 정하지 않았다.',
-    open: { q: '좁은 화면에서 행성 버튼 이름이 잘리면 어떻게 하나요?', a: '거르기 줄의 행성 버튼 이름이 "전…"으로 잘린다. "행성별" 글자를 빼서 자리를 넓힐지 미정이다.', src: ['DESIGN.md:N1'] },
   },
 
   /* ───────────── 문구 ───────────── */
@@ -2527,15 +2461,9 @@ export const ITEMS = ordered([
         { text: '전체 별 · 오늘 별 · 이번 주 별 · 이 기간 별', note: '개수 앞', src: ['DESIGN.md@- 기간 이름: 전체 · 오늘 · 이번 주 · 직접 지', 'web/src/ui/homeList.js@const SIDE_LABEL = {'] },
       ],
     },
+    rules: [
+      { t: '홈 목록의 종류 표기는 "글 · 파일 1개"처럼 쓴다(글자 수 · 크기는 더 보이지 않는다).', src: ['DESIGN.md@- v0.9.4에서 정했다'] },
+    ],
     src: ['DESIGN.md@- **숫자**는 구분 기호를 넣어 쓴다: 1,240개+2', 'web/src/util.js@const PERIOD_NAME = {', 'web/src/ui/homeList.js@const SIDE_LABEL = {'],
-  },
-  {
-    id: 'copy-open',
-    group: 'copy',
-    sub: '값',
-    title: '문구의 미정 사항',
-    st: 'open',
-    rule: '홈 목록의 종류 표기를 바꿀지 아직 정하지 않았다.',
-    open: { q: '홈 목록의 종류 표기는 지금 그대로인가요?', a: '지금처럼 "글 · 파일 1개"로 둘지, 글자 수 · 크기를 더 보일지 미정이다.', src: ['DESIGN.md:N2'] },
   },
 ]);

@@ -1,7 +1,7 @@
 /* 잠든 별 블랙홀 화면(remind.js). 깜깜한 하늘(캔버스) 위에 위쪽 블랙홀 · 가운데 카드(읽기 전용 상세) · 아래 고르기 버튼.
    블랙홀 자리는 remind.js holePoint()와 맞춘다: 넓은 화면 y 112 · 반지름 34, 760px 이하 y 142 · 반지름 18.
    카드 안의 첨부 · 정보 칸은 detail.css 가 .rdt 에도 같은 모양을 준다. 값은 tokens.css 의 토큰만 쓴다. */
-#remind{position:fixed;left:0;right:0;bottom:0;top:var(--demo-bar,0px);z-index:41;background:#05030d;color:var(--panel);overflow:hidden;word-break:keep-all}
+#remind{position:fixed;left:0;right:0;bottom:0;top:var(--demo-bar,0px);z-index:var(--z-cover);background:#05030d;color:var(--panel);overflow:hidden;word-break:keep-all}
 #remind[hidden]{display:none}
 #remind .rm-sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 
@@ -81,7 +81,7 @@
 }
 
 /* "잠든 별 블랙홀" 설정 칸(remindSettings.js): 계정 설정 창(.authdlg)과 잠든 별 화면의 설정 카드(.rm-set)가 같은 모양을 쓴다 */
-:is(.authdlg,.rm-set) .rs{padding-top:var(--gap-3);border-top:1.5px dashed #b7b0e0}
+:is(.authdlg,.rm-set) .rs{padding-top:var(--gap-3);border-top:1.5px dashed var(--line-dash)}
 :is(.authdlg,.rm-set) .rs-seg{display:grid;grid-template-columns:repeat(4,1fr);border:var(--line) solid var(--ink);border-radius:10px;overflow:hidden;background:var(--white)}
 :is(.authdlg,.rm-set) .rs-seg button{min-height:42px;border:0;border-left:1.5px solid var(--row-line);background:transparent;font:800 14px var(--f-body);color:var(--ink);cursor:pointer}
 :is(.authdlg,.rm-set) .rs-seg button:first-child{border-left:0}
@@ -129,7 +129,7 @@
 #remind .rm-set :focus-visible{outline:var(--ring) solid var(--sky);outline-offset:2px}
 #remind .rm-set .btn:disabled{opacity:1;cursor:not-allowed;pointer-events:auto} /* 잠긴 버튼은 4-4 그대로(회색). 흐리게 하는 것은 넘기기 버튼만 */
 /* "끄기" 확인 줄: 카드 맨 아래 */
-#remind .rm-setoff{display:flex;flex-direction:column;gap:var(--gap-2);padding-top:var(--gap-3);border-top:1.5px dashed #b7b0e0;font-size:14px;font-weight:700;line-height:1.55}
+#remind .rm-setoff{display:flex;flex-direction:column;gap:var(--gap-2);padding-top:var(--gap-3);border-top:1.5px dashed var(--line-dash);font-size:14px;font-weight:700;line-height:1.55}
 #remind .rm-setoff[hidden]{display:none}
 #remind .rm-acts .btn.x[aria-expanded="true"]{background:var(--yellow)}
 @media (prefers-reduced-motion:reduce){#remind .rm-set{animation:none}}
