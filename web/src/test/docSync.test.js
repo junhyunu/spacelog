@@ -88,9 +88,9 @@ describe('문서', () => {
 
   test.each([['service-policy'], ['design-system']])('%s 문서의 근거(파일:줄 · DESIGN.md:미정 ID)가 저장소에 있는 파일 · 줄 · ID를 가리킨다', async (base) => {
     const data = await import(`../../../docs/${base}.data.mjs`);
-    const { itemSources } = await import('../../../scripts/design-system/build.mjs');
-    // 서비스 정책은 질문 카드(TOPICS), 디자인 시스템은 항목(ITEMS)
-    const all = data.TOPICS ? data.TOPICS.flatMap((t) => t.qas).flatMap((qa) => qa.src) : data.ITEMS.flatMap(itemSources);
+    const { itemSources, resolveItems } = await import('../../../scripts/design-system/build.mjs');
+    // 서비스 정책은 질문 카드(TOPICS), 디자인 시스템은 항목(ITEMS, 근거 표시 '파일@글자'를 줄로 푼 것)
+    const all = data.TOPICS ? data.TOPICS.flatMap((t) => t.qas).flatMap((qa) => qa.src) : resolveItems(data.ITEMS).flatMap(itemSources);
     expect(all.length).toBeGreaterThan(10);
     const bad = [];
     const design = read('DESIGN.md');
@@ -111,6 +111,35 @@ describe('문서', () => {
       }
     }
     expect(bad, `없는 파일 · 줄을 가리키는 근거: ${bad.join(', ')}`).toEqual([]);
+  });
+
+  // 디자인 시스템의 표 · 규칙에 글로 적은 px 값은 그 줄이 가리키는 근거 줄에 있어야 한다(근거 줄의 var(--토큰)은 값으로 푼다).
+  // CSS 값이 바뀌었는데 문서의 숫자가 그대로면 여기서 실패한다. 값은 {{선택자|속성}}으로 적으면 저절로 따라온다.
+  test('디자인 시스템 표 · 규칙의 px 값이 근거 줄에 있다', async () => {
+    const { ITEMS } = await import('../../../docs/design-system.data.mjs');
+    const { resolveItems } = await import('../../../scripts/design-system/build.mjs');
+    const tokens = Object.fromEntries([...read('web/src/styles/tokens.css').matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+    const lines = {};
+    const cited = (s) => {
+      const m = /^(.+):(\d+)(?:-(\d+))?$/.exec(s);
+      if (!m) return '';
+      const L = (lines[m[1]] ??= read(m[1]).split('\n'));
+      return L.slice(+m[2] - 1, +(m[3] ?? m[2])).join('\n').replace(/var\((--[\w-]+)\)/g, (a, n) => `${a} ${tokens[n] ?? ''}`);
+    };
+    const norm = (t) => t.replace(/(^|[^\d])\.(\d)/g, '$10.$2');
+    const bad = [];
+    for (const it of resolveItems(ITEMS)) {
+      const rows = [
+        ...(it.spec ?? []).map((r) => [r.slice(0, 2).join(' '), r[2]]),
+        ...(it.rules ?? []).map((r) => [r.t, r.src]),
+        ...(it.table?.rows ?? []).map((r) => [r.filter((_, i) => i !== it.table.src).join(' '), it.table.src !== undefined ? r[it.table.src] : []]),
+      ];
+      for (const [t, src] of rows) {
+        const hay = norm([src].flat().filter(Boolean).map(cited).join('\n'));
+        for (const m of norm(t).matchAll(/(\d+(?:\.\d+)?)px/g)) if (!new RegExp(`(^|[^\\d.])${m[1].replace('.', '\\.')}(?![\\d.])`).test(hay)) bad.push(`${it.id}: ${m[1]}px — ${t.slice(0, 50)}`);
+      }
+    }
+    expect(bad, `근거 줄에 없는 px 값(근거를 고치거나 {{선택자|속성}}으로 적는다): ${bad.join(' / ')}`).toEqual([]);
   });
 
   // 디자인 시스템의 미리보기는 앱 CSS를 그대로 쓴다. 미리보기에 쓴 클래스 · id가 앱 CSS에 없으면 앱과 다른 모양을 지어낸 것이다

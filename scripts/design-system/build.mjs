@@ -81,7 +81,89 @@ function stripRows(s) {
   return rows.map((r) => ({ label: r.label, kind: r.kind, sel: r.sel ?? s.target }));
 }
 
-/** 항목 하나가 쓰는 모든 근거(파일:줄 · DESIGN.md:N#). docSync 테스트가 확인한다 */
+/* ───────── 자동 반영: CSS 값 자리표시 · 근거 표시 ─────────
+ * 1) 글 안의 {{선택자|속성}} · {{선택자|속성|미디어 조건 일부}} 는 만들 때 앱 CSS에서 값을 읽어 넣는다.
+ *    예: '{{.fmt .ah|font-size}} / {{.fmt .ah|font-weight}}' → '15.5px / 800'. 선택자는 CSS에 적힌 그대로(쉼표로 나뉜 하나).
+ *    미디어 조건을 안 주면 @media 밖 규칙만, 주면 그 글자가 들어간 @media 안 규칙만 본다. 같은 선택자가 여럿이면 마지막 것.
+ *    font-size · font-weight 가 따로 없으면 font 줄임말에서 읽는다. 못 찾으면 만들기가 실패한다(문서가 앱과 어긋나지 않게).
+ * 2) 근거는 줄 번호 대신 '파일@찾을 글자'(+n 이면 그 줄부터 n줄 더)로 적을 수 있다. 만들 때 그 글자가 처음 나오는 줄을 찾아
+ *    '파일:줄(-줄)'로 바꾼다. 코드가 위아래로 밀려도 근거가 맞는다. 못 찾으면 만들기가 실패한다.
+ *    예: 'web/src/styles/app.css@.btn{' · 'web/src/styles/app.css@.btn{+18' · 'DESIGN.md@**결정 버튼 짝은 둘 다 강하게.**'
+ */
+function cssRules() {
+  const out = [];
+  for (const file of appCssFiles()) {
+    const src = R(file).replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
+    const walk = (text, media) => {
+      let i = 0;
+      while (i < text.length) {
+        const open = text.indexOf('{', i);
+        if (open < 0) break;
+        const head = text.slice(i, open).trim();
+        // 짝이 맞는 닫는 괄호
+        let d = 1, j = open + 1;
+        while (j < text.length && d) d += text[j] === '{' ? 1 : text[j] === '}' ? -1 : 0, j++;
+        const body = text.slice(open + 1, j - 1);
+        if (head.startsWith('@media')) walk(body, head);
+        else if (!head.startsWith('@')) {
+          const sels = head.split(/,(?![^()]*\))/).map((s) => s.replace(/\s+/g, ' ').trim());
+          const decl = {};
+          for (const m of body.matchAll(/([\w-]+)\s*:\s*([^;]+)/g)) decl[m[1]] = m[2].trim();
+          out.push({ file, sels, decl, media });
+        }
+        i = j;
+      }
+    };
+    walk(src, null);
+  }
+  return out;
+}
+let RULES_CACHE = null;
+export function cssValue(sel, prop, media) {
+  RULES_CACHE ??= cssRules();
+  const want = sel.replace(/\s+/g, ' ').trim();
+  const hits = RULES_CACHE.filter((r) => r.sels.includes(want) && (media ? r.media?.includes(media) : !r.media));
+  for (const r of [...hits].reverse()) {
+    if (r.decl[prop] !== undefined) return r.decl[prop].replace(/\s*!important$/, '');
+    if ((prop === 'font-size' || prop === 'font-weight') && r.decl.font) {
+      const parts = r.decl.font.split(/\s+/);
+      if (prop === 'font-weight' && /^\d00$/.test(parts[0])) return parts[0];
+      const size = parts.find((p) => /^[\d.]+px(\/[\d.]+)?$/.test(p));
+      if (prop === 'font-size' && size) return size.split('/')[0];
+    }
+  }
+  return undefined;
+}
+function anchorLine(spec) {
+  const m = /^([\w./-]+\.(?:css|js|mjs|md|html|py))@(.+?)(?:\+(\d+))?$/.exec(spec);
+  if (!m) return spec;
+  const lines = R(m[1]).split('\n');
+  const n = lines.findIndex((l) => l.includes(m[2]));
+  if (n < 0) throw new Error(`디자인 시스템: 근거 표시 ${spec} 의 글자를 ${m[1]} 에서 찾지 못했어요`);
+  return m[3] ? `${m[1]}:${n + 1}-${n + 1 + +m[3]}` : `${m[1]}:${n + 1}`;
+}
+function fillCss(s, where) {
+  return s.replace(/\{\{([^|{}]+)\|([\w-]+)(?:\|([^{}]+))?\}\}/g, (all, sel, prop, media) => {
+    const v = cssValue(sel, prop, media);
+    if (v === undefined) throw new Error(`디자인 시스템: ${where} 의 ${all} 값을 앱 CSS에서 찾지 못했어요`);
+    return v;
+  });
+}
+/** 데이터의 항목에서 자리표시 · 근거 표시를 풀어 낸 사본. 문서 · 검사는 모두 이것을 쓴다 */
+export function resolveItems(items) {
+  const walk = (v, id, key) => {
+    if (typeof v === 'string') {
+      if (key === 'html' || key === 'snippet') return v;
+      return fillCss(anchorLine(v), id);
+    }
+    if (Array.isArray(v)) return v.map((x) => walk(x, id, key));
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x, id, k)]));
+    return v;
+  };
+  return items.map((it) => walk(it, it.id));
+}
+
+/** 항목 하나가 쓰는 모든 근거(파일:줄 · DESIGN.md:N#). docSync 테스트가 확인한다(resolveItems 를 거친 항목) */
 export function itemSources(it) {
   const out = [...(it.src ?? [])];
   for (const r of it.rules ?? []) out.push(...[r.src].flat());
@@ -106,7 +188,8 @@ export function itemPreviews(it) {
 }
 
 export function buildDesignSystemDoc(data) {
-  const { META, CHANGES, GROUPS, ITEMS, NUMS, PLACE } = data;
+  const { META, CHANGES, GROUPS, NUMS, PLACE } = data;
+  const ITEMS = resolveItems(data.ITEMS);
   const tokensCss = R('web/src/styles/tokens.css');
   const css = appCss();
   const SHADOW = css + '\n' + stateCss(css) + '\n' + placeCss(PLACE);

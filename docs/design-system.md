@@ -413,7 +413,7 @@
 | 치수 | 값 | 근거 |
 |---|---|---|
 | 홈 거르기 줄(검색 상자 · 스위치 묶음 · 기간 바 · 좁은 화면의 행성 · 시계 버튼) | 50px | `DESIGN.md:280 · web/src/styles/home.css:51-53 · web/src/styles/home.css:76-78 · web/src/styles/home.css:39` |
-| 홈 기간 바 안의 버튼 | 34px(바 50px 안에 여백 5px) | `web/src/styles/home.css:62` |
+| 홈 기간 바 안의 버튼 | 34px(바 50px 안에 여백 5px) | `web/src/styles/home.css:78 · web/src/styles/home.css:62` |
 | 우주 기록하기 · 관제탑 버튼 | 46px | `DESIGN.md:357 · web/src/styles/chat.css:4` |
 | 넓은 화면 찾기 원 · 옆 기간 바 | 48px · 43px | `DESIGN.md:358 · web/src/styles/app.css:163 · web/src/styles/app.css:476-479` |
 | 좁은 화면 둥근 관제탑 버튼 · 옆 기록하기 | 52px · 46px | `DESIGN.md:358 · web/src/styles/chat.css:214-216` |
@@ -875,7 +875,7 @@ ask({
 
 | 치수 | 값 | 근거 |
 |---|---|---|
-| 칸 | 36px · 제목 · 170px · 메모 · 84px | `web/src/styles/home.css:88` |
+| 칸 | 36px · 제목 · 170px · 메모 · 84px | `web/src/styles/home.css:87` |
 | 그림 칸 | 38px, 10px 모서리 | `web/src/styles/home.css:94` |
 | 제목 / 종류 | 15.5px / 700 · 12.5px / 500 --mute | `web/src/styles/home.css:97-98` |
 | 묶음 머리 | 색 점 16px · 이름 800 15px · 개수 배지, 다음 줄 위 2px 잉크 선 | `web/src/styles/home.css:136-139` |
@@ -977,7 +977,7 @@ ask({
 **카드 안에 버튼 넷(전체 · 오늘 · 이번 주 · 직접 지정). 고른 버튼은 --ink 바탕에 --yellow 글자.**
 
 1. 버튼 모서리 8px(카드 16px − 테두리 − 여백 5px). `DESIGN.md:433 · DESIGN.md:277 · web/src/styles/app.css:167`
-2. "직접 지정"이면 옆에 날짜 칸 둘(시작 ~ 끝). 날짜 칸은 위아래 투명 테두리로 누르는 영역을 44px로 넓힌다. `DESIGN.md:433 · web/src/styles/home.css:80`
+2. "직접 지정"이면 옆에 날짜 칸 둘(시작 ~ 끝). 날짜 칸은 위아래 투명 테두리로 누르는 영역을 44px로 넓힌다. `DESIGN.md:257 · DESIGN.md:433 · web/src/styles/home.css:80`
 3. 홈 거르기 줄의 기간 바는 50px, 안의 버튼은 34px. `DESIGN.md:280 · web/src/styles/home.css:77-78`
 4. 기간 이름은 전체 · 오늘 · 이번 주 · 직접 지정. `web/src/util.js:101`
 
@@ -1000,7 +1000,7 @@ ask({
 
 1. 테두리는 목록 줄과 같은 --row-line 연보라다. 까닭: 행성 줄보다 한 단계 낮아야 목록이 먼저 읽힌다. `DESIGN.md:192 · web/src/styles/app.css:316`
 2. 새 행성만 --panel-2 바탕. 휴지통이 비면 개수를 숨기고 흐리게 한다. `web/src/styles/app.css:318-322`
-3. 올리면 --hover-2, 누르는 영역은 44px. `DESIGN.md:234 · web/src/styles/app.css:317 · web/src/styles/app.css:323`
+3. 올리면 --hover-2, 누르는 영역은 44px. `DESIGN.md:257 · DESIGN.md:234 · web/src/styles/app.css:317 · web/src/styles/app.css:323`
 
 근거: `web/index.html:56-61` · `web/src/styles/app.css:311-324`
 
@@ -1045,9 +1045,9 @@ ask({
 
 | 치수 | 값 | 근거 |
 |---|---|---|
-| 제목 | display 18px | `web/src/styles/home.css:141` |
-| 설명 | 13.5px --mute, 줄 높이 1.6 | `web/src/styles/home.css:142` |
-| 여백 | 40px 16px, 가운데 정렬 | `web/src/styles/home.css:140` |
+| 제목 | display 18px | `web/src/styles/home.css:142` |
+| 설명 | 13.5px --mute, 줄 높이 1.6 | `web/src/styles/home.css:143` |
+| 여백 | 40px 16px, 가운데 정렬 | `web/src/styles/home.css:141` |
 
 **까닭마다 문구**
 
@@ -1417,3 +1417,4 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 - 2026-12-01 처음 만듦. 실제 앱 기준 카드 101장(확정 86 · 조율 중 11 · 미정 4).
 - 2026-12-01 질문 카드를 부품 명세서(항목)로 바꿈. 미리보기를 앱 CSS 그대로 그리고, 상태 표는 그림에서 바로 잰 값으로.
+- 2026-12-01 근거를 줄 번호 대신 표시(파일@글자)로, 글로 적은 CSS 값 일부를 {{선택자|속성}}으로 바꿈. 근거 줄에 없는 px 값은 npm test 가 잡음.

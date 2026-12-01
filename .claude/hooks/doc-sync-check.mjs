@@ -82,6 +82,37 @@ try {
   const changed = new Set(paths);
 
   const hits = [];
+
+  // ── 디자인 시스템 자동 반영 ──
+  // 화면 파일 · 디자인 시스템 데이터 · 생성기가 바뀌었으면 문서를 다시 만든다(미리보기 · 토큰 표 · {{선택자|속성}} 값 · 근거 줄이 따라온다).
+  // 만들기가 실패하면(근거 표시나 CSS 값을 못 찾음) 알린다. 규칙 글은 저절로 고치지 않는다(아래 RULES 가 알린다).
+  const SCREEN = /^web\/(index\.html$|src\/(styles|ui|three)\/)|^docs\/design-system\.data\.mjs$|^scripts\/design-system\//;
+  if (paths.some((p) => SCREEN.test(p) && !TEST.test(p))) {
+    try {
+      execFileSync(process.execPath, ['scripts/build-docs.mjs'], { cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
+    } catch (e) {
+      const out = String(e.stderr || e.message);
+      const msg = /^\w*Error: (.+)$/m.exec(out)?.[1] ?? out.slice(0, 200);
+      hits.push({ what: `디자인 시스템 문서를 다시 만들지 못했어요 → ${msg.trim()} (docs/design-system.data.mjs 의 근거 표시 · {{선택자|속성}}을 고치고 npm run build:docs)`, shown: 'scripts/build-docs.mjs' });
+    }
+    // 이번 변경으로 CSS에 새로 생긴 클래스가 디자인 시스템 데이터 어디에도 없으면 알린다(새 부품이 문서에서 빠지지 않게)
+    try {
+      const added = new Set();
+      for (const f of paths.filter((p) => /^web\/src\/styles\/.+\.css$/.test(p))) {
+        let before = '';
+        try {
+          before = git(['show', `HEAD:${f}`], cwd);
+        } catch {}
+        const now = readFileSync(join(cwd, f), 'utf8');
+        const cls = (t) => new Set([...t.replace(/\{[^{}]*\}/g, '{}').matchAll(/\.([a-zA-Z][\w-]*)/g)].map((m) => m[1]));
+        const old = cls(before);
+        for (const c of cls(now)) if (!old.has(c)) added.add(c);
+      }
+      const data = readFileSync(join(cwd, 'docs/design-system.data.mjs'), 'utf8');
+      const missing = [...added].filter((c) => !new RegExp(`[.\\s"'\`]${c.replace(/-/g, '\\-')}(?![\\w-])`).test(data));
+      if (missing.length) hits.push({ what: `CSS에 새로 생긴 클래스가 디자인 시스템 문서에 없어요(${missing.map((c) => '.' + c).join(', ')}) → 새 부품이면 docs/design-system.data.mjs 에 항목을 더하거나 기존 항목에 넣기`, shown: 'web/src/styles/' });
+    } catch {}
+  }
   for (const rule of RULES) {
     const files = paths.filter((p) => rule.when(p) && !TEST.test(p));
     if (!files.length || rule.docs.some((d) => (d.endsWith('/') ? paths.some((p) => p.startsWith(d)) : changed.has(d)))) continue;
