@@ -16,6 +16,7 @@ export const CHANGES = [
   ['2026-12-01', '처음 기간을 오늘에서 전체로 바꾸고, 오늘 별이 없을 때 기간을 저절로 넓히던 동작을 지움. 카드 "처음 열면 어느 기간의 별이 보이나요?"를 더함.'],
   ['2026-12-01', 'DESIGN.md 13장을 고쳐 14장 미정 사항의 근거 줄을 다시 맞춤.'],
   ['2026-12-01', 'DESIGN.md 미정 사항의 근거를 줄 번호 대신 ID(N1 등)로 바꿈.'],
+  ['2026-12-01', '카드 "터치 화면에서는 우주를 어떻게 돌아다니나요?"를 더함(빈 곳 누르기 · 두 손가락 집기 · 좁은 화면의 우주 전체 보기). 밀린 controls.js 근거 줄을 맞춤.'],
 ];
 
 export const NUMS = [
@@ -488,7 +489,13 @@ export const TOPICS = [
         st: 'ok',
         q: '넓은 화면에서 창을 나란히 여는 기준은요?',
         a: '1100px 이상이면 행성 패널과 관제탑 창을 오른쪽에 나란히 엽니다.',
-        src: ['web/src/three/controls.js:433-435'],
+        src: ['web/src/three/controls.js:506-508'],
+      },
+      {
+        st: 'ok',
+        q: '터치 화면에서는 우주를 어떻게 돌아다니나요?',
+        a: '빈 곳을 누르면 그 지점으로 날아가고, 행성을 누르면 그 행성으로 날아갑니다. 한 손가락으로 끌면 둘러보고, 두 손가락으로 집으면 확대 · 축소합니다. 좁은 화면에는 기간 버튼 옆에 <q class="ui">우주 전체 보기</q> 버튼이 있어 카메라를 행성이 모두 보이는 자리로 물립니다.',
+        src: ['web/src/three/controls.js:181-193', 'web/src/three/controls.js:195-211', 'web/src/three/controls.js:256-259', 'web/src/three/controls.js:298-305', 'web/index.html:160', 'web/src/styles/app.css:481', 'web/src/styles/app.css:494', 'web/src/ui/hud.js:246-251'],
       },
       {
         st: 'ok',

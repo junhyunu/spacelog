@@ -132,7 +132,7 @@
       <div class="keys" id="helpKeys"><span><kbd class="arrows" aria-label="방향키">←↑↓→</kbd><kbd>WASD</kbd>비행</span><span><kbd>Enter</kbd>착륙</span><span><kbd>Space</kbd><kbd>Shift</kbd>상승·하강</span><span><kbd>드래그</kbd>시점</span></div>
     </div>
     <!-- 터치 화면(키보드 · 마우스 없음)에서는 위 키 안내 대신 이 한 줄을 보인다(app.css) -->
-    <p id="touchHint">행성을 누르면 날아가요 · 끌어서 둘러보기</p>
+    <p id="touchHint">행성이나 빈 곳을 누르면 날아가요 · 끌어서 둘러보기 · 두 손가락으로 확대 · 축소</p>
   </aside>
   <!-- 사람 아이콘(#wMe) 메뉴: 패널 위에 떠서 열린다(아래 목록을 밀지 않는다). 위치는 hud.js가 버튼 바로 아래로 맞춘다.
        계정(이메일 · 이름) | 계정 설정 | 로그아웃. 캐릭터 꾸미기는 패널의 "캐릭터" 버튼 -->
@@ -147,7 +147,7 @@
 
 <!-- 오른쪽 위: 별 찾기 🔍 + 기간 바 + (좁은 화면) 기간 🕐, 그 아래 검색 줄 · 별 상한 띠 배너.
      넓은 화면: [🔍 동그란 버튼][기간 바] 한 줄. 🔍를 누르면 그 아래에 검색 줄(#wSearch)이 펼쳐진다.
-     좁은 화면(760px 이하): [🔍][🕐 지금 기간] 한 줄. 🕐를 누르면 기간 바가 아래 줄에 펼쳐지고, 🔍는 전체 화면 검색을 연다(search.js · hud.js · app.css) -->
+     좁은 화면(760px 이하): [🔍][🕐 지금 기간][⛶ 우주 전체 보기] 한 줄. 🕐를 누르면 기간 바가 아래 줄에 펼쳐지고, 🔍는 전체 화면 검색을 연다(search.js · hud.js · app.css) -->
 <div id="period" hidden>
   <div id="pTools">
     <button type="button" id="wSearchBtn" class="card tbtn" aria-label="별 찾기" aria-expanded="false" aria-controls="wSearch"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
@@ -156,6 +156,8 @@
       <div class="range" id="range" hidden><input type="date" id="rFrom" aria-label="시작 날짜"><span>~</span><input type="date" id="rTo" aria-label="끝 날짜"></div>
     </div>
     <button type="button" id="wPeriodBtn" class="card tbtn" aria-expanded="false" aria-controls="range"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span id="wPeriodName" aria-hidden="true"></span></button>
+    <!-- 좁은 화면만: 우주 전체 보기(카메라를 조망 자리로. 넓은 화면은 휠로 물러난다) -->
+    <button type="button" id="wOverviewBtn" class="card tbtn" aria-label="우주 전체 보기" title="우주 전체 보기"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg></button>
     <!-- 손잡이로 내린 동안만 보이는 접기(topbar.js · app.css): 막대 줄의 오른쪽 끝 -->
     <button type="button" id="topFold" class="card tbtn" aria-label="검색과 기간 접기" aria-expanded="true" aria-controls="period"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
   </div>

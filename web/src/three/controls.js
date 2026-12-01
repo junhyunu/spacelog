@@ -178,6 +178,38 @@ export function enterOverview() {
   camTarget.copy(CENTER);
 }
 
+/**
+ * 캐릭터는 그 자리에 두고 카메라만 조망 자세로 물러난다(좁은 화면의 "우주 전체 보기" 버튼).
+ * 날던 길은 끊는다. 다시 움직이면(키 · 행성 · 빈 곳 누르기) 캐릭터를 따라간다.
+ */
+export function showOverview() {
+  ensureReady();
+  stopFlight();
+  mode = 'overview';
+  camYaw = OV_YAW;
+  camPitch = OV_PITCH;
+  refreshOverview(true);
+  camDistTarget = OV;
+}
+
+// 터치: 행성이 아닌 곳을 누르면 그 지점으로 1.2초 동안 날아간다(행성 자동 비행과 같은 움직임, 착륙 · 토스트 없음).
+// 지점은 누른 방향의 광선 위, 카메라가 보고 있는 곳(camTarget)과 같은 거리. 조망 거리 밖으로는 나가지 않는다.
+function flyToPoint(e) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  const m = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
+  ray.setFromCamera(m, camera);
+  const target = ray.ray.at(camera.position.distanceTo(camTarget), new V3());
+  const off = target.clone().sub(CENTER);
+  if (off.length() > OV) target.copy(CENTER).addScaledVector(off.normalize(), OV);
+  stopFlight();
+  if (mode === 'overview') {
+    mode = 'fly';
+    camDistTarget = Math.min(camDistTarget, 24);
+  }
+  store.emit('manualMove');
+  autopilot = { planetId: null, t: 0, from: player.position.clone(), target, resolve: () => {} };
+}
+
 /* ---------- 입력 ---------- */
 function onKeyDown(e) {
   if (e.key === 'Escape') return; // Esc 순서는 뒤 태스크가 정한다
@@ -221,7 +253,10 @@ function pick(e) {
     store.emit('blackHole');
     return;
   }
-  if (!hit) return;
+  if (!hit) {
+    if (e.pointerType === 'touch') flyToPoint(e);
+    return;
+  }
   const { planetId } = hit.object.userData;
   const panelId = store.state.panelPlanetId;
   const onPanelPlanet = panelId !== null && panelId !== undefined && String(panelId) === planetId;
@@ -238,22 +273,58 @@ function bindInput() {
 
   const cv = renderer.domElement;
   let drag = null;
+  // 두 손가락 집기(터치): 휠과 같은 거리(camDistTarget)를 바꾼다. 집는 동안은 둘러보기 · 누르기를 받지 않는다
+  const touches = new Map(); // pointerId → { x, y }
+  let pinch = null; // { d } 지난 두 손가락 사이 거리
+  let pinched = false; // 이번 터치에서 집기를 했다: 손가락을 다 뗄 때까지 누르기로 보지 않는다
+  const gap = () => {
+    const [a, b] = [...touches.values()];
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  };
   cv.addEventListener('pointerdown', (e) => {
-    drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY };
     cv.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'touch') {
+      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (touches.size === 2) {
+        pinch = { d: gap() };
+        pinched = true;
+        drag = null;
+        return;
+      }
+      if (touches.size > 2) return;
+    }
+    drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY };
   });
   cv.addEventListener('pointermove', (e) => {
+    if (touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && touches.size >= 2) {
+      const d = gap();
+      if (d > 0 && pinch.d > 0) camDistTarget = Math.max(5, Math.min(wheelMax(), camDistTarget * (pinch.d / d)));
+      pinch.d = d;
+      return;
+    }
     if (!drag) return;
     camYaw -= (e.clientX - drag.x) * 0.006;
     camPitch = Math.max(-1.1, Math.min(1.25, camPitch + (e.clientY - drag.y) * 0.005));
     drag.x = e.clientX;
     drag.y = e.clientY;
   });
+  // 손가락을 뗀다: 집기를 했거나 다른 손가락이 남아 있으면 true(누르기로 보지 않는다)
+  const lift = (e) => {
+    touches.delete(e.pointerId);
+    if (touches.size < 2) pinch = null;
+    if (touches.size > 0) return true;
+    const was = pinched;
+    pinched = false;
+    return was;
+  };
   cv.addEventListener('pointerup', (e) => {
-    if (drag && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) pick(e);
+    const skip = e.pointerType === 'touch' ? lift(e) : false;
+    if (!skip && drag && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) pick(e);
     drag = null;
   });
-  cv.addEventListener('pointercancel', () => {
+  cv.addEventListener('pointercancel', (e) => {
+    if (e.pointerType === 'touch') lift(e);
     drag = null;
   });
   cv.addEventListener(
@@ -314,7 +385,9 @@ function step() {
     return;
   }
   // 날아가던(또는 막 도착한) 행성이 사라졌으면 비행을 끊는다(false, land 없음)
-  if ((autopilot && !hasPlanet(autopilot.planetId)) || (arriving && !hasPlanet(arriving.planetId))) stopFlight();
+  // 빈 곳으로 가는 비행(planetId null)은 행성과 상관없다
+  const gone = (a) => a && a.planetId !== null && !hasPlanet(a.planetId);
+  if (gone(autopilot) || gone(arriving)) stopFlight();
   t += dt;
   refreshOverview(false);
   if (isBlocked()) clearKeys();
@@ -344,7 +417,7 @@ function step() {
         timer: setTimeout(() => {
           if (arriving === wait) arriving = null;
           vel.set(0, 0, 0);
-          A.resolve(Boolean(store.state.inWorld) && !autopilot && hasPlanet(A.planetId));
+          A.resolve(Boolean(store.state.inWorld) && !autopilot && (A.planetId === null || hasPlanet(A.planetId)));
         }, 200),
       };
       arriving = wait;

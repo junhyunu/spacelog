@@ -19,7 +19,6 @@
 //   'flightCancelled'  (controls.js가 알리게 되면) 손님 별로 가던 길이 끊겼을 때 손님 별을 숨긴다
 //   'leftPanelPlanet'  손님 별을 숨긴다
 //   'land' · 'openStar'    손님 별이 아닌 곳으로 갔으면 숨긴다
-//   'enterWorld'       기간을 넓혔으면 그 토스트
 //   'leaveWorld'       손님 별 · 가까운 행성 표시를 지운다. 좁은 화면이면 왼쪽 서랍을 닫는다
 //   'offline'          빈 우주 말풍선을 숨긴다(연결 실패 카드가 대신 말한다)
 // 연결 실패 카드는 main.js(showOffline)가 #worldMsg에 그린다. #worldMsg는 이제 그 카드에만 쓴다(빈 우주 안내는 말풍선 #wHint).
@@ -30,7 +29,7 @@
 // 손님 별은 clearGuestStar()로 언제든(손님 별이 없을 때도) 숨길 수 있다: 패널 닫기 · 목록으로 · 삭제 · 이동.
 import { api } from '../api.js';
 import { store } from '../store.js';
-import { flyTo, setInputBlocked } from '../three/controls.js';
+import { flyTo, setInputBlocked, showOverview } from '../three/controls.js';
 import { STAR_CAP, setSelectedStar, syncUniverse } from '../three/planets.js';
 import { planetFace, daysAgo, esc, periodCountLabel, periodName, periodRange } from '../util.js';
 import { planetLocked } from './planetLogic.js';
@@ -244,6 +243,12 @@ async function applyPeriod(period) {
 function onPeriodClick(e) {
   const el = e.target instanceof Element ? e.target.closest('button') : null;
   if (!el) return;
+  // 좁은 화면의 "우주 전체 보기": 기간 바를 접고 카메라를 조망 자리로 물린다(캐릭터는 그 자리)
+  if (el.id === 'wOverviewBtn') {
+    if (isPeriodOpen()) setPeriodOpen(false);
+    showOverview();
+    return;
+  }
   if (el.id === 'wPeriodBtn') {
     const on = !isPeriodOpen();
     setPeriodOpen(on);
