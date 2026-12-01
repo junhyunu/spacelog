@@ -6,7 +6,7 @@
 // 고칠 때: CHANGES 에 한 줄을 더하고, 근거 줄을 다시 맞춘 커밋을 META.commit 에 적는다.
 
 export const META = {
-  commit: '7a0bc96 2026-12-01 13:31',
+  commit: '152e7fe 2026-12-01 13:47',
   made: '2026-11-30',
 };
 
