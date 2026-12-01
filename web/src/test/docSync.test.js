@@ -80,11 +80,18 @@ describe('문서', () => {
     expect(lf(read('docs/service-policy.md')) === lf(md), hint).toBe(true);
   });
 
-  test('서비스 정책 문서의 근거(파일:줄)가 저장소에 있는 파일 · 줄을 가리킨다', async () => {
+  test('서비스 정책 문서의 근거(파일:줄 · DESIGN.md:미정 ID)가 저장소에 있는 파일 · 줄 · ID를 가리킨다', async () => {
     const { TOPICS } = await import('../../../docs/service-policy.data.mjs');
     const bad = [];
+    const design = read('DESIGN.md');
     for (const qa of TOPICS.flatMap((t) => t.qas)) {
       for (const s of qa.src) {
+        // DESIGN.md 14장 미정 사항은 ID로 적는다(DESIGN.md:N1). 그 ID의 줄이 14장 표에 있어야 한다
+        const id = /^DESIGN\.md:(N\d+)$/.exec(s);
+        if (id) {
+          if (!design.split('\n').some((l) => l.startsWith(`| ${id[1]} |`))) bad.push(s);
+          continue;
+        }
         const m = /^(.+):(\d+)(?:-(\d+))?$/.exec(s);
         const file = m && path.join(ROOT, m[1]);
         if (!m || !fs.existsSync(file)) { bad.push(s); continue; }

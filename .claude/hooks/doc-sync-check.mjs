@@ -10,12 +10,18 @@ import { join } from 'node:path';
 
 const TEST = /(^|\/)test\/|\.test\.js$/;
 
-// when: 바뀐 파일 중 이 규칙에 걸리는 것. docs: 이 중 하나라도 바뀌었으면 통과. what: 알릴 말
+// when: 바뀐 파일 중 이 규칙에 걸리는 것. docs: 이 중 하나라도 바뀌었으면 통과('/'로 끝나면 그 폴더 안의 아무 파일). what: 알릴 말
 const RULES = [
   {
     when: (p) => /^web\/(index\.html$|src\/(styles|ui|three)\/)/.test(p),
     docs: ['DESIGN.md'],
     what: '화면 파일이 바뀌었어요 → DESIGN.md 해당 장 + 15장 변경 이력(버전 올리기)',
+  },
+  {
+    // 캡처는 그림이라 내용을 볼 수 없다: 하나도 안 바뀌었으면 한 번 묻는다
+    when: (p) => /^web\/(index\.html$|src\/(styles|ui|three)\/)/.test(p),
+    docs: ['docs/design/'],
+    what: '화면 파일이 바뀌었는데 캡처(docs/design/*.png)가 그대로예요 → 바뀐 화면이 그림에 있으면 다시 찍고, 못 찍었으면 어느 캡처가 낡았는지 사용자에게 알리고 DESIGN.md 13장 "아직 찍지 않은 캡처"에 적기',
   },
   {
     when: (p) => /^server\/(?!rag\/).*\.js$/.test(p),
@@ -72,7 +78,7 @@ try {
   const hits = [];
   for (const rule of RULES) {
     const files = paths.filter((p) => rule.when(p) && !TEST.test(p));
-    if (!files.length || rule.docs.some((d) => changed.has(d))) continue;
+    if (!files.length || rule.docs.some((d) => (d.endsWith('/') ? paths.some((p) => p.startsWith(d)) : changed.has(d)))) continue;
     const shown = files.slice(0, 5).join(', ') + (files.length > 5 ? ` 외 ${files.length - 5}개` : '');
     hits.push({ what: rule.what, shown });
   }
