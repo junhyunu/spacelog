@@ -36,7 +36,7 @@
 #planetForm .under{display:flex;align-items:baseline;justify-content:space-between;gap:var(--gap-2);min-height:16px}
 #planetForm .hint{font-size:12px;font-weight:600;line-height:1.4;color:var(--mute)}
 /* 글자 수 "n/20": 칸 아래 오른쪽. 넘으면 붉게 */
-#planetForm .cnt{margin-left:auto;font:500 11.5px var(--f-mono);color:var(--mute);font-variant-numeric:tabular-nums}
+#planetForm .cnt{margin-left:auto;font:500 12px var(--f-mono);color:var(--mute);font-variant-numeric:tabular-nums}
 #planetForm .cnt.over{color:var(--danger-text);font-weight:700}
 #planetForm input[aria-invalid="true"]{border-color:var(--danger-text)}
 /* 색 원 16개: 8개씩 2줄. 보이는 원은 28px, 누르는 영역은 44px.
@@ -55,7 +55,7 @@
 
 /* ---------- 행성 삭제 창 (스펙 6-7) ---------- */
 #planetDel .card{width:min(400px,100%);padding:18px;gap:10px}
-#planetDel p{margin:0;font-size:13.5px;color:var(--mute);line-height:1.6}
+#planetDel p{margin:0;font-size:14px;color:var(--mute);line-height:1.6}
 #planetDel .opts{display:flex;flex-direction:column;gap:var(--gap-1)}
 #planetDel .opt{display:flex;align-items:center;gap:var(--gap-2);font-size:14px;font-weight:600;line-height:1.4;min-height:44px;cursor:pointer}
 #planetDel select:disabled{background:var(--panel-2);color:var(--mute);cursor:not-allowed}

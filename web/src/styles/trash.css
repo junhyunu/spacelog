@@ -21,7 +21,7 @@
 #trashWin .tb-peek{display:flex;flex-direction:column;gap:var(--gap-2);padding:0 12px 10px 38px}
 #trashWin .tb-body{margin:0;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
 #trashWin .tb-body.none{color:var(--mute)}
-#trashWin .tb-atts{margin:0;display:flex;gap:var(--gap-1);align-items:flex-start;font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+#trashWin .tb-atts{margin:0;display:flex;gap:var(--gap-1);align-items:flex-start;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
 #trashWin .tb-atts .i{flex:none;margin-top:2px}
 /* 고르는 중: 줄 전체가 체크칸 */
 #trashWin .tb-row.pick .cb{width:20px;height:20px;flex:none;border:2px solid var(--ink);border-radius:6px;background:var(--white);box-sizing:border-box}

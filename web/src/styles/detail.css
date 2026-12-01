@@ -37,11 +37,11 @@
 :is(#panel,#hDetail,.rdt) .viewer [data-d="unview"]{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
 :is(#panel,#hDetail,.rdt) .arows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
 :is(#panel,#hDetail,.rdt) .arow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 10px;background:var(--white);border:var(--line-row) solid var(--row-line);border-radius:var(--r-item);padding:8px 10px}
-:is(#panel,#hDetail,.rdt) .arow .fi{width:34px;height:40px;border:var(--line-row) solid var(--thumb-line);border-radius:6px 12px 6px 6px;background:var(--yellow);display:grid;place-items:center;font:700 10.5px var(--f-mono);color:var(--ink);box-sizing:border-box}
+:is(#panel,#hDetail,.rdt) .arow .fi{width:34px;height:40px;border:var(--line-row) solid var(--thumb-line);border-radius:6px 12px 6px 6px;background:var(--yellow);display:grid;place-items:center;font:700 11px var(--f-mono);color:var(--ink);box-sizing:border-box}
 :is(#panel,#hDetail,.rdt) .arow .fi.lk{border-radius:var(--r-thumb);background:var(--panel-2)}
 :is(#panel,#hDetail,.rdt) .arow .am{min-width:0;display:flex;flex-direction:column;gap:2px}
 :is(#panel,#hDetail,.rdt) .arow b{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
-:is(#panel,#hDetail,.rdt) .arow small{font:500 11.5px var(--f-mono);color:var(--mute);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+:is(#panel,#hDetail,.rdt) .arow small{font:500 12px var(--f-mono);color:var(--mute);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 /* 챗봇이 내용을 읽지 못하는 형식: 이름만 안다는 짧은 안내(본문 서체) */
 :is(#panel,#hDetail,.rdt) .arow small.chat-na{font:500 12px var(--f-body);color:var(--mute)}
 :is(#panel,#hDetail,.rdt) .arow .acts{grid-column:1 / -1}
@@ -64,7 +64,7 @@
 .tedit .tin[aria-invalid="true"]{border-color:var(--danger-text)}
 .tedit .btn{flex:none}
 .tedit .tebar{display:flex;align-items:center;justify-content:flex-end;gap:var(--gap-2);flex-wrap:wrap}
-.tedit .terr{font-size:12.5px;font-weight:700;line-height:1.4;color:var(--danger-text)}
+.tedit .terr{font-size:13px;font-weight:700;line-height:1.4;color:var(--danger-text)}
 /* 글자 수 "n/40": 30자부터. 넘으면 빨갛게. 안내가 있으면 안내 오른쪽, 없으면 줄 왼쪽 끝 */
 .tedit .tcnt{margin-right:auto;font:500 12px var(--f-mono);color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tedit .tcnt.bad{color:var(--danger-text);font-weight:700}

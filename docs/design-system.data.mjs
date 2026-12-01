@@ -33,6 +33,7 @@ export const CHANGES = [
   ['2026-12-01', '처음 만듦. 실제 앱 기준 카드 101장(확정 86 · 조율 중 11 · 미정 4).'],
   ['2026-12-01', '질문 카드를 부품 명세서(항목)로 바꿈. 미리보기를 앱 CSS 그대로 그리고, 상태 표는 그림에서 바로 잰 값으로.'],
   ['2026-12-01', '근거를 줄 번호 대신 표시(파일@글자)로, 글로 적은 CSS 값 일부를 {{선택자|속성}}으로 바꿈. 근거 줄에 없는 px 값은 npm test 가 잡음.'],
+  ['2026-12-01', '앱의 글자 크기를 정수 px로 맞춘 것(DESIGN.md v0.9.3)을 반영.'],
 ];
 
 export const GROUPS = [
@@ -790,9 +791,9 @@ export const ITEMS = ordered([
         ['별 제목', 'display', '19px(우주 패널) · 22px(홈 상세), 줄간격 1.25', '별 상세 머리', ['DESIGN.md@| 별 제목 | display | 19px(우주 패널)', 'web/src/styles/app.css@#panel h2.h2s{', 'web/src/styles/home.css@#hDetail h2.h2s{']],
         ['창 제목', 'display', '20px', '기록하기 · 행성 꾸미기 · 캐릭터 꾸미기 창', ['DESIGN.md@| 창 제목 | display | 20px | 기록하기', 'web/src/styles/planet.css@:is(#planetForm,#charForm) header h3{']],
         ['확인 창 제목', 'body', '17px, 줄간격 1.4', '확인 창', ['DESIGN.md@| 확인 창 제목 | body | 17px / 700,', 'web/src/styles/app.css@#confirm h3{']],
-        ['목록 제목', 'body', '{{.sttl .n|font-size}} / {{.sttl .n|font-weight}}', '홈 별 목록의 제목', ['DESIGN.md@| 목록 제목 | body | 15.5px / 700 ', 'web/src/styles/home.css@.sttl .n{']],
+        ['목록 제목', 'body', '{{.sttl .n|font-size}} / {{.sttl .n|font-weight}}', '홈 별 목록의 제목', ['DESIGN.md@| 목록 제목 | body | ', 'web/src/styles/home.css@.sttl .n{']],
         ['본문', 'body', '14px / 600', '목록, 상세, 메뉴 항목', ['DESIGN.md@| 본문 | body | 14px / 600, 줄간격 ', 'web/src/styles/app.css@.rec{display:flex;gap:10px;ali']],
-        ['보조', 'body', '{{#panel .sub|font-size}} / 500, --mute', '부제, 안내, 종류', ['DESIGN.md@| 보조 | body | 12.5px / 500, `-', 'web/src/styles/app.css@#panel .sub{']],
+        ['보조', 'body', '{{#panel .sub|font-size}} / 500, --mute', '부제, 안내, 종류', ['DESIGN.md@| 보조 | body | ', 'web/src/styles/app.css@#panel .sub{']],
         ['안내 · 오류', 'body', '12 ~ 13px. 안내 600 --mute, 오류 700 --danger-text', '칸 아래 안내, 잠긴 까닭, 오류', ['DESIGN.md@| 안내 · 오류 | body | 12 ~ 13px. ', 'web/src/styles/planet.css@#planetForm .hint{', 'web/src/styles/planet.css@#planetForm .err,#planetDel .err,#charForm .err{']],
       ],
     },
@@ -851,7 +852,7 @@ export const ITEMS = ordered([
     rule: '답은 소제목 · 목록 · 문단 세 단계로 보인다. 마크다운은 그리지 않는다.',
     shots: [{ file: 'chat-answer.png', cap: '관제탑 답(체험판)' }],
     spec: [
-      ['소제목("1. 제목" 줄)', '{{.fmt .ah|font-size}} / {{.fmt .ah|font-weight}}, 줄간격 {{.fmt .ah|line-height}}, 위 14px · 아래 4px (크게 보기 17px, 위 18px)', ['DESIGN.md@| 관제탑 답 소제목 | body | 15.5px / ', 'web/src/styles/chat.css@.fmt .ah{', 'web/src/styles/chat.css@/* 크게 보기(본문 16px): 소제목 17px, 섹+5']],
+      ['소제목("1. 제목" 줄)', '{{.fmt .ah|font-size}} / {{.fmt .ah|font-weight}}, 줄간격 {{.fmt .ah|line-height}}, 위 14px · 아래 4px (크게 보기 17px, 위 18px)', ['DESIGN.md@| 관제탑 답 소제목 | body | ', 'web/src/styles/chat.css@.fmt .ah{', 'web/src/styles/chat.css@/* 크게 보기(본문 16px): 소제목 17px, 섹+5']],
       ['목록', '"- " 대신 5px --mute 점, 둘째 줄부터 점 뒤에 맞춰 들여 씀, 항목 사이 6px', ['web/src/styles/chat.css@.fmt ul{+2']],
       ['목록 라벨("1주차:")', '700', ['DESIGN.md@| 관제탑 답 목록 라벨 | body | 답 글자와 같', 'web/src/styles/chat.css@.fmt .lb{']],
       ['본문 · 간격', '500, 문단 · 목록 사이 8px', ['web/src/styles/chat.css@/* 관제탑 답의 계층(answerText.js · c+1', 'web/src/styles/chat.css@.fmt p{']],
@@ -1267,7 +1268,7 @@ export const ITEMS = ordered([
     rules: [
       { t: '잠긴 버튼은 회색이다. 노란 채로 두지 않는다.', why: '누를 수 있어 보이는데 눌러도 반응이 없으면 고장으로 보인다.', src: 'DESIGN.md@- 잠긴 버튼은 **회색**이다. 노란 채로 두지 않는' },
       { t: '처리 중(저장 중 · 띄우는 중)은 aria-busy="true", 글자를 "저장 중…"처럼 바꾸고 색은 그대로 둔다.', src: ['DESIGN.md@- 처리 중(저장 중 · 띄우는 중)은 다르다. 버튼에', 'web/src/styles/app.css@.btn.yellow{+2', 'web/src/ui/planetForm.js@yes.disabled = current.busy ||+2'] },
-      { t: '잠긴 까닭은 12 ~ 12.5px · 600 · --mute 한 줄. 풀리면 사라진다.', src: 'DESIGN.md@- 잠긴 버튼 가까이에 **왜 잠겼는지, 무엇을 하면 ' },
+      { t: '잠긴 까닭은 12 ~ 13px · 600 · --mute 한 줄. 풀리면 사라진다.', src: 'DESIGN.md@- 잠긴 버튼 가까이에 **왜 잠겼는지, 무엇을 하면 ' },
       { t: '칸 하나가 비어서 잠기면 그 칸 바로 아래 왼쪽, 여러 가지 중 하나가 필요하면 버튼 바로 위 오른쪽. 까닭은 한 번에 하나만.', src: 'DESIGN.md@- 칸 하나가 비어서 잠긴 경우: 그 칸 바로 아래 왼+2' },
       { t: '이 안내는 오류가 아니다. 빨간색을 쓰지 않는다. 빨간 글은 사용자가 넘긴 것과 실패에만.', why: '창을 열자마자 보이기 때문이다.', src: 'DESIGN.md@- 이 안내는 오류가 아니다. 창을 열자마자 보이므로 ' },
     ],

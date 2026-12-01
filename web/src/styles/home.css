@@ -17,7 +17,7 @@
 /* ---------- 왼쪽 행성 패널 ---------- */
 #hSide{position:sticky;top:calc(var(--htop) + 12px);max-height:calc(100vh - var(--htop) - 28px);display:flex;flex-direction:column;overflow:hidden}
 #hSide .hs-title{margin:0;padding:14px 16px 0;font-family:var(--f-display);font-weight:400;font-size:20px;line-height:1.2}
-#hSide .hs-stats{padding:6px 16px 14px;font-size:12.5px;font-weight:700;line-height:1.8}
+#hSide .hs-stats{padding:6px 16px 14px;font-size:13px;font-weight:700;line-height:1.8}
 #hSide .hs-stats b{display:inline-block;margin:0 2px 0 4px;background:var(--ink);color:var(--yellow);border-radius:var(--r-pill);padding:1px 8px;font-family:var(--f-body);font-weight:800;font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums}
 #hSide .hs-planets{min-height:0;display:flex;flex-direction:column;gap:var(--gap-2);padding:14px 16px 16px;border-top:var(--line) solid var(--ink)}
 #hDock{display:flex;flex-direction:column;gap:var(--gap-2);overflow-y:auto;min-height:0;padding:2px 2px 6px;margin:0 -2px}
@@ -94,17 +94,17 @@
 .sttl .th{width:38px;height:38px;border-radius:10px;background:var(--white);overflow:hidden}
 .sttl .th img{width:100%;height:100%;object-fit:cover;display:block}
 .sttl .tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
-.sttl .n{font-weight:700;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sttl .k{font-size:12.5px;font-weight:500;color:var(--mute);display:flex;justify-content:space-between;gap:var(--gap-2)}
+.sttl .n{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sttl .k{font-size:13px;font-weight:500;color:var(--mute);display:flex;justify-content:space-between;gap:var(--gap-2)}
 /* 좁은 화면에서만: 넣은 날 칸이 숨어 날짜를 종류 줄 오른쪽 끝에 둔다 */
 .sttl .k-dt{display:none;flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* 메모에서 찾았을 때 제목 아래의 한 줄: 메모 칸이 숨는 폭(900px 이하)에서만 */
-.sttl .snip{display:none;font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.spl{display:flex;align-items:center;gap:6px;min-width:0;font-size:13.5px;font-weight:600}
+.sttl .snip{display:none;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spl{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px;font-weight:600}
 .spl .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);flex:none;box-sizing:border-box}
 .spl .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .smemo{min-width:0;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sdate{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sdate{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* 자주 찾음 ☆: 줄 맨 왼쪽 고정 칸 */
 .sfav{flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;color:#a9a3cc;cursor:pointer;display:grid;place-items:center}
 @media (hover:hover){.sfav:hover{background:var(--hover)}}
@@ -140,7 +140,7 @@
 /* 빈 목록 안내 · 더 보기 */
 .sempty{padding:40px 16px;text-align:center}
 .sempty b{display:block;font-family:var(--f-display);font-weight:400;font-size:18px;margin-bottom:6px}
-.sempty p{margin:0 0 14px;font-size:13.5px;color:var(--mute);line-height:1.6}
+.sempty p{margin:0 0 14px;font-size:14px;color:var(--mute);line-height:1.6}
 .smore{display:flex;justify-content:center;padding:14px 4px 8px;border-top:1.5px solid #d6d1f2}
 
 /* ---------- 여러 개 골라 옮기기: 체크칸(.cb) · 아래 바(.pickbar) · 고르기 버튼(.pickbtn)의 모양은 app.css(우주 행성 패널과 같다) ---------- */
@@ -165,7 +165,7 @@
 #hDetail header .back{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;min-height:0;box-sizing:border-box;padding:0 12px}
 #hDetail header .tpen{width:40px;height:40px;min-height:0}
 #hDetail .hd{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-#hDetail .pname{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);min-width:0}
+#hDetail .pname{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-width:0}
 #hDetail .pname .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);flex:none;box-sizing:border-box}
 #hDetail .pname .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #hDetail h2.h2s{margin:0;font-family:var(--f-display);font-weight:400;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
