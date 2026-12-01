@@ -48,13 +48,9 @@ import {
   isOutsidePeriod,
   nextCustom,
   revertTarget,
-  shouldWiden,
-  shouldWidenToAll,
-  widenToast,
   worldStateOf,
 } from './hudLogic.js';
 import { toast } from './toast.js';
-import { onBeforeWorldOpens } from './transition.js';
 
 const $ = (id) => document.getElementById(id);
 const num = (v) => (Number(v) || 0).toLocaleString('ko-KR');
@@ -92,10 +88,7 @@ let holdGuest = false; // 손님 별로 날아가기를 시작하는 순간의 '
 let loaded = { period: store.state.period, range: store.state.range, custom };
 const MORE = '<svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>';
 let periodSeq = 0;
-let widenSeq = 0;
-let widenPending = false; // 들어올 때 이번 주로 넓히는 reload가 아직 끝나지 않았다
 let flightSeq = 0;
-let widened = false; // 들어오며 넓힌 기간('week' | 'all'), 넓히지 않았으면 false
 let sideCollapsed = false;
 let hintDismissed = false; // 이번 탭에서 ✕를 눌렀다(저장소를 못 써도 이번 탭에서는 다시 뜨지 않는다)
 
@@ -663,73 +656,4 @@ export function initHud() {
   });
   store.on('offline', paintHint);
   store.on('enterWorld', updateLayoutVars);
-
-  // 들어온 직후(잉크 막 뒤): 오늘 별이 없고 전체는 1개 이상이면 이번 주로, 이번 주에도 없으면 전체로 넓힌다.
-  // 사용자가 직접 "오늘"을 고른 때에는 넓히지 않는다.
-  onBeforeWorldOpens(async () => {
-    widened = false;
-    const seq = ++widenSeq;
-    if (widenPending) {
-      // 넓히는 사이 8초를 넘겨 홈으로 되돌아갔다가 다시 들어왔다: 이번에 받은 것이 이미 이번 주다
-      widenPending = false;
-      const p = store.state.period;
-      widened = p === 'week' || p === 'all' ? p : false;
-      return;
-    }
-    const { period, summary } = store.state;
-    if (!shouldWiden({ period, inPeriod: summary?.in_period, total: summary?.total })) return;
-    const prev = period;
-    widenPending = true;
-    store.state.period = 'week';
-    try {
-      await store.reload(); // 'data' → 다시 그린다
-    } catch (err) {
-      if (seq === widenSeq) {
-        widenPending = false;
-        store.state.period = prev;
-      }
-      throw err; // transition.js가 홈으로 되돌린다
-    }
-    if (seq !== widenSeq) return; // 그 사이 다시 들어왔다: 새 쪽이 이어받았다
-    widenPending = false;
-    if (!store.state.inWorld) {
-      // 받는 사이 전환이 홈으로 되돌아갔다(8초 한도 등). 사용자는 넓힌 것을 못 봤으니 전 기간으로 되돌린다
-      store.state.period = prev;
-      paintPeriod();
-      store.reload().catch(() => {});
-      return;
-    }
-    // 이번 주에도 별이 없으면 전체로 한 번 더 넓힌다
-    const s = store.state.summary;
-    if (shouldWidenToAll({ period: 'week', inPeriod: s?.in_period, total: s?.total })) {
-      store.state.period = 'all';
-      paintPeriod();
-      try {
-        await store.reload();
-      } catch {
-        // 전체를 받지 못했으면 이번 주에 머문다
-        if (seq === widenSeq) store.state.period = 'week';
-      }
-      if (seq !== widenSeq) return;
-      paintPeriod();
-    }
-    widened = store.state.period;
-  });
-  // 기간을 넓혔다는 안내는 우주가 다 열리고 0.3초 뒤, 눈높이(화면 위쪽 1/3 가운데)에 4초 동안 띄운다(app.css #toast.notice).
-  // 다른 토스트 자리(넓은 화면은 맨 아래, 좁은 화면은 맨 위)는 들어온 직후의 시선에서 멀어 놓치기 쉽다.
-  // 함께 기간 바(좁은 화면은 🕐)를 한 번 반짝여 "무엇이 바뀌었는지"를 잇는다. 손님 별 토스트가 떠 있으면 그것을 남긴다.
-  store.on('enterWorld', () => {
-    if (!widened) return;
-    const to = widened;
-    widened = false;
-    setTimeout(() => {
-      if (!store.state.inWorld || guest) return;
-      toast(widenToast(to), { notice: true, duration: 4000 });
-      const tools = $('pTools');
-      tools.classList.remove('flash');
-      void tools.offsetWidth; // 다시 들어와도 반짝임이 처음부터
-      tools.classList.add('flash');
-      setTimeout(() => tools.classList.remove('flash'), 1800);
-    }, 300);
-  });
 }

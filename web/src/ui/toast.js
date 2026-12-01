@@ -14,10 +14,9 @@ export const ACTION_TOAST_MS = 7000;
 
 /**
  * opts.duration: 보여 주는 시간(ms, 기본 2200. action이 있으면 7000).
- * opts.notice: 우주에 들어온 직후의 안내(기간을 넓혔다 등). 다른 토스트 자리 대신 눈높이(화면 위쪽 1/3 가운데)에 조금 크게 뜬다(app.css #toast.notice).
  * opts.action: { label, onClick } 글 오른쪽의 글자 버튼(예: 휴지통으로 옮긴 뒤 "되돌리기"). 누르면 토스트를 닫고 onClick을 부른다.
  */
-export function toast(message, { duration, notice = false, action = null } = {}) {
+export function toast(message, { duration, action = null } = {}) {
   duration ??= action ? ACTION_TOAST_MS : 2200;
   const el = document.getElementById('toast');
   if (!el) return;
@@ -40,7 +39,6 @@ export function toast(message, { duration, notice = false, action = null } = {})
     });
     el.append(btn);
   }
-  el.classList.toggle('notice', Boolean(notice));
   el.hidden = false;
   measure();
   clearTimeout(timer);

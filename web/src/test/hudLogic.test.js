@@ -8,9 +8,6 @@ import {
   isOutsidePeriod,
   nextCustom,
   revertTarget,
-  shouldWiden,
-  shouldWidenToAll,
-  widenToast,
   worldStateOf,
 } from '../ui/hudLogic.js';
 import { periodCountLabel, periodRange } from '../util.js';
@@ -44,20 +41,6 @@ describe('worldStateOf', () => {
   test('missing or odd numbers count as zero', () => {
     expect(worldStateOf({}).kind).toBe('empty');
     expect(worldStateOf({ total: 'x', inPeriod: null, planets: undefined, period: 'today' }).kind).toBe('empty');
-  });
-});
-
-describe('shouldWiden', () => {
-  test('today with no stars today but some overall → widen', () => {
-    expect(shouldWiden({ period: 'today', inPeriod: 0, total: 1 })).toBe(true);
-  });
-  test('today has stars → no', () => expect(shouldWiden({ period: 'today', inPeriod: 2, total: 9 })).toBe(false));
-  test('nothing at all → no (the empty state shows instead)', () => {
-    expect(shouldWiden({ period: 'today', inPeriod: 0, total: 0 })).toBe(false);
-  });
-  test('other periods are never widened', () => {
-    expect(shouldWiden({ period: 'week', inPeriod: 0, total: 5 })).toBe(false);
-    expect(shouldWiden({ period: 'custom', inPeriod: 0, total: 5 })).toBe(false);
   });
 });
 
@@ -229,13 +212,3 @@ describe('전체 기간', () => {
   });
 });
 
-describe('shouldWidenToAll', () => {
-  test('이번 주도 비었고 전체는 있다 → 전체로', () => expect(shouldWidenToAll({ period: 'week', inPeriod: 0, total: 3 })).toBe(true));
-  test('이번 주에 별이 있다 → 아니다', () => expect(shouldWidenToAll({ period: 'week', inPeriod: 1, total: 3 })).toBe(false));
-  test('별이 하나도 없다 → 아니다', () => expect(shouldWidenToAll({ period: 'week', inPeriod: 0, total: 0 })).toBe(false));
-  test('이번 주가 아니다 → 아니다', () => expect(shouldWidenToAll({ period: 'today', inPeriod: 0, total: 3 })).toBe(false));
-  test('안내 문구', () => {
-    expect(widenToast('week')).toBe('오늘 별이 없어 이번 주를 보여드려요');
-    expect(widenToast('all')).toBe('최근 일주일에도 별이 없어 전체를 보여드려요');
-  });
-});

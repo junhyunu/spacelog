@@ -12,6 +12,7 @@ export const META = {
 // 바뀐 것(오래된 것부터). [날짜, 내용]
 export const CHANGES = [
   ['2026-11-30', '처음 만듦. 실제 앱 기준 카드 80장(확정 72 · 미정 8). 관제탑이 질문할 때 행성 이름 목록도 보낸다는 것을 README에 더해 문서와 코드를 맞춤.'],
+  ['2026-12-01', '처음 기간을 오늘에서 전체로 바꾸고, 오늘 별이 없을 때 기간을 저절로 넓히던 동작을 지움. 카드 "처음 열면 어느 기간의 별이 보이나요?"를 더함.'],
 ];
 
 export const NUMS = [
@@ -243,7 +244,7 @@ export const TOPICS = [
         st: 'open',
         q: '블랙홀 전환은 매번 전체 길이로 보여 주나요?',
         a: '매번 전체 길이로 할지, 두 번째부터 짧게 할지 아직 정하지 않았습니다(N5).',
-        src: ['DESIGN.md:1534'],
+        src: ['DESIGN.md:1532'],
       },
     ],
   },
@@ -478,7 +479,7 @@ export const TOPICS = [
         st: 'ok',
         q: '좁은 화면의 기준은 몇 px인가요?',
         a: '760px 이하를 좁은 화면으로 보고 배치를 바꿉니다.',
-        src: ['web/src/ui/hudLogic.js:121-129', 'web/src/ui/topbarLogic.js:3-13', 'web/src/three/scene.js:84'],
+        src: ['web/src/ui/hudLogic.js:106-114', 'web/src/ui/topbarLogic.js:3-13', 'web/src/three/scene.js:84'],
       },
       {
         st: 'ok',
@@ -494,8 +495,14 @@ export const TOPICS = [
       },
       {
         st: 'ok',
+        q: '처음 열면 어느 기간의 별이 보이나요?',
+        a: '전체 기간입니다. 홈과 우주가 같은 기간을 쓰고, 기간 바에서 전체 · 오늘 · 이번 주 · 직접 지정으로 바꿀 수 있습니다.',
+        src: ['web/src/store.js:32-33', 'web/index.html:84', 'web/index.html:155', 'web/src/ui/homeList.js:197'],
+      },
+      {
+        st: 'ok',
         q: '우주에 별이 아주 많으면요?',
-        a: '행성마다 최근 별 24개만 3D로 그립니다. 기간 안의 별이 2,000개를 넘으면 별을 그리지 않고 띠 배너를 보입니다. 미분류의 별은 먼지로 300알까지 그립니다.',
+        a: '행성마다 최근 별 24개만 3D로 그립니다. 기간 안의 별이 2,000개를 넘으면 별을 그리지 않고 띠 배너와 <q class="ui">오늘만 보기</q> 버튼을 보입니다. 미분류의 별은 먼지로 300알까지 그립니다.',
         src: ['web/src/three/planets.js:18', 'web/src/ui/hudLogic.js:15-27', 'web/src/three/dustLogic.js:7'],
       },
       {
@@ -508,25 +515,25 @@ export const TOPICS = [
         st: 'open',
         q: '좁은 화면에서 행성 버튼 이름이 잘리는 문제는요?',
         a: '거르기 줄의 행성 버튼 이름이 "전…"으로 잘립니다. "행성별" 글자를 빼서 자리를 넓힐지 아직 정하지 않았습니다(N1).',
-        src: ['DESIGN.md:1531'],
+        src: ['DESIGN.md:1529'],
       },
       {
         st: 'open',
         q: '홈 목록의 종류 표기는 이대로 가나요?',
         a: '지금처럼 "글 · 파일 1개"로 둘지, 글자 수 · 크기를 더 보일지 아직 정하지 않았습니다(N2).',
-        src: ['DESIGN.md:1532'],
+        src: ['DESIGN.md:1530'],
       },
       {
         st: 'open',
         q: '"우주에서 보기" 뒤 홈으로 돌아오면 어디가 보이나요?',
         a: '지금은 그 별의 상세가 열린 채입니다. 목록으로 돌아오게 할지 아직 정하지 않았습니다(N3).',
-        src: ['DESIGN.md:1533'],
+        src: ['DESIGN.md:1531'],
       },
       {
         st: 'open',
         q: '자동 비행 시간은 고정인가요?',
         a: '1.2초 고정이 먼 행성에서 너무 빠른지 아직 정하지 않았습니다(N6).',
-        src: ['DESIGN.md:1535'],
+        src: ['DESIGN.md:1533'],
       },
     ],
   },

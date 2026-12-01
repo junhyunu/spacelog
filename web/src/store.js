@@ -29,8 +29,8 @@ let lastPlanetId = readLastPlanet();
 const state = {
   inWorld: false,
   offline: false, // 연결 실패 카드가 떠 있는 동안 true
-  period: 'today', // 'all' | 'today' | 'week' | 'custom'
-  range: periodRange('today'), // { from, to } ISO. custom일 때는 화면이 직접 넣는다
+  period: 'all', // 'all' | 'today' | 'week' | 'custom'. 처음은 전체(홈 · 우주 같이)
+  range: periodRange('all'), // { from, to } ISO. custom일 때는 화면이 직접 넣는다
   planets: [],
   stars: [],
   summary: { in_period: 0, total: 0, planets: 0 },

@@ -46,7 +46,7 @@ export const isTransitioning = () => busy;
 
 /**
  * 4단계(잉크 막 뒤)에서 데이터를 받은 직후, 우주가 열리기 전에 기다려 줄 일을 더한다.
- * fn({ planetId, starId })이 Promise를 돌려주면 끝날 때까지 구멍을 열지 않는다(예: 기간 넓히고 다시 받기).
+ * fn({ planetId, starId })이 Promise를 돌려주면 끝날 때까지 구멍을 열지 않는다. 지금은 부르는 곳이 없다(들어올 때 기간을 넓히던 동작을 v0.8.3에서 지웠다).
  * 돌려주는 함수를 부르면 뺀다.
  */
 export function onBeforeWorldOpens(fn) {

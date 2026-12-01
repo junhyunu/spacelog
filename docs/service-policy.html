@@ -446,9 +446,9 @@ td a:hover {
   <div class="tools"><span class="tools-label">화면</span><div class="theme" role="group" aria-label="화면 밝기"><button type="button" data-theme-set="light">라이트</button><button type="button" data-theme-set="dark">다크</button></div></div>
   <label class="find"><span class="sr">찾기</span><input type="search" id="find" placeholder="질문·답에서 찾기 (예: 500MB, 관제탑)"></label>
   <div class="filter" role="group" aria-label="상태로 거르기">
-    <button type="button" aria-pressed="true" data-f="all">전체</button><button type="button" aria-pressed="false" data-f="ok">확정 72</button><button type="button" aria-pressed="false" data-f="mid">조율 중 0</button><button type="button" aria-pressed="false" data-f="open">미정 8</button>
+    <button type="button" aria-pressed="true" data-f="all">전체</button><button type="button" aria-pressed="false" data-f="ok">확정 73</button><button type="button" aria-pressed="false" data-f="mid">조율 중 0</button><button type="button" aria-pressed="false" data-f="open">미정 8</button>
   </div>
-  <nav><a href="#star">별 · 첨부 · 기록하기 <span class="dim">12</span></a><a href="#planet">행성 · 미분류 <span class="dim">6</span></a><a href="#trash">지우기 · 휴지통 <span class="dim">6</span></a><a href="#remind">잠든 별 블랙홀 <span class="dim">6</span></a><a href="#chat">관제탑(챗봇) <span class="dim">13</span></a><a href="#search">찾기 · 검색 <span class="dim">3</span></a><a href="#data">데이터 저장 · 백업 <span class="dim">6</span></a><a href="#account">계정 · 로그인 <span class="dim">5</span></a><a href="#security">보안 <span class="dim">5</span></a><a href="#device">화면 · 기기 <span class="dim">9</span></a><a href="#launch">출시 때 바꿀 것 <span class="dim">9</span></a><a href="#undecided">아직 정하지 않은 것 <span class="dim">8</span></a><a href="#changes">바뀐 것 <span class="dim">1</span></a></nav>
+  <nav><a href="#star">별 · 첨부 · 기록하기 <span class="dim">12</span></a><a href="#planet">행성 · 미분류 <span class="dim">6</span></a><a href="#trash">지우기 · 휴지통 <span class="dim">6</span></a><a href="#remind">잠든 별 블랙홀 <span class="dim">6</span></a><a href="#chat">관제탑(챗봇) <span class="dim">13</span></a><a href="#search">찾기 · 검색 <span class="dim">3</span></a><a href="#data">데이터 저장 · 백업 <span class="dim">6</span></a><a href="#account">계정 · 로그인 <span class="dim">5</span></a><a href="#security">보안 <span class="dim">5</span></a><a href="#device">화면 · 기기 <span class="dim">10</span></a><a href="#launch">출시 때 바꿀 것 <span class="dim">9</span></a><a href="#undecided">아직 정하지 않은 것 <span class="dim">8</span></a><a href="#changes">바뀐 것 <span class="dim">2</span></a></nav>
 </aside>
 <main id="top">
   <header class="hero">
@@ -582,7 +582,7 @@ td a:hover {
 </li><li class="qa" id="remind-6" data-st="open">
   <div class="qa-q"><span class="st st-open">미정</span><b>블랙홀 전환은 매번 전체 길이로 보여 주나요?</b></div>
   <p class="qa-a">매번 전체 길이로 할지, 두 번째부터 짧게 할지 아직 정하지 않았습니다(N5).</p>
-  <details class="qa-src"><summary>근거 1곳</summary><ul><li><code>DESIGN.md:1534</code></li></ul></details>
+  <details class="qa-src"><summary>근거 1곳</summary><ul><li><code>DESIGN.md:1532</code></li></ul></details>
 </li></ol></section><section class="topic" id="chat"><h2>관제탑(챗봇)</h2><ol class="qas"><li class="qa" id="chat-1" data-st="ok">
   <div class="qa-q"><span class="st st-ok">확정</span><b>관제탑은 처음부터 켜져 있나요?</b></div>
   <p class="qa-a">기본은 꺼져 있고, 켜기 전에는 OpenAI로 아무것도 보내지 않습니다. 켜려면 안내에 동의해야 하고, 꺼져 있으면 질문을 받지 않습니다.</p>
@@ -714,7 +714,7 @@ td a:hover {
 </li></ol></section><section class="topic" id="device"><h2>화면 · 기기</h2><ol class="qas"><li class="qa" id="device-1" data-st="ok">
   <div class="qa-q"><span class="st st-ok">확정</span><b>좁은 화면의 기준은 몇 px인가요?</b></div>
   <p class="qa-a">760px 이하를 좁은 화면으로 보고 배치를 바꿉니다.</p>
-  <details class="qa-src"><summary>근거 3곳</summary><ul><li><code>web/src/ui/hudLogic.js:121-129</code></li><li><code>web/src/ui/topbarLogic.js:3-13</code></li><li><code>web/src/three/scene.js:84</code></li></ul></details>
+  <details class="qa-src"><summary>근거 3곳</summary><ul><li><code>web/src/ui/hudLogic.js:106-114</code></li><li><code>web/src/ui/topbarLogic.js:3-13</code></li><li><code>web/src/three/scene.js:84</code></li></ul></details>
 </li><li class="qa" id="device-2" data-st="ok">
   <div class="qa-q"><span class="st st-ok">확정</span><b>넓은 화면에서 창을 나란히 여는 기준은요?</b></div>
   <p class="qa-a">1100px 이상이면 행성 패널과 관제탑 창을 오른쪽에 나란히 엽니다.</p>
@@ -724,29 +724,33 @@ td a:hover {
   <p class="qa-a">목록 줄을 0.5초 길게 누르면 그 줄의 ⋯ 메뉴가 열립니다. 손가락이 움직이면 스크롤로 보고 취소합니다.</p>
   <details class="qa-src"><summary>근거 2곳</summary><ul><li><code>web/src/ui/longPress.js:1</code></li><li><code>web/src/ui/longPress.js:7-8</code></li></ul></details>
 </li><li class="qa" id="device-4" data-st="ok">
-  <div class="qa-q"><span class="st st-ok">확정</span><b>우주에 별이 아주 많으면요?</b></div>
-  <p class="qa-a">행성마다 최근 별 24개만 3D로 그립니다. 기간 안의 별이 2,000개를 넘으면 별을 그리지 않고 띠 배너를 보입니다. 미분류의 별은 먼지로 300알까지 그립니다.</p>
-  <details class="qa-src"><summary>근거 3곳</summary><ul><li><code>web/src/three/planets.js:18</code></li><li><code>web/src/ui/hudLogic.js:15-27</code></li><li><code>web/src/three/dustLogic.js:7</code></li></ul></details>
+  <div class="qa-q"><span class="st st-ok">확정</span><b>처음 열면 어느 기간의 별이 보이나요?</b></div>
+  <p class="qa-a">전체 기간입니다. 홈과 우주가 같은 기간을 쓰고, 기간 바에서 전체 · 오늘 · 이번 주 · 직접 지정으로 바꿀 수 있습니다.</p>
+  <details class="qa-src"><summary>근거 4곳</summary><ul><li><code>web/src/store.js:32-33</code></li><li><code>web/index.html:84</code></li><li><code>web/index.html:155</code></li><li><code>web/src/ui/homeList.js:197</code></li></ul></details>
 </li><li class="qa" id="device-5" data-st="ok">
+  <div class="qa-q"><span class="st st-ok">확정</span><b>우주에 별이 아주 많으면요?</b></div>
+  <p class="qa-a">행성마다 최근 별 24개만 3D로 그립니다. 기간 안의 별이 2,000개를 넘으면 별을 그리지 않고 띠 배너와 <q class="ui">오늘만 보기</q> 버튼을 보입니다. 미분류의 별은 먼지로 300알까지 그립니다.</p>
+  <details class="qa-src"><summary>근거 3곳</summary><ul><li><code>web/src/three/planets.js:18</code></li><li><code>web/src/ui/hudLogic.js:15-27</code></li><li><code>web/src/three/dustLogic.js:7</code></li></ul></details>
+</li><li class="qa" id="device-6" data-st="ok">
   <div class="qa-q"><span class="st st-ok">확정</span><b>홈 목록은 한 번에 몇 개 보이나요?</b></div>
   <p class="qa-a">50개씩 보입니다.</p>
   <details class="qa-src"><summary>근거 1곳</summary><ul><li><code>web/src/ui/homeLogic.js:6</code></li></ul></details>
-</li><li class="qa" id="device-6" data-st="open">
+</li><li class="qa" id="device-7" data-st="open">
   <div class="qa-q"><span class="st st-open">미정</span><b>좁은 화면에서 행성 버튼 이름이 잘리는 문제는요?</b></div>
   <p class="qa-a">거르기 줄의 행성 버튼 이름이 "전…"으로 잘립니다. "행성별" 글자를 빼서 자리를 넓힐지 아직 정하지 않았습니다(N1).</p>
-  <details class="qa-src"><summary>근거 1곳</summary><ul><li><code>DESIGN.md:1531</code></li></ul></details>
-</li><li class="qa" id="device-7" data-st="open">
+  <details class="qa-src"><summary>근거 1곳</summary><ul><li><code>DESIGN.md:1529</code></li></ul></details>
+</li><li class="qa" id="device-8" data-st="open">
   <div class="qa-q"><span class="st st-open">미정</span><b>홈 목록의 종류 표기는 이대로 가나요?</b></div>
   <p class="qa-a">지금처럼 "글 · 파일 1개"로 둘지, 글자 수 · 크기를 더 보일지 아직 정하지 않았습니다(N2).</p>
-  <details class="qa-src"><summary>근거 1곳</summary><ul><li><code>DESIGN.md:1532</code></li></ul></details>
-</li><li class="qa" id="device-8" data-st="open">
+  <details class="qa-src"><summary>근거 1곳</summary><ul><li><code>DESIGN.md:1530</code></li></ul></details>
+</li><li class="qa" id="device-9" data-st="open">
   <div class="qa-q"><span class="st st-open">미정</span><b>"우주에서 보기" 뒤 홈으로 돌아오면 어디가 보이나요?</b></div>
   <p class="qa-a">지금은 그 별의 상세가 열린 채입니다. 목록으로 돌아오게 할지 아직 정하지 않았습니다(N3).</p>
-  <details class="qa-src"><summary>근거 1곳</summary><ul><li><code>DESIGN.md:1533</code></li></ul></details>
-</li><li class="qa" id="device-9" data-st="open">
+  <details class="qa-src"><summary>근거 1곳</summary><ul><li><code>DESIGN.md:1531</code></li></ul></details>
+</li><li class="qa" id="device-10" data-st="open">
   <div class="qa-q"><span class="st st-open">미정</span><b>자동 비행 시간은 고정인가요?</b></div>
   <p class="qa-a">1.2초 고정이 먼 행성에서 너무 빠른지 아직 정하지 않았습니다(N6).</p>
-  <details class="qa-src"><summary>근거 1곳</summary><ul><li><code>DESIGN.md:1535</code></li></ul></details>
+  <details class="qa-src"><summary>근거 1곳</summary><ul><li><code>DESIGN.md:1533</code></li></ul></details>
 </li></ol></section><section class="topic" id="launch"><h2>출시 때 바꿀 것</h2><ol class="qas"><li class="qa" id="launch-1" data-st="ok">
   <div class="qa-q"><span class="st st-ok">확정</span><b>여러 사용자가 쓰면 같은 파일 비교는 어떻게 바꾸나요?</b></div>
   <p class="qa-a">사용자별로 비교합니다. 지문 비교 질의에 사용자 조건을 더하고 유일 색인을 (사용자, 지문)으로 바꿉니다. 그대로 두면 A가 올린 파일을 B가 올리지 못합니다.</p>
@@ -785,9 +789,9 @@ td a:hover {
   <details class="qa-src"><summary>근거 1곳</summary><ul><li><code>docs/launch-notes.md:48</code></li></ul></details>
 </li></ol></section>
   <section class="topic" id="undecided"><h2>아직 정하지 않은 것</h2><p class="dim">정해야 하거나 문서와 코드를 맞춰야 하는 항목입니다.</p>
-  <div class="tbl"><table><thead><tr><th>상태</th><th>주제</th><th>질문</th></tr></thead><tbody><tr><td><span class="st st-open">미정</span></td><td>잠든 별 블랙홀</td><td><a href="#remind-6">블랙홀 전환은 매번 전체 길이로 보여 주나요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>화면 · 기기</td><td><a href="#device-6">좁은 화면에서 행성 버튼 이름이 잘리는 문제는요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>화면 · 기기</td><td><a href="#device-7">홈 목록의 종류 표기는 이대로 가나요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>화면 · 기기</td><td><a href="#device-8">"우주에서 보기" 뒤 홈으로 돌아오면 어디가 보이나요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>화면 · 기기</td><td><a href="#device-9">자동 비행 시간은 고정인가요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>출시 때 바꿀 것</td><td><a href="#launch-3">큰 파일은 올리기 전에 중복을 먼저 확인하나요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>출시 때 바꿀 것</td><td><a href="#launch-6">휴지통의 파일도 사용자 용량에 넣나요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>출시 때 바꿀 것</td><td><a href="#launch-8">관제탑 사용량 한도나 요금이 있나요?</a></td></tr></tbody></table></div></section>
+  <div class="tbl"><table><thead><tr><th>상태</th><th>주제</th><th>질문</th></tr></thead><tbody><tr><td><span class="st st-open">미정</span></td><td>잠든 별 블랙홀</td><td><a href="#remind-6">블랙홀 전환은 매번 전체 길이로 보여 주나요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>화면 · 기기</td><td><a href="#device-7">좁은 화면에서 행성 버튼 이름이 잘리는 문제는요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>화면 · 기기</td><td><a href="#device-8">홈 목록의 종류 표기는 이대로 가나요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>화면 · 기기</td><td><a href="#device-9">"우주에서 보기" 뒤 홈으로 돌아오면 어디가 보이나요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>화면 · 기기</td><td><a href="#device-10">자동 비행 시간은 고정인가요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>출시 때 바꿀 것</td><td><a href="#launch-3">큰 파일은 올리기 전에 중복을 먼저 확인하나요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>출시 때 바꿀 것</td><td><a href="#launch-6">휴지통의 파일도 사용자 용량에 넣나요?</a></td></tr><tr><td><span class="st st-open">미정</span></td><td>출시 때 바꿀 것</td><td><a href="#launch-8">관제탑 사용량 한도나 요금이 있나요?</a></td></tr></tbody></table></div></section>
   <section class="topic" id="changes"><h2>바뀐 것</h2><p class="dim">이 문서가 바뀐 기록입니다. 오래된 것부터 적습니다.</p>
-  <div class="tbl"><table><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody><tr><td>2026-11-30</td><td>처음 만듦. 실제 앱 기준 카드 80장(확정 72 · 미정 8). 관제탑이 질문할 때 행성 이름 목록도 보낸다는 것을 README에 더해 문서와 코드를 맞춤.</td></tr></tbody></table></div></section>
+  <div class="tbl"><table><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody><tr><td>2026-11-30</td><td>처음 만듦. 실제 앱 기준 카드 80장(확정 72 · 미정 8). 관제탑이 질문할 때 행성 이름 목록도 보낸다는 것을 README에 더해 문서와 코드를 맞춤.</td></tr><tr><td>2026-12-01</td><td>처음 기간을 오늘에서 전체로 바꾸고, 오늘 별이 없을 때 기간을 저절로 넓히던 동작을 지움. 카드 "처음 열면 어느 기간의 별이 보이나요?"를 더함.</td></tr></tbody></table></div></section>
 </main>
 <script>(function () {
   // 라이트 / 다크 (이 브라우저에만 기억)
