@@ -24,7 +24,7 @@ import { firstLine } from '../web/src/ui/homeLogic.js';
 import { PLANETS, STARS, TRASHED } from '../web/demo/seed.js';
 
 export const META = {
-  commit: 'a963e7d 2026-12-01',
+  commit: 'eb49645 2026-12-01',
   made: '2026-12-01',
 };
 

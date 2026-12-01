@@ -3,7 +3,7 @@
 > 이 파일과 design-system.html 은 `docs/design-system.data.mjs`에서 `npm run build:docs`로 만든다. 직접 고치지 않는다.
 > 미리보기 · 상태 표(잰 값) · 캡처는 HTML에서 본다.
 
-기준 커밋 `a963e7d 2026-12-01` · 항목 70개
+기준 커밋 `eb49645 2026-12-01` · 항목 70개
 
 ## 핵심 값
 
