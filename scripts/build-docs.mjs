@@ -43,7 +43,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const { html, md, cards, counts } = await build();
     fs.writeFileSync(htmlPath, html);
     fs.writeFileSync(mdPath, md);
-    const c = Object.entries(counts).map(([k, v]) => `${COUNT[k] ?? k} ${v}`).join(' · ');
+    // 확정 수는 세지 않는다(두 문서 모두 확정 표시를 두지 않는다)
+    const c = Object.entries(counts).filter(([k]) => k !== 'ok').map(([k, v]) => `${COUNT[k] ?? k} ${v}`).join(' · ');
     console.log(`${name}: ${path.relative(ROOT, htmlPath)} · .md 를 만들었어요(${name === '디자인 시스템' ? '항목' : '규칙'} ${cards}개: ${c})`);
   }
 }

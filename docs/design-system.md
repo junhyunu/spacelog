@@ -26,7 +26,7 @@
 
 모든 화면이 같이 쓰는 값과 규칙입니다. 새 부품도 이 값만 씁니다.
 
-### 색 · 바탕과 글자 `--space · --panel · --ink` (확정)
+### 색 · 바탕과 글자 `--space · --panel · --ink`
 
 **웹 바탕은 --space, 카드 · 패널은 --panel, 글자 · 외곽선 · 그림자는 --ink다. 다크 테마 하나이고 카드 안쪽만 밝다.**
 
@@ -44,7 +44,7 @@
 
 근거: `web/src/styles/tokens.css:4-9` · `web/src/styles/app.css:4` · `web/src/styles/app.css:8` · `DESIGN.md:74-81`
 
-### 색 · 노랑 `--yellow` (확정)
+### 색 · 노랑 `--yellow`
 
 **노랑은 기본 버튼 · 펼친 버튼 · 별 · 찾은 낱말에만 쓴다. 올림(hover)에는 쓰지 않는다.**
 
@@ -59,7 +59,7 @@
 
 근거: `web/src/styles/tokens.css:10` · `DESIGN.md:83`
 
-### 색 · 핑크 `--pink` (확정)
+### 색 · 핑크 `--pink`
 
 **핑크는 고른 별, 새 항목 강조, 되돌릴 수 없는 확정 버튼, 기간 좁힘 점에 쓴다.**
 
@@ -73,7 +73,7 @@
 
 근거: `web/src/styles/tokens.css:11` · `DESIGN.md:84`
 
-### 색 · 고른 것 노랑 `--sel` (확정)
+### 색 · 고른 것 노랑 `--sel`
 
 **고른 줄 · 고른 칩의 바탕은 --sel(연한 노랑)이다. 버튼은 --yellow 그대로다.**
 
@@ -100,7 +100,7 @@
 
 근거: `web/src/styles/tokens.css:40` · `web/src/styles/app.css:38` · `web/src/ui/hud.js:280` · `DESIGN.md:199` · `DESIGN.md:239`
 
-### 색 · 보라와 작은 글자 보라 `--violet · --violet-text` (확정)
+### 색 · 보라와 작은 글자 보라 `--violet · --violet-text`
 
 **--violet 은 채움 · 테두리 · 큰 글자에, 12 ~ 13px 작은 라벨은 --violet-text 에 쓴다.**
 
@@ -115,7 +115,7 @@
 
 근거: `web/src/styles/tokens.css:12-13` · `DESIGN.md:85-86` · `web/src/styles/app.css:198`
 
-### 색 · 색 바탕 위의 글자 `--ink · --white` (확정)
+### 색 · 색 바탕 위의 글자 `--ink · --white`
 
 **색 바탕 위 글자는 --ink 또는 --white 만 쓴다. 노랑에는 --ink, 보라 · 핑크에는 --white.**
 
@@ -124,7 +124,7 @@
 
 근거: `DESIGN.md:123-124`
 
-### 색 · 올림 색 `--hover · --hover-2` (확정)
+### 색 · 올림 색 `--hover · --hover-2`
 
 **올림(hover) 바탕은 연보라 한 색이다. 올린 줄 안의 작은 버튼은 한 단계 진한 --hover-2.**
 
@@ -140,7 +140,7 @@
 
 근거: `web/src/styles/tokens.css:41-45` · `DESIGN.md:243-248` · `web/src/styles/rowmenu.css:11-13`
 
-### 색 · 띠 배너 · 지우기 글자 `--notice · --danger-text` (확정)
+### 색 · 띠 배너 · 지우기 글자 `--notice · --danger-text`
 
 **띠 배너 바탕은 --notice, 지우기 글자 · 오류 글 · 필수 표시(*)는 --danger-text 다.**
 
@@ -155,7 +155,7 @@
 
 근거: `web/src/styles/tokens.css:15-16` · `DESIGN.md:89-90`
 
-### 색 · 포커스 링 색 `--sky · --accent` (확정)
+### 색 · 포커스 링 색 `--sky · --accent`
 
 **키보드 포커스 링은 --sky 다. 행성 패널 · 별 상세 안에서만 그 행성의 진한 색(--accent)을 쓴다.**
 
@@ -169,7 +169,7 @@
 
 근거: `web/src/styles/tokens.css:14`
 
-### 색 · 토큰 밖의 색 (확정)
+### 색 · 토큰 밖의 색
 
 **토큰 밖 색은 아래 네 가지만 쓴다. 그 밖의 색은 모두 토큰이다(새 색이 필요하면 토큰을 더한다).**
 
@@ -195,7 +195,7 @@
 
 근거: `DESIGN.md:101-108` · `web/src/styles/tokens.css:17-22` · `web/src/styles/app.css:239`
 
-### 색 · 행성 색 16가지 `PLANET_COLORS` (확정)
+### 색 · 행성 색 16가지 `PLANET_COLORS`
 
 **행성 색은 면 색 · 진한 색 짝 16가지다. 면 색은 3D 행성 · 색 점에, 진한 색은 밝은 패널 위 글자 · 선 · 패널 안 포커스 링에 쓴다.**
 
@@ -226,7 +226,7 @@
 
 근거: `DESIGN.md:110-121` · `web/src/util.js:152-170`
 
-### 글자 · 서체 세 가지 `--f-display · --f-body · --f-mono` (확정)
+### 글자 · 서체 세 가지 `--f-display · --f-body · --f-mono`
 
 **제목은 Black Han Sans(18px 이상만), 본문은 Pretendard, 글자 수 · 파일 크기 · 주소는 IBM Plex Mono 다.**
 
@@ -243,7 +243,7 @@
 
 근거: `web/src/styles/tokens.css:24-28` · `DESIGN.md:124-130` · `DESIGN.md:157`
 
-### 글자 · 글자 크기 단계 (확정)
+### 글자 · 글자 크기 단계
 
 **제목은 display, 그 밖은 본문 서체다. 크기는 아래 표의 값만 쓴다.**
 
@@ -263,7 +263,7 @@
 
 근거: `DESIGN.md:139-155`
 
-### 글자 · 라벨 `.lbl · .eyebrow` (확정)
+### 글자 · 라벨 `.lbl · .eyebrow`
 
 **칸 이름표 · "첨부 1개" · "메모" 같은 라벨은 Pretendard 800, 12px, 자간 0.06em, --violet-text 다.**
 
@@ -273,7 +273,7 @@
 
 근거: `DESIGN.md:149` · `DESIGN.md:159`
 
-### 글자 · 로고 글자 `.logo · #side h1` (확정)
+### 글자 · 로고 글자 `.logo · #side h1`
 
 **로고는 display 서체이고 "Log" 는 --violet 이다. 자리마다 크기가 다르고, 모두 18px 이상이다(Black Han Sans는 18px 이상).**
 
@@ -285,7 +285,7 @@
 
 근거: `DESIGN.md:141` · `DESIGN.md:159`
 
-### 글자 · 관제탑 답의 글자 계층 `.fmt` (확정)
+### 글자 · 관제탑 답의 글자 계층 `.fmt`
 
 **답은 소제목 · 목록 · 문단 세 단계로 보인다. 마크다운은 그리지 않는다.**
 
@@ -300,7 +300,7 @@
 
 근거: `DESIGN.md:946-957` · `web/src/styles/chat.css:151-161`
 
-### 글자 · 날짜와 숫자 `tabular-nums` (확정)
+### 글자 · 날짜와 숫자 `tabular-nums`
 
 **한글이 섞이는 날짜는 Pretendard + tabular-nums 로 쓴다. 글자 수 · 파일 크기만 mono 다.**
 
@@ -311,7 +311,7 @@
 
 근거: `DESIGN.md:155` · `DESIGN.md:158`
 
-### 모양 · 선 · 그림자 · 선 굵기 세 단계 `--line · --line-btn · --line-row` (확정)
+### 모양 · 선 · 그림자 · 선 굵기 세 단계 `--line · --line-btn · --line-row`
 
 **창 · 카드 2px > 기본 버튼 2.5px > 목록 줄 1.5px 연보라. 보조 · 아이콘 버튼은 2px 잉크에 그림자가 없다.**
 
@@ -340,7 +340,7 @@
 
 근거: `web/src/styles/tokens.css:31-39` · `DESIGN.md:187-197`
 
-### 모양 · 선 · 그림자 · 모서리 `--r-card · --r-btn · --r-item · --r-thumb · --r-pill` (확정)
+### 모양 · 선 · 그림자 · 모서리 `--r-card · --r-btn · --r-item · --r-thumb · --r-pill`
 
 **카드 16 · 버튼 12 · 목록 항목 12 · 그림 칸 8 · 입력칸 10 · 알약 999px. 카드 안 버튼은 안쪽 모서리 공식을 따른다.**
 
@@ -362,7 +362,7 @@
 
 근거: `web/src/styles/tokens.css:46` · `DESIGN.md:175` · `DESIGN.md:408`
 
-### 모양 · 선 · 그림자 · 그림자 `--drop-card · --drop-btn` (확정)
+### 모양 · 선 · 그림자 · 그림자 `--drop-card · --drop-btn`
 
 **그림자는 흐리지 않고 아래로 떨어지는 단색 잉크 0 3px 0 이다. 좁은 띠 안의 작은 기본 버튼만 0 2px 0.**
 
@@ -377,7 +377,7 @@
 
 근거: `web/src/styles/tokens.css:47-48` · `DESIGN.md:183` · `DESIGN.md:198`
 
-### 크기 · 간격 · 누르는 영역 44px (확정)
+### 크기 · 간격 · 누르는 영역 44px
 
 **누를 수 있는 것의 누르는 영역은 최소 44px 이다. 작게 보이는 것은 ::after 로 투명한 영역만 넓힌다.**
 
@@ -386,7 +386,7 @@
 
 근거: `DESIGN.md:266-268` · `web/src/styles/app.css:229` · `web/src/styles/home.css:64`
 
-### 크기 · 간격 · 간격과 가장자리 `--gap-1 ~ --gap-5 · --edge` (확정)
+### 크기 · 간격 · 간격과 가장자리 `--gap-1 ~ --gap-5 · --edge`
 
 **간격은 6 · 8 · 12 · 16 · 24px 다섯 값만 쓰고, 형제 사이는 gap 으로 준다. 화면 가장자리는 최소 14px.**
 
@@ -405,7 +405,7 @@
 
 근거: `web/src/styles/tokens.css:49-50` · `DESIGN.md:178-179`
 
-### 크기 · 간격 · 나란히 놓는 것의 높이 (확정)
+### 크기 · 간격 · 나란히 놓는 것의 높이
 
 **한 줄에 나란히 놓는 부품은 높이를 맞춘다. 동그란 버튼은 옆 네모보다 조금 크게 그린다.**
 
@@ -427,7 +427,7 @@
 
 근거: `DESIGN.md:291` · `DESIGN.md:368-369` · `web/src/styles/chat.css:44`
 
-### 상태 · 반응 · 여섯 가지 상태 (확정)
+### 상태 · 반응 · 여섯 가지 상태
 
 **누를 수 있는 것은 기본 · 올림 · 누름 · 포커스 · 잠김 · 선택됨 여섯 상태를 가진다.**
 
@@ -448,7 +448,7 @@
 
 근거: `DESIGN.md:230-248` · `web/src/styles/app.css:10` · `web/src/styles/app.css:19` · `web/src/styles/app.css:35` · `web/src/styles/app.css:323`
 
-### 상태 · 반응 · 누르는 순간 `press.css` (확정)
+### 상태 · 반응 · 누르는 순간 `press.css`
 
 **누를 수 있는 것은 모두 누르는 순간 셋 중 하나로 반응한다: 꺼짐 · 어두워짐 · 어두워짐 + 줄어듦.**
 
@@ -469,7 +469,7 @@
 
 근거: `DESIGN.md:250-264` · `web/src/styles/press.css:1-35` · `web/src/styles/app.css:12` · `web/src/styles/app.css:20`
 
-### 상태 · 반응 · 잠김과 처리 중 (확정)
+### 상태 · 반응 · 잠김과 처리 중
 
 **잠긴 버튼은 회색이고, 가까이에 왜 잠겼는지를 한 줄로 알린다.**
 
@@ -483,7 +483,7 @@
 
 근거: `DESIGN.md:238` · `DESIGN.md:270-278` · `web/src/styles/app.css:183` · `web/src/styles/app.css:285-286` · `web/src/ui/planetLogic.js:87-92` · `web/src/styles/planet.css:36-37`
 
-### 상태 · 반응 · 필수 칸과 글자 수 (확정)
+### 상태 · 반응 · 필수 칸과 글자 수
 
 **꼭 채워야 하는 칸은 이름표 뒤에 분홍 별표를 붙이고, 한도가 있는 칸은 아래 오른쪽에 "n/20"을 보인다.**
 
@@ -498,7 +498,7 @@
 
 근거: `DESIGN.md:280-284` · `web/src/styles/planet.css:33-41` · `web/src/ui/planetForm.js:105-125` · `web/src/ui/planetForm.js:158-169`
 
-### 상태 · 반응 · 키보드 포커스 (확정)
+### 상태 · 반응 · 키보드 포커스
 
 **키보드로 온 것은 3px --sky 외곽선을 2px 띄워 그린다. 포커스 링을 지우지 않는다.**
 
@@ -511,7 +511,7 @@
 
 근거: `DESIGN.md:237` · `DESIGN.md:317-325` · `web/src/styles/app.css:13` · `web/src/styles/tokens.css:36-37` · `web/src/styles/home.css:54`
 
-### 상태 · 반응 · Esc 순서 `escape.js` (확정)
+### 상태 · 반응 · Esc 순서 `escape.js`
 
 **Esc는 맨 위에 있는 것 하나만 닫는다. 순서는 escape.js 에 있다.**
 
@@ -542,7 +542,7 @@
 
 근거: `DESIGN.md:323-324` · `web/src/ui/escape.js:1-20`
 
-### 모션 · 블랙홀 전환 (확정)
+### 모션 · 블랙홀 전환
 
 **홈에서 우주로 들어갈 때 블랙홀이 홈을 빨아들이고 우주가 열린다. 2D는 transform · opacity · clip-path만 움직인다.**
 
@@ -567,7 +567,7 @@
 
 근거: `DESIGN.md:1245-1263` · `web/src/ui/transition.js:255-343`
 
-### 모션 · 패널 · 창 열림 `@keyframes pop` (확정)
+### 모션 · 패널 · 창 열림 `@keyframes pop`
 
 **패널과 창은 0.92배에서 튀어 오르며 0.22초에 열린다.**
 
@@ -587,7 +587,7 @@
 
 근거: `web/src/styles/app.css:51` · `web/src/styles/app.css:74` · `DESIGN.md:1282-1286`
 
-### 모션 · 작은 부품의 움직임 (확정)
+### 모션 · 작은 부품의 움직임
 
 **작은 부품은 0.1 ~ 0.2초 안에 움직인다. 새 목록 줄만 1.2초 핑크로 깜빡인다.**
 
@@ -605,7 +605,7 @@
 
 근거: `DESIGN.md:1265-1286` · `web/src/styles/rowmenu.css:39-40` · `web/src/styles/app.css:88-89`
 
-### 모션 · 자동 비행 (확정)
+### 모션 · 자동 비행
 
 **행성으로의 자동 비행은 거리와 상관없이 1.2초다. 천천히 출발해 빨라졌다가 천천히 멈춘다.**
 
@@ -620,7 +620,7 @@
 
 근거: `DESIGN.md:1279` · `web/src/three/controls.js:406-410`
 
-### 모션 · 잠든 별 화면 전환 (확정)
+### 모션 · 잠든 별 화면 전환
 
 **잠든 별 화면은 우주에서는 블랙홀로 빨려 들고, 홈에서는 알약 자리에서 원이 퍼져 열린다.**
 
@@ -642,7 +642,7 @@
 
 근거: `DESIGN.md:1317-1340` · `web/src/ui/remindTransition.js:116-200`
 
-### 모션 · 모션 줄이기 `prefers-reduced-motion: reduce` (확정)
+### 모션 · 모션 줄이기 `prefers-reduced-motion: reduce`
 
 **모션 줄이기 설정이면 전환 · 튀어 오름 · 깜빡임 · 서랍 · 궤도 회전을 끄고, 누르는 반응은 색만 남긴다.**
 
@@ -658,7 +658,7 @@
 
 근거: `DESIGN.md:264` · `DESIGN.md:1291` · `web/src/styles/app.css:442` · `web/src/styles/press.css:30-35` · `web/src/styles/chat.css:230-234`
 
-### 쌓임 순서 · 층 순서 `z-index · --z-*` (확정)
+### 쌓임 순서 · 층 순서 `z-index · --z-*`
 
 **아래에서 위로 3D 1 → 우주 위 UI 2 → … → 확인 창 45 → 토스트 50. 층은 토큰(--z-*)으로 쓰고, 새 층은 이 표에 끼워 넣는다.**
 
@@ -691,7 +691,7 @@
 
 이미 있는 부품입니다. 새 화면은 이것을 조합해서 만듭니다.
 
-### 바탕 · 카드 `.card` (확정)
+### 바탕 · 카드 `.card`
 
 **창 · 패널 · 거르기 줄의 상자 · 목록의 바깥 상자는 모두 카드다.**
 
@@ -703,7 +703,7 @@
 
 근거: `DESIGN.md:342-344` · `web/src/styles/app.css:8`
 
-### 버튼 · 버튼 `.btn` (확정)
+### 버튼 · 버튼 `.btn`
 
 **종류는 바탕색으로 나눈다. 노랑은 그 창의 주된 행동 하나에만 쓴다.**
 
@@ -745,7 +745,7 @@
 
 근거: `web/src/styles/app.css:9-27` · `web/src/styles/app.css:140` · `web/src/styles/app.css:183` · `web/src/styles/app.css:263-264` · `DESIGN.md:346-369` · `DESIGN.md:159`
 
-### 창 · 확인 창 `#confirm` (확정)
+### 창 · 확인 창 `#confirm`
 
 **되돌릴지 묻는 작은 창. 제목은 무엇을 할지, 설명은 되돌릴 수 있는지를 적는다.**
 
@@ -779,7 +779,7 @@ ask({
 
 근거: `web/index.html:326-331` · `web/src/ui/confirm.js:93-129` · `web/src/ui/trashLogic.js:65-77` · `web/src/styles/app.css:278-283` · `DESIGN.md:385-402`
 
-### 창 · 창 크기 (확정)
+### 창 · 창 크기
 
 **창은 모두 카드이고 뒤에 rgba(10,6,30,.6) 막을 깐다. 종류마다 최대 너비가 정해져 있다.**
 
@@ -803,7 +803,7 @@ ask({
 
 근거: `DESIGN.md:385-402` · `web/src/styles/app.css:278-279`
 
-### 목록 · 별 줄 `.recw > .rec` (확정)
+### 목록 · 별 줄 `.recw > .rec`
 
 **행성 패널의 별 한 개. [☆ 그림 제목 … 날짜]이고, 올리면 날짜 자리에 ⋯가 나온다.**
 
@@ -835,7 +835,7 @@ ask({
 
 근거: `web/src/ui/panel.js:130-140` · `web/src/styles/app.css:82-86` · `web/src/styles/app.css:238` · `web/src/styles/planet.css:7` · `web/src/styles/rowmenu.css:5-23` · `web/src/styles/press.css:21-22`
 
-### 목록 · 행성 줄 `.dock button` (확정)
+### 목록 · 행성 줄 `.dock button`
 
 **흰 바탕 · 1.5px --row-line · 14px 모서리 · 그림자 없음. [색 점 22px · 이름 · 개수 배지].**
 
@@ -862,7 +862,7 @@ ask({
 
 근거: `DESIGN.md:404-415` · `DESIGN.md:293-297` · `web/src/ui/hud.js:303-316` · `web/src/styles/app.css:33-43` · `web/src/styles/rowmenu.css:5-23`
 
-### 목록 · 홈 별 목록 줄 `.srow` (확정)
+### 목록 · 홈 별 목록 줄 `.srow`
 
 **바깥 카드 하나 안을 1.5px #d6d1f2 선으로 나눈 줄. [☆ · 그림 38px + 제목/종류 · 행성 · 메모 첫 줄 · 넣은 날].**
 
@@ -881,7 +881,7 @@ ask({
 
 근거: `DESIGN.md:410-413` · `web/src/ui/homeList.js:147-185` · `web/src/styles/home.css:83-139`
 
-### 목록 · ⋯ 메뉴 `#rowMenu` (확정)
+### 목록 · ⋯ 메뉴 `#rowMenu`
 
 **줄 하나에 대한 일은 그 줄의 ⋯ 메뉴에 모은다. 지우기는 맨 아래.**
 
@@ -906,7 +906,7 @@ ask({
 
 근거: `DESIGN.md:417-436` · `web/src/ui/rowMenu.js:12-20` · `web/src/ui/rowMenu.js:88-100` · `web/src/styles/rowmenu.css:1-46`
 
-### 입력 · 입력칸 · 색 원 · 고르기 칩 `.fld` (확정)
+### 입력 · 입력칸 · 색 원 · 고르기 칩 `.fld`
 
 **입력칸은 흰 바탕 · 2px 잉크 · 10px 모서리 · 최소 44px. 고른 색 원은 --sky 링, 고른 칩은 --sel.**
 
@@ -928,7 +928,7 @@ ask({
 
 근거: `DESIGN.md:371-383` · `web/index.html:244-257` · `web/src/ui/planetForm.js:105-135` · `web/src/styles/planet.css:21-54`
 
-### 입력 · 이름 바꾸기 칸 `.tedit` (확정)
+### 입력 · 이름 바꾸기 칸 `.tedit`
 
 **별 이름은 제목이 있는 그 자리에서 고친다. 창을 띄우지 않는다.**
 
@@ -952,7 +952,7 @@ ask({
 
 근거: `DESIGN.md:486-500` · `web/src/ui/titleEdit.js:1-22` · `web/src/ui/detailLogic.js:412-433` · `web/src/styles/detail.css:59-72` · `web/src/styles/rowmenu.css:53-54`
 
-### 거르기 · 도구 · 스위치 `.gsw` (확정)
+### 거르기 · 도구 · 스위치 `.gsw`
 
 **트랙 40 × 24px(2px 잉크, --panel-2) + 손잡이 15px(--ink). 켜면 트랙이 --yellow, 손잡이가 오른쪽.**
 
@@ -963,7 +963,7 @@ ask({
 
 근거: `DESIGN.md:443` · `web/src/styles/home.css:61-75` · `web/index.html:76-79`
 
-### 거르기 · 도구 · 기간 바 `.seg` (확정)
+### 거르기 · 도구 · 기간 바 `.seg`
 
 **카드 안에 버튼 넷(전체 · 오늘 · 이번 주 · 직접 지정). 고른 버튼은 --ink 바탕에 --yellow 글자.**
 
@@ -974,7 +974,7 @@ ask({
 
 근거: `DESIGN.md:444` · `web/index.html:83-86` · `web/index.html:155` · `web/src/styles/app.css:163-173`
 
-### 거르기 · 도구 · 검색 상자 `#hSearch` (확정)
+### 거르기 · 도구 · 검색 상자 `#hSearch`
 
 **높이 50px 카드 안에 [돋보기 · 테두리 없는 입력칸 · 글자가 있으면 지우기 ✕(36px 원)].**
 
@@ -985,7 +985,7 @@ ask({
 
 근거: `DESIGN.md:442` · `web/index.html:68-72` · `web/src/styles/home.css:53-60` · `web/src/styles/app.css:447-452`
 
-### 거르기 · 도구 · 행성 목록 도구 줄 `.ptools` (확정)
+### 거르기 · 도구 · 행성 목록 도구 줄 `.ptools`
 
 **행성 목록 위의 [+ 새 행성] · [휴지통 개수]. 둘 다 36px 알약 · --row-line 테두리.**
 
@@ -995,7 +995,7 @@ ask({
 
 근거: `web/index.html:56-61` · `web/src/styles/app.css:311-324`
 
-### 알림 · 토스트 `#toast` (확정)
+### 알림 · 토스트 `#toast`
 
 **끝난 일을 알리는 노랑 카드. 2.2초, 되돌리기가 붙으면 7초. 화면 아래 가운데 한 자리.**
 
@@ -1016,7 +1016,7 @@ ask({
 
 근거: `DESIGN.md:449-458` · `web/index.html:341` · `web/src/ui/toast.js:1-40` · `web/src/styles/app.css:97-110`
 
-### 알림 · 띠 배너 `.banner` (확정)
+### 알림 · 띠 배너 `.banner`
 
 **상태가 이어지는 동안 계속 보이는 띠. --notice 바탕 · 2px 테두리 · 알약, 본문 한 줄 + 작은 버튼 1개까지.**
 
@@ -1030,7 +1030,7 @@ ask({
 
 근거: `DESIGN.md:453` · `web/index.html:172` · `web/src/ui/hud.js:328-342` · `web/src/styles/app.css:289-294`
 
-### 알림 · 빈 목록 안내 `.sempty` (확정)
+### 알림 · 빈 목록 안내 `.sempty`
 
 **목록 자리 가운데에 [제목 · 한 줄 설명 · 다음 행동 버튼 1개]. 까닭마다 문구와 버튼이 다르다.**
 
@@ -1055,7 +1055,7 @@ ask({
 
 근거: `DESIGN.md:454` · `web/src/ui/homeList.js:189-203` · `web/src/styles/home.css:140-143`
 
-### 아이콘 · 아이콘 `ico()` (확정)
+### 아이콘 · 아이콘 `ico()`
 
 **Lucide 선 아이콘만 인라인 SVG로 쓴다. 선 2.5px · 둥근 끝 · 글자색.**
 
@@ -1099,7 +1099,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 760px 이하와 터치 기기에서 달라지는 것입니다.
 
-### 기준 · 좁은 화면에서 바뀌는 것 `@media (max-width:760px)` (확정)
+### 기준 · 좁은 화면에서 바뀌는 것 `@media (max-width:760px)`
 
 **760px 이하가 좁은 화면이다. 데스크톱 브라우저가 기본이지만 폰에서도 모든 일을 할 수 있어야 한다.**
 
@@ -1124,7 +1124,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:299-315`
 
-### 바뀌는 부품 · 서랍 `#hSide · #left.drawer #side` (확정)
+### 바뀌는 부품 · 서랍 `#hSide · #left.drawer #side`
 
 **좁은 화면에서 왼쪽 패널은 왼쪽에서 덮이는 서랍이 된다. 열린 동안 뒤쪽은 누를 수 없다.**
 
@@ -1142,7 +1142,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:305` · `web/src/styles/home.css:189-196` · `web/src/styles/app.css:394-397`
 
-### 바뀌는 부품 · 접히는 기간 바 `#hPeriodBtn · #wPeriodBtn` (확정)
+### 바뀌는 부품 · 접히는 기간 바 `#hPeriodBtn · #wPeriodBtn`
 
 **좁은 화면에서 기간 바는 시계 버튼을 눌렀을 때만 펼쳐진다. 기간이 "전체"가 아니면 시계에 분홍 점을 찍는다.**
 
@@ -1155,7 +1155,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:306` · `web/src/styles/home.css:47-49` · `web/src/styles/home.css:210` · `web/src/styles/app.css:492-497`
 
-### 바뀌는 부품 · 꽉 찬 패널 · 아이콘만 남는 버튼 (확정)
+### 바뀌는 부품 · 꽉 찬 패널 · 아이콘만 남는 버튼
 
 **좁은 화면에서 행성 패널은 화면을 꽉 채운다. 자리가 모자란 버튼은 아이콘만 남기고 이름은 버튼에 그대로 둔다.**
 
@@ -1174,7 +1174,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:308-310` · `web/src/styles/app.css:403-408` · `web/src/styles/home.css:211-223`
 
-### 터치 · 터치 기기 가르기 · 길게 누르기 `(hover:none)` (확정)
+### 터치 · 터치 기기 가르기 · 길게 누르기 `(hover:none)`
 
 **터치 기기는 화면 폭이 아니라 입력 장치로 가른다. 터치 화면에서 ⋯는 숨기고 줄을 0.5초 길게 누르면 메뉴가 열린다.**
 
@@ -1193,7 +1193,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:241-242` · `DESIGN.md:307` · `web/src/ui/longPress.js:1-8` · `web/src/styles/rowmenu.css:25-35` · `web/src/styles/app.css:340-346`
 
-### 터치 · 우주에서 터치로 움직이기 (확정)
+### 터치 · 우주에서 터치로 움직이기
 
 **한 손가락으로 끌면 시점을 돌리고, 두 손가락으로 집으면 거리를 바꾸고, 빈 곳을 누르면 그 지점으로 날아간다.**
 
@@ -1210,7 +1210,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:1299-1303` · `web/src/three/controls.js:181-211`
 
-### 터치 · 노치 · 홈 표시줄 `env(safe-area-inset-*)` (확정)
+### 터치 · 노치 · 홈 표시줄 `env(safe-area-inset-*)`
 
 **화면 끝까지 그리고, 가장자리에 붙는 것은 안전 영역만큼 안쪽으로 띄운다.**
 
@@ -1227,7 +1227,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 화면에 나오는 말의 규칙입니다.
 
-### 말 · 화면에서 쓰는 이름 (확정)
+### 말 · 화면에서 쓰는 이름
 
 **같은 것은 늘 같은 이름으로 부른다. 별의 글은 "메모", 오래 열어 보지 않은 별은 "잠든 별"이다.**
 
@@ -1237,7 +1237,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:1493-1496`
 
-### 말 · 관제탑 (확정)
+### 말 · 관제탑
 
 **챗봇은 화면에서 "관제탑"이라고 부른다.**
 
@@ -1245,7 +1245,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:1575` · `web/index.html:190` · `web/index.html:333-336`
 
-### 말투 · 말투 · 버튼 · 토스트 (확정)
+### 말투 · 말투 · 버튼 · 토스트
 
 **차분하고 단정한 해요체로 쓴다. 버튼은 누르면 일어나는 일, 토스트는 끝난 일을 과거형으로 쓴다.**
 
@@ -1261,7 +1261,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:1497-1499` · `web/src/ui/toast.js:1` · `web/src/ui/toast.js:19-20`
 
-### 말투 · 지우기 · 되돌릴 수 없음 (확정)
+### 말투 · 지우기 · 되돌릴 수 없음
 
 **지우면 "휴지통으로 옮겼어요"라고 쓴다. "되돌릴 수 없어요"와 핑크 확정은 영구 삭제 · 휴지통 비우기 · 행성 지우기에만 쓴다.**
 
@@ -1275,7 +1275,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:330-332` · `DESIGN.md:1494`
 
-### 말투 · 확인 창 제목 · 이름 넣기 (확정)
+### 말투 · 확인 창 제목 · 이름 넣기
 
 **확인 창 제목은 대상의 이름을 넣어 묻는다. 이름은 작은따옴표로 감싸고 조사는 둘 다 쓴다.**
 
@@ -1286,7 +1286,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:398-400` · `DESIGN.md:1500` · `DESIGN.md:1506` · `web/src/ui/trashLogic.js:56-62`
 
-### 말투 · 오류 · 잠긴 까닭 (확정)
+### 말투 · 오류 · 잠긴 까닭
 
 **오류는 무엇이 안 됐는지 + 다음 행동을 한 줄로, 잠긴 까닭은 "~하면 ~할 수 있어요"로 쓴다.**
 
@@ -1300,7 +1300,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:274-278` · `DESIGN.md:1503-1504`
 
-### 말투 · 빈 목록 문구 `.sempty` (확정)
+### 말투 · 빈 목록 문구 `.sempty`
 
 **빈 목록은 사실 한 줄 + 할 수 있는 일 한 줄로 쓰고, 다음 행동 버튼 하나를 둔다.**
 
@@ -1308,7 +1308,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:1505` · `web/src/ui/homeList.js:189-202` · `web/src/styles/home.css:140-143`
 
-### 값 · 날짜 (확정)
+### 값 · 날짜
 
 **목록은 요즘 것을 "오늘 · 어제 · N일 전"으로, 오래된 것은 날짜로 쓴다. 상세는 날짜와 며칠 전을 함께 쓴다.**
 
@@ -1329,7 +1329,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 근거: `DESIGN.md:1507-1511` · `web/src/util.js:129-150`
 
-### 값 · 숫자 · 모르는 값 · 기간 이름 (확정)
+### 값 · 숫자 · 모르는 값 · 기간 이름
 
 **숫자는 구분 기호를 넣고, 모르는 값은 "미확인"으로 쓴다. 기간 이름은 네 가지다.**
 

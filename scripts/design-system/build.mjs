@@ -220,7 +220,7 @@ export function buildDesignSystemDoc(data) {
     const p = [];
     p.push(
       `<header class="ih"><div><p class="grp">${esc(it.sub ?? '')}</p><h2>${esc(it.title)}</h2></div>` +
-        `<div class="meta">${it.code ? `<code class="cls">${esc(it.code)}</code>` : ''}<span class="st st-${ST[it.st][1]}">${ST[it.st][0]}</span></div></header>` +
+        `<div class="meta">${it.code ? `<code class="cls">${esc(it.code)}</code>` : ''}${it.st !== 'ok' ? `<span class="st st-${ST[it.st][1]}">${ST[it.st][0]}</span>` : ''}</div></header>` +
         `<p class="rule">${esc(it.rule)}</p>`,
     );
     if (it.tokens) {
@@ -328,7 +328,7 @@ ${HERE('page.css')}</style></head>
 <header class="top"><div class="in"><h1>spaceLog 디자인 시스템</h1>
 <p>화면을 만드는 사람을 위한 부품 명세입니다. 원본은 DESIGN.md이고, 앱과 다르면 앱이 맞습니다.</p>
 <ul class="how"><li><b>미리보기</b>앱 CSS 파일을 그대로 써서 그립니다</li><li><b>표의 값</b>미리보기에서 바로 잰 값입니다</li><li><b>근거</b>규칙마다 파일:줄이 붙습니다</li></ul>
-<p class="base">기준 커밋 <code>${esc(META.commit)}</code> · 항목 ${ITEMS.length}개(확정 ${ITEMS.filter((i) => i.st === 'ok').length} · 조율 중 ${ITEMS.filter((i) => i.st === 'mid').length} · 미정 ${ITEMS.filter((i) => i.st === 'open').length})</p></div></header>
+<p class="base">기준 커밋 <code>${esc(META.commit)}</code> · 항목 ${ITEMS.length}개 · 조율 중 ${ITEMS.filter((i) => i.st === 'mid').length} · 미정 ${ITEMS.filter((i) => i.st === 'open').length}</p></div></header>
 <div class="wrap"><nav class="toc" aria-label="목차"><label class="find"><span class="sr">항목 찾기</span><input id="dsFind" type="search" placeholder="찾기 (예: 44px, --sel, 토스트)"><small id="dsFindN"></small></label><ul>${nav}<li><span>참고</span><ul><li><a href="#nums">핵심 값</a></li><li><a href="#pending">조율 중 · 미정</a></li><li><a href="#tokens">토큰 전체</a></li><li><a href="#changes">바뀐 것</a></li></ul></li></ul></nav>
 <main>
 <section class="ref" id="nums"><h2>핵심 값</h2><div class="nums">${nums}</div></section>
@@ -355,7 +355,7 @@ ${HERE('page.js')}
     md.push(`## ${g.title}`, '');
     if (g.lead) md.push(g.lead, '');
     for (const it of ITEMS.filter((i) => i.group === g.id)) {
-      md.push(`### ${it.sub ? `${it.sub} · ` : ''}${it.title}${it.code ? ` \`${it.code}\`` : ''} (${ST[it.st][0]})`, '', `**${it.rule}**`, '');
+      md.push(`### ${it.sub ? `${it.sub} · ` : ''}${it.title}${it.code ? ` \`${it.code}\`` : ''}${it.st !== 'ok' ? ` (${ST[it.st][0]})` : ''}`, '', `**${it.rule}**`, '');
       if (it.tokens) md.push('| 토큰 | 값 | 쓰는 곳 |', '|---|---|---|', ...it.tokens.map((t) => `| \`${t.name}\` | \`${cell(tokBy.get(t.name).value)}\` | ${cell(t.use)} |`), '');
       for (const sh of it.shots ?? []) md.push(`![${sh.cap}](design/${sh.file})`, '');
       if (it.variants) md.push('| 클래스 | 종류 | 쓰는 곳 |', '|---|---|---|', ...it.variants.map(([k, u, w]) => `| \`${k}\` | ${cell(u)} | ${cell(w)} |`), '');
