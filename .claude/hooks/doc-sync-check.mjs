@@ -55,6 +55,12 @@ const RULES = [
     docs: ['docs/service-policy.data.mjs'],
     what: '정책이 들어 있는 파일이 바뀌었어요 → 한도 · 기간 · 동작 · 미정 사항이 바뀌었거나 근거 줄이 밀렸으면 docs/service-policy.data.mjs(카드 · 근거 줄 범위 · 기준 커밋 · 바뀐 것 한 줄)를 고치고 npm run build:docs',
   },
+  {
+    // 구조 · 기술 · 범위 · 작업 방식이 적히는 곳: 새 스펙, 의존성 · 명령, 출시 때 미룬 것, 작업 규칙
+    when: (p) => /^(docs\/superpowers\/specs\/.+\.md|package\.json|docs\/launch-notes\.md|CLAUDE\.md)$/.test(p),
+    docs: ['docs/decisions.md'],
+    what: '구조 · 기술 · 범위 · 작업 방식이 바뀌었을 수 있어요 → 새 결정이면 docs/decisions.md 맨 아래에 한 줄(날짜 · 결정 · 이유 · 근거, 이유가 적힌 곳이 없으면 "기록 없음", 기존 줄은 지우지 않는다)',
+  },
 ];
 
 function git(args, cwd) {

@@ -5,7 +5,9 @@
 // 4. package.json 의 모든 npm 스크립트 → CLAUDE.md 또는 README.md 에 적혀 있다
 // 5. 서비스 정책 · 디자인 시스템 문서 = 각 데이터 파일로 만든 것, 근거가 있는 파일 · 줄을 가리킨다
 // 6. 디자인 시스템 미리보기의 클래스 · id 가 앱(CSS · 마크업)에 있다(미리보기 구조를 지어내지 않는다)
+// 7. 결정 기록(docs/decisions.md)의 줄마다 이유 · 근거가 있고, 근거(파일 §절 · DESIGN.md 버전 · 커밋)가 저장소에 있다
 // 내용이 맞는지는 여기서 알 수 없다. 이 검사는 "빠뜨림"만 잡는다.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -167,5 +169,48 @@ describe('문서', () => {
     const docs = read('CLAUDE.md') + read('README.md');
     const missing = scripts.filter((s) => !new RegExp(`npm (run )?${s.replace(/[:.]/g, '\\$&')}(?![\\w:])`).test(docs));
     expect(missing, `문서에 없는 스크립트: ${missing.join(', ')}`).toEqual([]);
+  });
+});
+
+describe('결정 기록', () => {
+  // docs/decisions.md: | 날짜 | 결정 | 이유 | 근거 |. 줄은 지우지 않고 더하므로 날짜는 앞으로만 간다.
+  const rows = read('docs/decisions.md')
+    .split(/\r?\n/)
+    .filter((l) => /^\| \d{4}-\d{2}-\d{2} \|/.test(l))
+    .map((l) => l.slice(1, -1).split(' | ').map((c) => c.trim()));
+
+  test('줄마다 날짜 · 결정 · 이유 · 근거 네 칸이 차 있고 날짜 순서다', () => {
+    expect(rows.length).toBeGreaterThan(10);
+    const bad = rows.filter((r) => r.length !== 4 || r.some((c) => !c)).map((r) => r.join(' | '));
+    expect(bad, '칸이 빠진 줄(이유가 없으면 "기록 없음"이라 쓴다)').toEqual([]);
+    const dates = rows.map((r) => r[0]);
+    expect(dates, '날짜는 앞으로만 간다(새 줄은 맨 아래에 더한다)').toEqual([...dates].sort());
+  });
+
+  test('근거(파일 §절 · DESIGN.md 버전 · 커밋)가 저장소에 있다', () => {
+    const design = read('DESIGN.md');
+    const bad = [];
+    for (const [date, , , src] of rows) {
+      // 근거 칸: `파일` §절 · §절, `DESIGN.md` v0.9.4, `커밋`
+      const parts = [...src.matchAll(/`([^`]+)`((?:\s*(?:§[^·`]+|v[\d.]+)(?:\s*·)?)*)/g)];
+      if (!parts.length) bad.push(`${date}: 근거가 없다`);
+      for (const [, ref, tail] of parts) {
+        if (/^[0-9a-f]{7,40}$/.test(ref)) {
+          try { execFileSync('git', ['cat-file', '-e', `${ref}^{commit}`], { cwd: ROOT, stdio: 'ignore' }); }
+          catch { bad.push(`${date}: 커밋 ${ref}`); }
+          continue;
+        }
+        if (!fs.existsSync(path.join(ROOT, ref))) { bad.push(`${date}: 파일 ${ref}`); continue; }
+        const heads = read(ref).split(/\r?\n/).filter((l) => /^#+ /.test(l)).map((l) => l.replace(/^#+ /, '').trim());
+        for (const sec of tail.match(/§[^·]+/g) ?? []) {
+          const name = sec.slice(1).trim();
+          if (!heads.some((h) => h === name || h.startsWith(`${name}.`) || h.startsWith(`${name} `))) bad.push(`${date}: ${ref} ${sec.trim()}`);
+        }
+        for (const v of tail.match(/v[\d.]+/g) ?? []) {
+          if (ref !== 'DESIGN.md' || !design.includes(`| ${v} |`)) bad.push(`${date}: ${ref} ${v}`);
+        }
+      }
+    }
+    expect(bad, '근거가 가리키는 파일 · 절 · 버전 · 커밋이 없다').toEqual([]);
   });
 });
