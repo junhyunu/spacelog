@@ -65,7 +65,7 @@
 | 구조 · 기술 · 범위 · 작업 방식을 새로 정하거나 바꿈(새 스펙, 의존성, 작업 규칙 등) | `docs/decisions.md` 맨 아래에 한 줄(바꾼 것이면 "(YYYY-MM-DD '…' 줄을 대체)") |
 | 기능 하나를 새로 만듦 | `docs/superpowers/specs/`에 스펙 한 장 |
 | 정책(한도 · 기간 · 동작 · 보내는 것 · 미정 사항)이 바뀜: `server/` · `rag/` · `web/src/ui/*Logic.js` · `web/src/api.js` · `docs/launch-notes.md` | `docs/service-policy.data.mjs`(해당 규칙 · 근거 표시 · 확인 필요 / 미정 표시 · 바뀐 것 한 줄) → `npm run build:docs`로 `.md` · `.html`을 다시 만든다. 근거 줄 번호는 저절로 따라온다 |
-| 화면 스타일(`web/src/styles/*.css`, 특히 `tokens.css`) · 부품 모양 · 문구 규칙 | `docs/design-system.data.mjs`(해당 항목 · 근거 줄 범위 · 기준 커밋 · 바뀐 것 한 줄) → `npm run build:docs`. 토큰 표 · 미리보기 모양 · 상태 표 값은 저절로 따라온다 |
+| 화면 스타일(`web/src/styles/*.css`, 특히 `tokens.css`) · 부품 모양 · 문구 규칙 | `docs/design-system.data.mjs`(해당 항목 · 규칙 문장 · 근거 표시 · 바뀐 것 한 줄) → `npm run build:docs`. 근거 줄 · 토큰 표 · 미리보기 모양 · 상태 표 값은 저절로 따라온다 |
 
 빠뜨림을 잡는 장치는 둘이다.
 

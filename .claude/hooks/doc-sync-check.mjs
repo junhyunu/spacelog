@@ -47,7 +47,7 @@ const RULES = [
     // 화면 스타일: 디자인 시스템 문서의 항목 · 근거 줄(토큰 표 · 미리보기 모양 · 상태 표 값은 앱 CSS에서 저절로 따라온다)
     when: (p) => /^web\/src\/styles\/.+\.css$/.test(p),
     docs: ['docs/design-system.data.mjs'],
-    what: '화면 스타일이 바뀌었어요 → 부품 모양 · 규칙이 바뀌었거나 근거 줄이 밀렸으면 docs/design-system.data.mjs(항목 · 근거 줄 범위 · 기준 커밋 · 바뀐 것 한 줄)를 고치고 npm run build:docs',
+    what: '화면 스타일이 바뀌었어요 → 부품 모양 · 규칙이 바뀌었으면 docs/design-system.data.mjs(항목 · 규칙 문장 · 근거 표시 · 바뀐 것 한 줄)를 고치고 npm run build:docs. 근거 줄 · 토큰 표 · {{선택자|속성}} 값은 저절로 따라온다',
   },
   {
     // 정책(한도 · 기간 · 보내는 것 · 미정 사항)이 들어 있는 곳
