@@ -3,7 +3,7 @@
 // 2. api.js 의 모든 메서드 → 체험판 가짜 서버(web/demo/mockApi.js)에도 있다(새 기능은 체험판에도)
 // 3. DESIGN.md 맨 위 버전 = 15장 변경 이력의 마지막 버전
 // 4. package.json 의 모든 npm 스크립트 → CLAUDE.md 또는 README.md 에 적혀 있다
-// 5. 서비스 정책 · 디자인 시스템 문서 = 각 데이터 파일로 만든 것, 근거가 있는 파일 · 줄을 가리킨다(서비스 정책은 표시한 규칙에 정할 것이 있다)
+// 5. 서비스 정책 · 디자인 시스템 문서 = 각 데이터 파일로 만든 것, 근거가 있는 파일 · 줄을 가리킨다(서비스 정책은 문장이 "~니다"로 끝나고 미정 문장에 정하지 않은 것이 있다)
 // 6. 디자인 시스템 미리보기의 클래스 · id 가 앱(CSS · 마크업)에 있다(미리보기 구조를 지어내지 않는다)
 // 7. 결정 기록(docs/decisions.md)의 줄마다 이유 · 근거가 있고, 근거(파일 §절 · DESIGN.md 버전 · 커밋)가 저장소에 있다
 // 내용이 맞는지는 여기서 알 수 없다. 이 검사는 "빠뜨림"만 잡는다.
@@ -92,8 +92,8 @@ describe('문서', () => {
     const data = await import(`../../../docs/${base}.data.mjs`);
     const { itemSources, resolveItems } = await import('../../../scripts/design-system/build.mjs');
     const { resolveTopics, ruleSources } = await import('../../../scripts/service-policy/build.mjs');
-    // 서비스 정책은 규칙(TOPICS → rules), 디자인 시스템은 항목(ITEMS). 둘 다 근거 표시 '파일@글자'를 줄로 푼 것
-    const all = data.TOPICS ? resolveTopics(data.TOPICS).flatMap((t) => t.rules).flatMap(ruleSources) : resolveItems(data.ITEMS).flatMap(itemSources);
+    // 서비스 정책은 규칙(TOPICS → cards → rules), 디자인 시스템은 항목(ITEMS). 둘 다 근거 표시 '파일@글자'를 줄로 푼 것
+    const all = data.TOPICS ? resolveTopics(data.TOPICS).flatMap((t) => t.cards.flatMap((c) => c.rules)).flatMap(ruleSources) : resolveItems(data.ITEMS).flatMap(itemSources);
     expect(all.length).toBeGreaterThan(10);
     const bad = [];
     const design = read('DESIGN.md');
@@ -116,15 +116,18 @@ describe('문서', () => {
     expect(bad, `없는 파일 · 줄을 가리키는 근거: ${bad.join(', ')}`).toEqual([]);
   });
 
-  // 서비스 정책: 확정 표시는 두지 않고, 정하지 않은 것만 flag(check 확인 필요 · open 미정)로 표시한다.
-  // 표시한 규칙에는 "정할 것"이 있어야 하고, 규칙 id 는 겹치지 않는다(핵심 숫자 · 목록 링크가 id 로 간다).
-  test('서비스 정책 규칙의 id 가 겹치지 않고, 표시한 규칙에는 정할 것이 있다', async () => {
+  // 서비스 정책: 주제 → 카드 → 규칙. 확정 표시는 두지 않고, 정하지 않은 것만 flag(check 확인 필요 · open 미정)로 표시한다.
+  // 주제 · 카드 · 규칙 id 는 문서의 자리(#id)라 겹치지 않는다. 문장은 "~입니다"로 끝나고, 미정 문장은 무엇을 정하지 않았는지 적는다.
+  test('서비스 정책: id 가 겹치지 않고, 문장은 "~니다"로 끝나며, 미정 문장에는 정하지 않은 것이 적혀 있다', async () => {
     const { TOPICS, MOVED } = await import('../../../docs/service-policy.data.mjs');
-    const rules = TOPICS.flatMap((t) => t.rules);
-    const ids = rules.map((r) => r.id);
-    expect(ids.filter((id, i) => ids.indexOf(id) !== i), '겹치는 규칙 id').toEqual([]);
-    const bad = rules.filter((r) => 'st' in r || (r.flag && (!['check', 'open'].includes(r.flag.k) || !r.flag.ask?.trim()))).map((r) => r.id);
-    expect(bad, 'st 를 쓰거나(확정 표시는 두지 않는다) 표시만 있고 정할 것이 없는 규칙').toEqual([]);
+    const rules = TOPICS.flatMap((t) => t.cards.flatMap((c) => c.rules));
+    const ids = [...TOPICS.map((t) => t.id), ...TOPICS.flatMap((t) => t.cards.map((c) => c.id)), ...rules.map((r) => r.id)];
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i), '겹치는 id(주제 · 카드 · 규칙)').toEqual([]);
+    const plain = (h) => h.replace(/<[^>]+>/g, '').trim();
+    const bad = rules
+      .filter((r) => 'st' in r || !/니다\)?\.$/.test(plain(r.text)) || (r.flag && (!['check', 'open'].includes(r.flag.k) || (r.flag.k === 'open' && !plain(r.text).includes('정하지 않았')))))
+      .map((r) => r.id);
+    expect(bad, 'st 를 쓰거나(확정 표시는 두지 않는다), "~니다."로 끝나지 않거나, 미정인데 무엇을 정하지 않았는지 없는 규칙').toEqual([]);
     // 옮긴 것의 링크는 디자인 시스템 문서에 있는 항목이어야 한다
     const ds = read('docs/design-system.html');
     const lost = MOVED.filter(([, href]) => href.startsWith('design-system.html#') && !ds.includes(`id="${href.split('#')[1]}"`)).map(([n]) => n);
