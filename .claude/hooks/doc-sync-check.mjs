@@ -53,7 +53,7 @@ const RULES = [
     // 정책(한도 · 기간 · 보내는 것 · 미정 사항)이 들어 있는 곳
     when: (p) => /^(server\/.*\.js|rag\/.*|web\/src\/ui\/\w+Logic\.js|web\/src\/api\.js|docs\/launch-notes\.md)$/.test(p),
     docs: ['docs/service-policy.data.mjs'],
-    what: '정책이 들어 있는 파일이 바뀌었어요 → 한도 · 기간 · 동작 · 미정 사항이 바뀌었거나 근거 줄이 밀렸으면 docs/service-policy.data.mjs(카드 · 근거 줄 범위 · 기준 커밋 · 바뀐 것 한 줄)를 고치고 npm run build:docs',
+    what: '정책이 들어 있는 파일이 바뀌었어요 → 한도 · 기간 · 동작이 바뀌었거나 정하지 않은 것(확인 필요 · 미정)이 생기거나 정해졌으면 docs/service-policy.data.mjs(규칙 · 근거 표시 · 표시 · 바뀐 것 한 줄)를 고치고 npm run build:docs. 근거 줄은 저절로 따라온다',
   },
   {
     // 구조 · 기술 · 범위 · 작업 방식이 적히는 곳: 새 스펙, 의존성 · 명령, 출시 때 미룬 것, 작업 규칙
@@ -89,17 +89,19 @@ try {
 
   const hits = [];
 
-  // ── 디자인 시스템 자동 반영 ──
-  // 화면 파일 · 디자인 시스템 데이터 · 생성기가 바뀌었으면 문서를 다시 만든다(미리보기 · 토큰 표 · {{선택자|속성}} 값 · 근거 줄이 따라온다).
+  // ── 문서 자동 반영(디자인 시스템 · 서비스 정책) ──
+  // 화면 파일 · 정책이 든 파일 · 두 문서의 데이터 · 생성기가 바뀌었으면 문서를 다시 만든다(미리보기 · 토큰 표 · {{선택자|속성}} 값 · 근거 줄이 따라온다).
   // 만들기가 실패하면(근거 표시나 CSS 값을 못 찾음) 알린다. 규칙 글은 저절로 고치지 않는다(아래 RULES 가 알린다).
   const SCREEN = /^web\/(index\.html$|src\/(styles|ui|three)\/)|^docs\/design-system\.data\.mjs$|^scripts\/design-system\//;
-  if (paths.some((p) => SCREEN.test(p) && !TEST.test(p))) {
+  // 서비스 정책 문서의 근거가 가리키는 곳: 서버 · 관제탑 · 요청 · 문서 · 정책 데이터와 생성기
+  const POLICY = /^(server\/.*\.js|rag\/.*\.py|web\/src\/api\.js|README\.md|DESIGN\.md|docs\/launch-notes\.md|docs\/superpowers\/specs\/.+\.md|docs\/service-policy\.data\.mjs|scripts\/service-policy\/.+)$/;
+  if (paths.some((p) => (SCREEN.test(p) || POLICY.test(p)) && !TEST.test(p))) {
     try {
       execFileSync(process.execPath, ['scripts/build-docs.mjs'], { cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
     } catch (e) {
       const out = String(e.stderr || e.message);
       const msg = /^\w*Error: (.+)$/m.exec(out)?.[1] ?? out.slice(0, 200);
-      hits.push({ what: `디자인 시스템 문서를 다시 만들지 못했어요 → ${msg.trim()} (docs/design-system.data.mjs 의 근거 표시 · {{선택자|속성}}을 고치고 npm run build:docs)`, shown: 'scripts/build-docs.mjs' });
+      hits.push({ what: `문서를 다시 만들지 못했어요 → ${msg.trim()} (메시지 앞에 적힌 문서의 데이터 파일 docs/design-system.data.mjs · docs/service-policy.data.mjs 에서 근거 표시 · {{선택자|속성}}을 고치고 npm run build:docs)`, shown: 'scripts/build-docs.mjs' });
     }
     // 이번 변경으로 CSS에 새로 생긴 클래스가 디자인 시스템 데이터 어디에도 없으면 알린다(새 부품이 문서에서 빠지지 않게)
     try {

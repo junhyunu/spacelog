@@ -134,12 +134,13 @@ export function cssValue(sel, prop, media) {
   }
   return undefined;
 }
-function anchorLine(spec) {
+/** '파일@찾을 글자(+n)' 근거를 '파일:줄(-줄)'로 푼다. 글자가 없으면 만들기를 멈춘다. 서비스 정책 문서도 같이 쓴다 */
+export function anchorLine(spec, who = '디자인 시스템') {
   const m = /^([\w./-]+\.(?:css|js|mjs|md|html|py))@(.+?)(?:\+(\d+))?$/.exec(spec);
   if (!m) return spec;
   const lines = R(m[1]).split('\n');
   const n = lines.findIndex((l) => l.includes(m[2]));
-  if (n < 0) throw new Error(`디자인 시스템: 근거 표시 ${spec} 의 글자를 ${m[1]} 에서 찾지 못했어요`);
+  if (n < 0) throw new Error(`${who}: 근거 표시 ${spec} 의 글자를 ${m[1]} 에서 찾지 못했어요`);
   return m[3] ? `${m[1]}:${n + 1}-${n + 1 + +m[3]}` : `${m[1]}:${n + 1}`;
 }
 function fillCss(s, where) {
