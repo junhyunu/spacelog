@@ -78,6 +78,7 @@ describe('문서', () => {
   test.each([
     ['서비스 정책', 'service-policy'],
     ['디자인 시스템', 'design-system'],
+    ['화면정의서', 'screen-definition'],
   ])('%s 문서(html · md)가 데이터 파일로 만든 것과 같다', async (name, base) => {
     const { DOCS } = await import('../../../scripts/build-docs.mjs');
     const build = DOCS.find((d) => d[0] === name)[1];
@@ -86,14 +87,15 @@ describe('문서', () => {
     const hint = `docs/${base}.data.mjs 를 고친 뒤 npm run build:docs 를 돌린다(html · md 를 손으로 고치지 않는다)`;
     expect(lf(read(`docs/${base}.html`)) === lf(html), hint).toBe(true);
     expect(lf(read(`docs/${base}.md`)) === lf(md), hint).toBe(true);
-  });
+  }, 30000); // 문서 세 개를 만들므로 전체 테스트와 함께 돌 때 5초를 넘길 수 있다
 
-  test.each([['service-policy'], ['design-system']])('%s 문서의 근거(파일:줄 · DESIGN.md:미정 ID)가 저장소에 있는 파일 · 줄 · ID를 가리킨다', async (base) => {
+  test.each([['service-policy'], ['design-system'], ['screen-definition']])('%s 문서의 근거(파일:줄 · DESIGN.md:미정 ID)가 저장소에 있는 파일 · 줄 · ID를 가리킨다', async (base) => {
     const data = await import(`../../../docs/${base}.data.mjs`);
     const { itemSources, resolveItems } = await import('../../../scripts/design-system/build.mjs');
     const { resolveTopics, ruleSources } = await import('../../../scripts/service-policy/build.mjs');
     // 서비스 정책은 규칙(TOPICS → cards → rules), 디자인 시스템은 항목(ITEMS). 둘 다 근거 표시 '파일@글자'를 줄로 푼 것
-    const all = data.TOPICS ? resolveTopics(data.TOPICS).flatMap((t) => t.cards.flatMap((c) => c.rules)).flatMap(ruleSources) : resolveItems(data.ITEMS).flatMap(itemSources);
+    const { screenSources } = await import('../../../scripts/screen-definition/build.mjs');
+    const all = data.SCREENS ? screenSources(data.SCREENS) : data.TOPICS ? resolveTopics(data.TOPICS).flatMap((t) => t.cards.flatMap((c) => c.rules)).flatMap(ruleSources) : resolveItems(data.ITEMS).flatMap(itemSources);
     expect(all.length).toBeGreaterThan(10);
     const bad = [];
     const design = read('DESIGN.md');

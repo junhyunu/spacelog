@@ -16,6 +16,7 @@ export const BADGE = { check: 'b-diff', open: 'b-open' };
 
 /**
  * 근거 표시 풀기: '파일@찾을 글자'(+n 이면 그 줄부터 n줄 더)를 만들 때 '파일:줄(-줄)'로 바꾼다.
+ * 같은 글자가 여러 번 나오면 '파일@앞 글자>>찾을 글자'로 앞 글자가 나온 뒤의 줄을 고른다.
  * 코드가 몇 줄 밀려도 글자로 다시 찾으므로 근거가 저절로 맞는다. 글자를 못 찾으면 만들기를 멈춘다.
  * root: 저장소 맨 위 폴더(파일 경로의 기준), who: 오류 메시지 앞에 붙일 문서 이름. '파일:줄' 로 적은 것은 그대로 둔다.
  */
@@ -23,7 +24,14 @@ export function anchorLine(spec, { root, who = '문서' }) {
   const m = /^([\w./-]+\.(?:css|js|mjs|ts|tsx|jsx|md|html|py|sql|json))@(.+?)(?:\+(\d+))?$/.exec(spec);
   if (!m) return spec;
   const lines = fs.readFileSync(path.join(root, m[1]), 'utf8').split('\n');
-  const n = lines.findIndex((l) => l.includes(m[2]));
+  // '앞 글자>>찾을 글자': 같은 줄이 여러 번 나오는 문서(화면마다 같은 표 줄 등)에서, 앞 글자가 나온 뒤 처음 나오는 줄
+  let n = -1;
+  for (const part of m[2].split('>>')) {
+    const from = n + 1;
+    const i = lines.slice(from).findIndex((l) => l.includes(part));
+    n = i < 0 ? -1 : from + i;
+    if (n < 0) break;
+  }
   if (n < 0) throw new Error(`${who}: 근거 표시 ${spec} 의 글자를 ${m[1]} 에서 찾지 못했어요`);
   return m[3] ? `${m[1]}:${n + 1}-${n + 1 + +m[3]}` : `${m[1]}:${n + 1}`;
 }

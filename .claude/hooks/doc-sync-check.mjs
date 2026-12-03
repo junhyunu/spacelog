@@ -24,6 +24,12 @@ const RULES = [
     what: '화면 파일이 바뀌었는데 캡처(docs/design/*.png)가 그대로예요 → 바뀐 화면이 그림에 있으면 다시 찍고, 못 찍었으면 어느 캡처가 낡았는지 사용자에게 알리고 DESIGN.md 13장 "아직 찍지 않은 캡처"에 적기',
   },
   {
+    // 화면정의서: 화면이 바뀌면 그 화면 판(정책 · 표 · 범례)과 캡처
+    when: (p) => /^web\/(index\.html$|src\/(styles|ui|three)\/)/.test(p),
+    docs: ['docs/screen-definition.data.mjs', 'docs/screen-definition/'],
+    what: '화면 파일이 바뀌었어요 → 화면의 배치 · 동작 · 문구가 바뀌었으면 docs/screen-definition.data.mjs 의 그 화면을 고치고, 그림이 달라졌으면 scripts/screen-definition/capture.mjs 로 그 화면 캡처를 다시 찍기',
+  },
+  {
     when: (p) => /^server\/(?!rag\/).*\.js$/.test(p),
     docs: ['DESIGN.md', 'web/demo/mockApi.js'],
     what: '서버가 바뀌었어요 → 요청 · 응답이 바뀌었으면 DESIGN.md 7장과 체험판(web/demo/mockApi.js)',
@@ -92,7 +98,7 @@ try {
   // ── 문서 자동 반영(디자인 시스템 · 서비스 정책) ──
   // 화면 파일 · 정책이 든 파일 · 두 문서의 데이터 · 생성기가 바뀌었으면 문서를 다시 만든다(미리보기 · 토큰 표 · {{선택자|속성}} 값 · 근거 줄이 따라온다).
   // 만들기가 실패하면(근거 표시나 CSS 값을 못 찾음) 알린다. 규칙 글은 저절로 고치지 않는다(아래 RULES 가 알린다).
-  const SCREEN = /^web\/(index\.html$|src\/(styles|ui|three)\/)|^docs\/design-system\.data\.mjs$|^scripts\/(design-system|doc-kit)\//;
+  const SCREEN = /^web\/(index\.html$|src\/(styles|ui|three)\/)|^docs\/(design-system|screen-definition)\.data\.mjs$|^scripts\/(design-system|doc-kit|screen-definition)\//;
   // 서비스 정책 문서의 근거가 가리키는 곳: 서버 · 관제탑 · 요청 · 문서 · 정책 데이터와 생성기
   const POLICY = /^(server\/.*\.js|rag\/.*\.py|web\/src\/api\.js|README\.md|DESIGN\.md|docs\/launch-notes\.md|docs\/superpowers\/specs\/.+\.md|docs\/service-policy\.data\.mjs|scripts\/service-policy\/.+)$/;
   if (paths.some((p) => (SCREEN.test(p) || POLICY.test(p)) && !TEST.test(p))) {
