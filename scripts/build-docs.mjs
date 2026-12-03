@@ -2,12 +2,14 @@
 //   npm run build:docs
 //   - 서비스 정책:   docs/service-policy.data.mjs → docs/service-policy.html · .md (서비스 담당자용, scripts/service-policy/)
 //   - 디자인 시스템: docs/design-system.data.mjs  → docs/design-system.html · .md  (화면을 만드는 사람용, scripts/design-system/)
+// 두 문서 모두 문서 키트(scripts/doc-kit/)의 양식을 쓴다: 서비스 정책은 글 문서 층, 디자인 시스템은 화면정의서 층.
 // 두 문서 모두 근거를 '파일@찾을 글자'로 적고 만들 때 줄 번호로 푼다. 글자를 못 찾으면 만들기가 멈춘다.
 // 두 문서가 데이터와 같은지는 web/src/test/docSync.test.js 가 본다.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { buildDesignSystemDoc } from './design-system/build.mjs';
+import { designSystemMd } from './design-system/build.mjs';
+import { designSystemHtml } from './design-system/doc.mjs';
 import { buildServicePolicyDoc } from './service-policy/build.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -15,15 +17,17 @@ const docPath = (name) => path.join(ROOT, 'docs', name);
 const loadData = async (file) => import(`${pathToFileURL(docPath(file)).href}?t=${Date.now()}`);
 
 /* ======================= 서비스 정책 ======================= */
-// 주제 → 규칙("~한다") 형식. 정하지 않은 것만 확인 필요 · 미정으로 표시한다.
+// 주제 → 카드 → 번호 규칙("~입니다"). 정하지 않은 것만 확인 필요 · 미정으로 표시한다.
 export async function buildPolicy() {
   return buildServicePolicyDoc(await loadData('service-policy.data.mjs'));
 }
 
 /* ======================= 디자인 시스템 ======================= */
-// 부품 명세서(항목) 형식이다. 만드는 법은 scripts/design-system/build.mjs 에 있다.
+// 항목 하나 = 기능 판 하나(화면정의서 양식). HTML 은 scripts/design-system/doc.mjs, Markdown 은 build.mjs.
 export async function buildDesignSystem() {
-  return buildDesignSystemDoc(await loadData('design-system.data.mjs'));
+  const data = await loadData('design-system.data.mjs');
+  const { md, cards, counts } = designSystemMd(data);
+  return { html: designSystemHtml(data).html, md, cards, counts };
 }
 
 /** 만들 문서들: [이름, 만드는 함수, html 경로, md 경로, 데이터 경로] */
@@ -32,7 +36,7 @@ export const DOCS = [
   ['디자인 시스템', buildDesignSystem, docPath('design-system.html'), docPath('design-system.md'), docPath('design-system.data.mjs')],
 ];
 
-const COUNT = { ok: '확정', mid: '조율 중', check: '확인 필요', open: '미정' };
+const COUNT = { ok: '확정', mid: '확인 필요', check: '확인 필요', open: '미정' };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   for (const [name, build, htmlPath, mdPath, dataPath] of DOCS) {

@@ -1,18 +1,15 @@
 // 서비스 정책 문서(docs/service-policy.html · .md) 만들기. scripts/build-docs.mjs 가 부른다.
-// 양식은 docs/example 의 서비스 정책 문서를 그대로 쓴다: 스타일 doc.css, 스크립트 doc-common.js · doc-policy.js(복사본).
+// 양식은 문서 키트(scripts/doc-kit/)의 글 문서 층(policy.css · policy.js)이다. docs/example 의 서비스 정책 문서 그대로.
 // 내용은 docs/service-policy.data.mjs 에서만 온다: 주제(01 ~) → 카드(1-1 ~) → 번호 붙은 규칙.
 // 확정 표시는 두지 않고, 정하지 않은 것만 확인 필요(b-diff) · 미정(b-open)으로 표시해 표지와 맨 아래 "아직 정하지 않은 것"에 모은다.
 // 근거는 '파일@찾을 글자(+n)'로 적고 만들 때 줄 번호로 푼다(디자인 시스템 문서와 같은 anchorLine). 평소엔 숨기고 "근거" 스위치로 본다.
-import fs from 'node:fs';
-import { anchorLine } from '../design-system/build.mjs';
+import { anchorLine } from '../design-system/build.mjs'; // 이 저장소 기준으로 묶은 문서 키트의 anchorLine
+import { BADGE, FLAG, docHtml, esc, srcHtml } from '../doc-kit/kit.mjs';
 
-const HERE = (f) => fs.readFileSync(new URL(`./${f}`, import.meta.url), 'utf8');
-const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export { FLAG };
 /** 규칙 문장(HTML)을 글로: 화면 문구는 “ ”, 코드는 ` ` */
 const plain = (h) => h.replace(/<q class="ui">(.*?)<\/q>/g, '“$1”').replace(/<code>(.*?)<\/code>/g, '`$1`').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
-export const FLAG = { check: '확인 필요', open: '미정' };
-const BADGE = { check: 'b-diff', open: 'b-open' };
 // 양식의 스크립트가 거르는 값: 확인 필요 = mid, 미정 = open
 const ST = { check: 'mid', open: 'open' };
 
@@ -52,8 +49,6 @@ export function buildServicePolicyDoc(data) {
   const nums = [...NUMS, ...MORE_NUMS];
   const tno = (i) => String(i + 1).padStart(2, '0');
 
-  // 근거: 양식과 같은 모양(파일 이름:줄, 마우스를 올리면 전체 경로)
-  const srcHtml = (list, always = false) => `<span class="src${always ? ' always' : ''}" aria-label="근거">${list.map((s) => `<span title="${esc(s)}">${esc(s.replace(/^.*\//, ''))}</span>`).join('')}</span>`;
   const badges = (list) => ['check', 'open'].map((k) => { const n = list.filter((r) => r.flag?.k === k).length; return n ? `<span class="badge ${BADGE[k]}">${FLAG[k]} ${n}</span>` : ''; }).join('');
 
   const cardHtml = (t, ti, c, ci) => {
@@ -101,25 +96,14 @@ export function buildServicePolicyDoc(data) {
 
   const nav = `<nav id="nav"><div class="nav-group"><p class="nav-area">정책</p>${TOPICS.map((t, ti) => `<a href="#${esc(t.id)}"><span class="nid">${tno(ti)}</span><span class="nname">${esc(t.title)}</span><span class="ncount">${rules.filter((r) => r.topic === t).length}</span></a>${t.cards.map((c, ci) => `<a class="sub" href="#${esc(c.id)}"><span class="nid">${ti + 1}-${ci + 1}</span><span class="nname">${esc(c.title)}</span></a>`).join('')}`).join('')}</div><div class="nav-group"><p class="nav-area">모아 보기</p><a href="#numbers"><span class="nid">모음</span><span class="nname">한도 · 기간</span><span class="ncount">${nums.length}</span></a><a href="#undecided"><span class="nid">모음</span><span class="nname">아직 정하지 않은 것</span><span class="ndot">${flagged.length}</span></a><a href="#moved"><span class="nid">모음</span><span class="nname">옮긴 것</span><span class="ncount">${MOVED.length}</span></a><a href="#changes"><span class="nid">모음</span><span class="nname">바뀐 것</span><span class="ncount">${CHANGES.length}</span></a></div></nav>`;
 
-  const html = `<!DOCTYPE html>
-<html lang="ko" data-theme="light" data-theme-key="sp-theme"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{var t=localStorage.getItem('sp-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
-<title>spaceLog 서비스 정책</title>
-<link rel="stylesheet" href="../node_modules/pretendard/dist/web/variable/pretendardvariable.css">
-<style>${HERE('doc.css')}
-/* spaceLog: 양식의 로고 그림 대신 서비스 이름 글자 */
-.brand-text{font-weight:800;font-size:22px;line-height:26px;color:var(--ink);letter-spacing:-.01em}</style></head>
-<body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-<aside class="side" aria-label="목차">
-  <a class="brand" href="#top"><span class="brand-mark"><span class="brand-logo brand-text">spaceLog</span></span><span class="brand-sub">서비스 정책</span></a>
-  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav">목차 펼치기</button>
-  <div class="tools" role="group" aria-label="보기 설정"><label class="switch"><input type="checkbox" id="show-src" role="switch"><span class="sw" aria-hidden="true"></span>근거</label><div class="theme" role="group" aria-label="화면 밝기"><button type="button" data-theme-set="light">라이트</button><button type="button" data-theme-set="dark">다크</button></div></div>
-  <div class="find find-row"><label class="find-q"><span class="sr">찾기</span><input type="search" id="find" placeholder="찾기 (예: 휴지통)"></label><span class="sel"><select id="st-filter" aria-label="상태로 거르기" title="상태로 거르기"><option value="all">전체</option><option value="mid">확인 필요 ${nFlag('check')}</option><option value="open">미정 ${nFlag('open')}</option></select></span></div><p class="find-count" id="find-count" hidden></p>
-  ${nav}
-</aside>
-<main id="main">
-<header class="cover" id="top">
+  const html = docHtml({
+    title: 'spaceLog 서비스 정책',
+    themeKey: 'sp-theme',
+    layer: 'policy',
+    brandSub: '서비스 정책',
+    findHtml: `<div class="find find-row"><label class="find-q"><span class="sr">찾기</span><input type="search" id="find" placeholder="찾기 (예: 휴지통)"></label><span class="sel"><select id="st-filter" aria-label="상태로 거르기" title="상태로 거르기"><option value="all">전체</option><option value="mid">확인 필요 ${nFlag('check')}</option><option value="open">미정 ${nFlag('open')}</option></select></span></div><p class="find-count" id="find-count" hidden></p>`,
+    nav,
+    main: `<header class="cover" id="top">
   <p class="cover-kind">spaceLog 서비스 담당자용</p>
   <h1>서비스 정책</h1>
   <p class="cover-lead">지금 앱에서 확인한 서비스 정책을 기능별로 모았습니다. 적힌 문장은 지금 앱이 그대로 동작하는 규칙이고, 아직 정하지 않은 것만 따로 표시했습니다. 모든 문장에 근거 파일이 있습니다.</p>
@@ -136,12 +120,8 @@ export function buildServicePolicyDoc(data) {
     </ul>
   </div>
   <p class="cover-meta">기준: 저장소 <code>${esc(META.commit)}</code> · 처음 만든 날 ${esc(META.made)} · 이 파일은 <code>scripts/service-policy/build.mjs</code>가 <code>docs/service-policy.data.mjs</code>에서 만듭니다. 직접 고치지 마세요.</p>
-</header>${topicHtml}${sums}
-</main>
-<script>${HERE('doc-common.js')}</script>
-<script>${HERE('doc-policy.js')}</script>
-</body></html>
-`;
+</header>${topicHtml}${sums}`,
+  });
 
   // Markdown: 같은 구조를 글로
   const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');

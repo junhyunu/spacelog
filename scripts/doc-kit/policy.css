@@ -1,0 +1,548 @@
+/* 서비스 정책 전용 층: docs/example/service-policy.html 의 문서 전용 CSS를 그대로 옮긴 것. 고치지 않는다 */
+
+/* 서비스 정책 전용. 색·글꼴·메뉴·배지는 private/doc-kit/kit.css */
+main {
+  max-width: 1000px;
+}
+/* 목차 묶음: 장 줄은 굵게 + 장 사이 여백, 카드 줄은 한 단계 작게.
+   카드 번호는 장 이름의 시작선(8 여백 + 38 번호 + 8 간격 = 54px)에 맞춘다 */
+.side nav a:not(.sub) {
+  font-weight: 700;
+  margin-top: 10px;
+}
+.side nav .nav-area + a {
+  margin-top: 0;
+}
+.side nav a.sub {
+  padding: 3px 8px 3px 54px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.side nav a.sub .nid {
+  min-width: 26px;
+  font-size: 12px;
+}
+.side nav a.sub[aria-current='true'] {
+  color: var(--brand);
+}
+
+/* 근거: 기본 숨김, '근거'를 켜면 보임 */
+.src {
+  display: none;
+}
+.show-src .src,
+.src.always {
+  display: inline-flex;
+}
+
+/* ---------- 첫 화면 */
+.cover {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 32px 34px 26px;
+  margin-bottom: 28px;
+}
+.cover-kind {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+}
+.cover h1 {
+  margin: 2px 0 10px;
+  font-size: 36px;
+}
+.cover-lead {
+  margin: 0;
+  max-width: 40em;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+.cover-stats {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0;
+  flex-wrap: wrap;
+}
+.cover-stats div {
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 8px 16px;
+  min-width: 104px;
+}
+.cover-stats dt {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.cover-stats dd {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.cover-stats .c-diff {
+  color: var(--diff-ink);
+}
+.cover-stats .c-open {
+  color: var(--open-ink);
+}
+.how {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.how h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.how ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+}
+.how li .badge,
+.how li q.ui {
+  margin-right: 6px;
+}
+.how .src {
+  margin: 0 2px;
+}
+.cover-meta {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+/* 글자는 12px 아래로 내리지 않는다 (code 기본 0.82em이면 10.7px) */
+.cover-meta code {
+  font-size: 12px;
+}
+
+/* ---------- 주제 */
+/* 찾기 칸 + 상태 드롭다운 한 줄 (kit.css의 .find 숨김·펼침 규칙을 그대로 따르도록 .find 클래스 유지) */
+.side .find.find-row {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+.find-q {
+  flex: 1;
+  min-width: 0;
+}
+/* 드롭다운: 기본 화살표는 끄고, 여백을 둔 화살표를 직접 그린다 (테마 색을 따름) */
+.sel {
+  position: relative;
+  flex: none;
+  display: flex;
+}
+.sel::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -5px;
+  border-right: 1.6px solid var(--ink-2);
+  border-bottom: 1.6px solid var(--ink-2);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+#st-filter {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 104px;
+  font: inherit;
+  font-size: 13.5px;
+  padding: 0 30px 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--ink);
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+#st-filter:has(option[value='all']:checked) {
+  color: var(--ink-2);
+}
+
+/* 장 사이는 넓게, 장 안의 카드 사이(16px)는 촘촘하게 */
+.topic {
+  margin-bottom: 88px;
+}
+/* 장 표지: 화면정의서의 장 머리(plate)와 같은 모양 (번호 타일 + 제목 + 카드 이름 + 개수) */
+.plate {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.plate-id {
+  background: var(--stage);
+  color: var(--stage-ink);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: -0.01em;
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.plate-id::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--marker);
+}
+.kind-sum .plate-id {
+  background: var(--chip-bg);
+  color: var(--ink);
+  font-size: 20px;
+}
+.kind-sum .plate-id::after {
+  display: none;
+}
+.plate h2 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.25;
+}
+.plate-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+.plate-cards a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.plate-cards a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.pl-no,
+.cno {
+  color: var(--ink-2);
+  font-weight: 700;
+  font-size: max(12px, 0.82em);
+  margin-right: 6px;
+  font-feature-settings: 'tnum';
+}
+.cno {
+  margin-right: 10px;
+}
+.plate-meta {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+/* 상태 배지는 표지 오른쪽 위에 */
+.plate .card-counts {
+  flex-direction: column;
+  align-items: flex-end;
+  align-self: start;
+  margin-top: 2px;
+}
+.card-counts {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+}
+
+/* ---------- 정책 카드 */
+.card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 22px 26px 18px;
+  margin-bottom: 16px;
+}
+/* 제목 아래 간격은 제목 쪽에서 고정 (12px). 그다음에 요약·링크·규칙 구분선 무엇이 와도 같은 간격 */
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.card-head h3 {
+  margin: 0;
+  font-size: 22px;
+}
+.card-sum {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 500;
+  max-width: 44em;
+}
+/* 링크 묶음(관련 화면 · 같이 볼 카드): 두 줄 사이는 6px로 붙여 한 묶음, 묶음 아래는 14px.
+   이름표 폭을 맞춰 칩 시작선을 세로로 맞춘다. 칩은 제목보다 가볍게 (500, 13.5px) */
+.screens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+.screens:has(+ .screens) {
+  margin-bottom: 6px;
+}
+.screens > span:first-child {
+  flex: none;
+  width: 6.4em;
+  color: var(--ink-2);
+}
+.screens a {
+  text-decoration: none;
+  background: var(--brand-bg);
+  color: var(--brand);
+  font-size: 13.5px;
+  font-weight: 500;
+  border-radius: 99px;
+  padding: 0 10px;
+  line-height: 1.75;
+}
+.screens a:hover {
+  text-decoration: underline;
+}
+
+/* 규칙: 번호를 붙여 '휴지통 3번'처럼 짚어 말할 수 있게 */
+.rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.rule {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rule p {
+  margin: 0;
+  max-width: 46em;
+}
+.rule .badge {
+  margin-right: 8px;
+}
+.rno {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+}
+/* 규칙 번호는 상태와 상관없이 회색. 상태는 규칙 앞 배지 하나로만 보인다 */
+
+.part {
+  margin-top: 14px;
+  border-radius: var(--r-md);
+  padding: 10px 16px;
+  background: var(--page);
+}
+.part h4 {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+}
+.part h4 .dim {
+  font-weight: 500;
+  font-size: 13px;
+  margin-left: 6px;
+}
+.part-diff {
+  background: transparent;
+  box-shadow: inset 3px 0 0 var(--diff-line);
+  border: 1px solid var(--line);
+}
+ul.plain {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 15px;
+}
+ul.plain li {
+  margin: 3px 0;
+  max-width: 50em;
+}
+
+.folds {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.fold {
+  border-bottom: 1px solid var(--line);
+}
+.fold > summary {
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 0;
+  font-size: 14.5px;
+}
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+.fold > summary::before {
+  content: '＋';
+  color: var(--ink-2);
+  font-weight: 700;
+  width: 16px;
+}
+.fold[open] > summary::before {
+  content: '－';
+}
+.fold > summary .dim {
+  font-size: 13px;
+}
+.fold-n {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.fold > ul,
+.fold > p {
+  margin: 0 0 12px 24px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+/* ---------- 질문 (카드로 옮기기 전) */
+.qa-wrap {
+  margin-top: 8px;
+}
+.qa-title {
+  font-size: 16px;
+  margin: 18px 0 8px;
+  color: var(--ink-2);
+}
+.qas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.qa {
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.qa:last-child {
+  border-bottom: 0;
+}
+.qa-q {
+  margin: 0;
+  font-size: 16px;
+}
+.qa-q .badge {
+  margin-right: 8px;
+}
+.qa-a {
+  margin: 4px 0 0;
+  max-width: 46em;
+}
+.qa .fold {
+  border: 0;
+}
+.qa .fold > summary {
+  padding: 4px 0 0;
+  font-size: 13.5px;
+}
+.qa .fold > p {
+  margin: 4px 0 0 24px;
+}
+
+/* ---------- 표 */
+.num-table th[scope='row'] {
+  white-space: nowrap;
+  font-size: 16px;
+}
+.num-table .src {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .cover {
+    padding: 22px 18px;
+  }
+  .cover h1 {
+    font-size: 28px;
+  }
+  .card {
+    padding: 16px 16px 12px;
+  }
+  .qa {
+    padding: 12px 16px;
+  }
+  .topic {
+    margin-bottom: 56px;
+  }
+  .side .find.find-row {
+    display: none;
+  }
+  .side.open .find.find-row {
+    display: flex;
+    width: 100%;
+  }
+  .plate {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
+  }
+  .plate .card-counts {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .plate .card-counts:empty {
+    display: none;
+  }
+  .plate-id {
+    width: 64px;
+    height: 64px;
+    font-size: 22px;
+    border-radius: 12px;
+  }
+  .kind-sum .plate-id {
+    font-size: 16px;
+  }
+  .plate h2 {
+    font-size: 22px;
+  }
+}
+@media print {
+  .src {
+    display: inline-flex;
+  }
+  .card,
+  .qa {
+    break-inside: avoid;
+  }
+}
+

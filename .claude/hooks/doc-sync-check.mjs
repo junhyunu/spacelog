@@ -92,7 +92,7 @@ try {
   // ── 문서 자동 반영(디자인 시스템 · 서비스 정책) ──
   // 화면 파일 · 정책이 든 파일 · 두 문서의 데이터 · 생성기가 바뀌었으면 문서를 다시 만든다(미리보기 · 토큰 표 · {{선택자|속성}} 값 · 근거 줄이 따라온다).
   // 만들기가 실패하면(근거 표시나 CSS 값을 못 찾음) 알린다. 규칙 글은 저절로 고치지 않는다(아래 RULES 가 알린다).
-  const SCREEN = /^web\/(index\.html$|src\/(styles|ui|three)\/)|^docs\/design-system\.data\.mjs$|^scripts\/design-system\//;
+  const SCREEN = /^web\/(index\.html$|src\/(styles|ui|three)\/)|^docs\/design-system\.data\.mjs$|^scripts\/(design-system|doc-kit)\//;
   // 서비스 정책 문서의 근거가 가리키는 곳: 서버 · 관제탑 · 요청 · 문서 · 정책 데이터와 생성기
   const POLICY = /^(server\/.*\.js|rag\/.*\.py|web\/src\/api\.js|README\.md|DESIGN\.md|docs\/launch-notes\.md|docs\/superpowers\/specs\/.+\.md|docs\/service-policy\.data\.mjs|scripts\/service-policy\/.+)$/;
   if (paths.some((p) => (SCREEN.test(p) || POLICY.test(p)) && !TEST.test(p))) {

@@ -1,3 +1,5 @@
+// 디자인 시스템 문서의 미리보기 엔진(scripts/design-system/page.js 에서 옮김): 칸마다 Shadow DOM에 앱 CSS를 그대로 걸고, 상태 표의 값을 브라우저가 그림에서 잰다.
+// 문서 틀(목차 · 찾기 · 근거 · 라이트/다크 · 캡처 탭)은 문서 키트(kit.js · screen.js)가 맡는다.
 // 미리보기: 칸마다 격리된 Shadow DOM에 앱 CSS를 그대로 건다
 const sheet = new CSSStyleSheet();
 sheet.replaceSync(CSS);
@@ -136,33 +138,11 @@ document.addEventListener('click', (e) => {
     const host = rp.closest('figure').querySelector('.pv');
     host.shadowRoot.innerHTML = host.querySelector('template').innerHTML;
   }
-  const c = e.target.closest('.copy');
+  const c = e.target.closest('.ds-copy');
   if (c) {
     navigator.clipboard?.writeText(c.nextElementSibling.textContent).then(() => {
       c.textContent = '복사했어요';
       setTimeout(() => (c.textContent = '복사'), 1400);
     });
   }
-});
-
-// 목차: 보고 있는 항목 표시
-const links = new Map([...document.querySelectorAll('.toc a')].map((a) => [a.getAttribute('href').slice(1), a]));
-const io = new IntersectionObserver(
-  (es) => es.forEach((e) => e.isIntersecting && links.forEach((a, id) => a.classList.toggle('on', id === e.target.id))),
-  { rootMargin: '-30% 0px -60% 0px' },
-);
-document.querySelectorAll('.item').forEach((el) => io.observe(el));
-
-// 찾기: 항목 이름 · 규칙 · 클래스 · 토큰 글자로 거른다
-const q = document.getElementById('dsFind');
-q?.addEventListener('input', () => {
-  const v = q.value.trim().toLowerCase();
-  let n = 0;
-  document.querySelectorAll('.item').forEach((it) => {
-    const hit = !v || it.textContent.toLowerCase().includes(v);
-    it.hidden = !hit;
-    links.get(it.id)?.parentElement.toggleAttribute('hidden', !hit);
-    if (hit) n++;
-  });
-  document.getElementById('dsFindN').textContent = v ? `${n}개 항목` : '';
 });
