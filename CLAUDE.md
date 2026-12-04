@@ -38,14 +38,14 @@
 | `npm run rag:test` | 챗봇 파이썬 테스트(OpenAI를 부르지 않는다) |
 | `npm run demo` | 가짜 데이터로 진짜 서버를 4848에 띄운다(`~/spaceLog-demo`). 화면 확인은 이걸로 한다 |
 | `npm run build:demo` · `preview:demo` | 서버 없는 체험판 빌드 · 미리보기(4850) |
-| `npm run deploy:demo` | 체험판을 Vercel에 올린다(밖으로 나가는 일이라 허락받고 한다) |
+| `npm run deploy:demo` | 체험판을 이 컴퓨터에서 바로 Vercel에 올린다(급할 때만). 보통은 `master`에 push하면 Vercel이 저절로 빌드 · 배포한다 |
 | `npm run build:abtest` | 비교 테스트용 `universe.html` 다시 만들기 |
 | `npm run build:docs` | 문서 세 개(서비스 정책 · 디자인 시스템 · 화면정의서)를 각 `.data.mjs`로 `.html` · `.md` 함께 만든다(`scripts/build-docs.mjs`) |
 
 ## 작업 규칙
 
 - **`web/` · `server/`를 고치기 전에** 어느 파일을 어떻게 바꿀지 먼저 보여 주고 허락받는다. abtest · 체험판 빌드도 같다.
-- **커밋 · push는 허락받은 뒤에만.** 바뀐 것을 보여 주고 승인받는다. 승인받으면 브랜치 · PR 없이 `master`에 바로 올린다. 서브에이전트도 같다.
+- **커밋 · push는 허락받은 뒤에만.** 바뀐 것을 보여 주고 승인받는다. 승인받으면 브랜치 · PR 없이 `master`에 바로 올린다. 서브에이전트도 같다. `master`에 push하면 체험판(https://spacelog-eta.vercel.app)도 저절로 다시 배포된다(Vercel이 GitHub에 연결돼 있다).
 - **새 기능은 실제 앱과 체험판 둘 다에 넣는다.** 서버 요청을 더하면 `web/demo/mockApi.js`에 같은 요청을, 보여 줄 데이터가 필요하면 `web/demo/seed.js`에 더한다.
 - **짝 화면을 먼저 묻는다.** PC↔모바일(760px 이하), 홈↔우주에 같이 걸릴 만한 변경이면 시작 전에 범위를 확인한다.
 - 의문점이 있으면 먼저 묻고, 답을 받은 뒤 최종 답을 낸다.
