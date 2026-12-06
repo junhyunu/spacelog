@@ -23,10 +23,7 @@
 #remind .rm-slot{display:flex}
 #remind .rm-card{width:100%;box-sizing:border-box;overflow:hidden;display:flex;box-shadow:0 0 0 1px rgba(255,179,107,.25),0 18px 60px rgba(255,140,60,.18)}
 /* 길면 안쪽 칸만 내려 본다(바깥 카드가 둥근 모서리로 자르므로 스크롤바가 생겨도 모서리가 그대로다) */
-#remind .rm-in{width:100%;box-sizing:border-box;max-height:calc(100dvh - var(--demo-bar,0px) - 196px - 190px);min-height:180px;overflow:auto;overscroll-behavior:contain;padding:20px 24px 22px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:var(--row-line) transparent}
-#remind .rm-in::-webkit-scrollbar{width:12px}
-#remind .rm-in::-webkit-scrollbar-track{background:transparent;margin:14px 0}
-#remind .rm-in::-webkit-scrollbar-thumb{background:var(--row-line);border-radius:999px;border:4px solid transparent;background-clip:padding-box}
+#remind .rm-in{width:100%;box-sizing:border-box;max-height:calc(100dvh - var(--demo-bar,0px) - 196px - 190px);min-height:180px;overflow:auto;overscroll-behavior:contain;padding:20px 24px 22px;display:flex;flex-direction:column;gap:12px}
 #remind .rm-top{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-2)}
 #remind .pname{display:inline-flex;align-items:center;gap:7px;min-width:0;font-size:14px;font-weight:600;color:var(--mute)}
 #remind .pname .dot{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--ink);flex:none}

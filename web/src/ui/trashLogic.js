@@ -76,7 +76,7 @@ export function trashManyCopy(n) {
   };
 }
 
-/** 홈 · 우주 도구 줄의 휴지통 버튼(아이콘 + 개수)의 접근 이름. */
+/** 홈 · 우주 행성 목록 맨 끝 휴지통 줄(아이콘 + "휴지통" + 개수)의 접근 이름. */
 export function trashButtonLabel(n) {
   const c = Number(n) || 0;
   return c > 0 ? `휴지통, 별 ${num(c)}개` : '휴지통, 비어 있음';

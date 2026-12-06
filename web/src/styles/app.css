@@ -1,6 +1,13 @@
 /* 시안(spacelog-prototype.html)의 <style>을 옮긴 것. 값은 tokens.css의 변수를 쓴다.
    뺀 것: 탐사선 창 · 칩 · 체크박스 · 시안 상태 선택 상자 · 제자리 이름 입력칸 · 패널의 발 · 태그 · 추가 입력줄. */
 [hidden]{display:none!important}
+/* 스크롤 막대: 앱 어디서나 같은 모양. 얇게, 연보라(--row-line) 손잡이, 투명 길(DESIGN.md 4-1). 화살표 · 회색 기본 막대를 쓰지 않는다 */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--row-line);border-radius:var(--r-pill);border:4px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-button{display:none}
+/* ::-webkit-scrollbar를 모르는 브라우저(Firefox)는 표준 속성으로. Chrome에 표준 속성을 주면 위 규칙을 덮어 화살표가 다시 생긴다 */
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--row-line) transparent}}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--space);color:var(--panel);font-family:var(--f-body)}
 #stage{position:fixed;inset:0}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -308,22 +315,26 @@ body{word-break:keep-all}
 #goHome{font-size:13px;padding:6px 10px;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:44px;box-sizing:border-box;white-space:nowrap}
 #side .sd-planets{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:var(--gap-2);padding:12px 16px 0;border-top:var(--line) solid var(--ink)}
 #side .label{flex:none;font-family:var(--f-body);font-weight:800;font-size:12px;color:var(--violet-text);letter-spacing:.06em}
-/* 행성 목록 위 도구 줄(홈 #hTools · 우주 #wTools): 왼쪽 "+ 새 행성", 오른쪽 휴지통(아이콘 + 개수). 목록 위에 고정되고 목록만 스크롤한다.
-   두 버튼 모두 36px 알약, 옅은 --row-line 테두리(행성 줄보다 한 단계 낮다). 새 행성만 --panel-2 바탕. 누르는 영역은 ::after로 44px.
-   올리면 바탕만 --hover-2. 휴지통이 비면 개수를 숨기고 아이콘만 흐리게. 우주 목록에 스크롤 막대가 생기면 그만큼 좁아진다(hud.js --dock-sbw) */
-.ptools{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--gap-2);min-height:44px;box-sizing:border-box}
-#wTools{width:calc(100% - var(--dock-sbw,0px))}
-.ptools button{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;box-sizing:border-box;font:700 14px var(--f-body);color:var(--ink);border:var(--line-thin) solid var(--row-line);border-radius:var(--r-pill);cursor:pointer;white-space:nowrap}
-.ptools button::after{content:"";position:absolute;inset:-4px}
-.ptools .pt-new{background:var(--panel-2);padding:0 14px 0 10px}
-.ptools .pt-trash{background:transparent;padding:0 8px 0 10px;font-weight:800;font-size:13px}
-.ptools .pt-trash .n{background:var(--ink);color:var(--yellow);border-radius:var(--r-pill);padding:0 7px;font-variant-numeric:tabular-nums}
-.ptools .pt-trash.zero{color:var(--mute);padding:0 10px}
-.ptools .pt-trash.zero .n{display:none}
-@media (hover:hover){.ptools button:hover{background:var(--hover-2)}}
-.ptools button:focus-visible{outline:var(--ring) solid var(--sky);outline-offset:2px}
-/* 행성 목록만 스크롤한다. 안쪽 여백은 그림자 · 포커스 링이 잘리지 않게 */
-#dock{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:7px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:5px 6px 8px;margin:0 -6px;scrollbar-width:thin}
+/* 행성 목록(홈 #hSide · 우주 #side 같다): 맨 위 "+ 새 행성" 점선 줄(고정) → 스크롤 칸(.pscroll: 행성 줄 + 맨 끝 휴지통 줄).
+   "+ 새 행성"은 행성 줄과 같은 폭 · 높이의 빈 자리 모양: 2px --row-line 점선, 옅은 --panel-2 바탕, 색 점 자리에 +. 올리면 바탕만 --hover-2.
+   스크롤 칸에 막대가 생기면 그 폭만큼 좁아진다(--psbw: 우주 hud.js · 홈 homeList.js가 넣는다) */
+.pnew{flex:none;display:flex;align-items:center;gap:10px;width:calc(100% - var(--psbw,0px));min-width:0;min-height:44px;box-sizing:border-box;font:600 14px var(--f-body);color:var(--ink);background:color-mix(in srgb,var(--panel-2) 60%,var(--white));border:var(--line-thin) dashed var(--row-line);border-radius:14px;padding:7px 12px 7px 8px;cursor:pointer;text-align:left;white-space:nowrap}
+:is(.pnew,.ptrash) .dot{width:22px;height:22px;flex:none;display:grid;place-items:center}
+@media (hover:hover){.pnew:hover{background:var(--hover-2)}}
+:is(.pnew,.ptrash):focus-visible{outline:var(--ring) solid var(--sky);outline-offset:2px}
+/* 스크롤 칸: 행성 줄과 휴지통 줄이 함께 스크롤한다. 안쪽 여백은 그림자 · 포커스 링이 잘리지 않게 */
+.pscroll{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:4px 6px 8px;margin:0 -6px}
+.pscroll > .dock{display:flex;flex-direction:column;gap:var(--gap-2)}
+.pscroll > .dock[hidden]{display:none}
+/* 휴지통 줄: 목록 맨 끝. 위에 1.5px --row-line 점선으로 행성 줄과 나눈다. 색 점 대신 휴지통 아이콘, 테두리 없음(행성 줄보다 한 단계 낮다).
+   개수는 잉크 바탕 노랑 배지, 비면(.zero) 배지 없이 흐리게. 올리면 --hover */
+.ptrash{position:relative;flex:none;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;box-sizing:border-box;margin-top:var(--gap-4);font:600 14px var(--f-body);color:var(--ink);background:transparent;border:0;border-radius:14px;padding:7px 12px 7px 8px;cursor:pointer;text-align:left;white-space:nowrap}
+.pscroll > .dock[hidden] + .ptrash{margin-top:0}
+.pscroll > .dock:not([hidden]) + .ptrash::before{content:"";position:absolute;left:0;right:0;top:calc(-1 * var(--gap-2) - 1px);border-top:var(--line-row) dashed var(--row-line)}
+.ptrash .n{margin-left:auto;font-family:var(--f-body);font-weight:800;font-size:13px;background:var(--ink);color:var(--yellow);border-radius:var(--r-pill);padding:1px 8px;font-variant-numeric:tabular-nums}
+.ptrash.zero{color:var(--mute)}
+.ptrash.zero .n{display:none}
+@media (hover:hover){.ptrash:hover{background:var(--hover)}}
 .dock button{flex:none;width:100%;min-width:0;min-height:44px;box-sizing:border-box;background:var(--white)}
 .dock button .t{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .dock button.here{background:var(--sel);border-color:var(--ink)}

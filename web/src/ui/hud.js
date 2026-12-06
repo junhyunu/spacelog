@@ -7,7 +7,7 @@
 //   'land'       planetId               목록에서 눌러 그 행성에 도착했을 때
 //   'openStar'   { planetId, starId }   별로 날아가기(챗봇 출처 카드)로 그 별의 행성에 도착했을 때
 //   'openSave'                          "기록하기"(#wLog · 빈 우주 카드)
-//   'newPlanet'                         "+ 새 행성"(#wNewPlanet, 왼쪽 패널 목록 위 도구 줄)
+//   'newPlanet'                         "+ 새 행성"(#wNewPlanet, 왼쪽 패널 행성 목록 맨 위 점선 줄)
 //   'openCharacter'                     "캐릭터"(#wCharacter, 왼쪽 패널 요약 둘째 줄, 홈과 사람 아이콘 사이)
 //   'openAccount'                       사람 아이콘(#wMe) 메뉴의 "계정 설정"
 //   'signOut'                           같은 메뉴의 "로그아웃"(main.js가 홈으로 나간다)
@@ -280,15 +280,14 @@ function markNear() {
   for (const b of document.querySelectorAll('#dock button[data-planet]')) b.classList.toggle('here', same(b.dataset.planet, nearId));
 }
 
-// 도구 줄("+ 새 행성" · 휴지통)을 목록 항목과 같은 폭으로: 목록에 스크롤 막대가 생기면 그 폭만큼 줄인다(스펙 6-10)
+// "+ 새 행성" 줄을 목록 항목과 같은 폭으로: 스크롤 칸(행성 줄 + 휴지통 줄)에 막대가 생기면 그 폭만큼 줄인다(스펙 6-10)
 function syncNewPlanetWidth() {
-  const dock = $('dock');
-  const bar = dock.hidden ? 0 : Math.max(0, dock.offsetWidth - dock.clientWidth);
-  $('wTools').style.setProperty('--dock-sbw', `${bar}px`);
+  const box = $('wPlanetScroll');
+  $('wNewPlanet').style.setProperty('--psbw', `${Math.max(0, box.offsetWidth - box.clientWidth)}px`);
 }
 
-// 바로 날아가기 목록: 색 점 · 이름 · 이 기간 별 개수. 도구 줄의 "+ 새 행성"(#wNewPlanet)은 목록 위에 고정돼 있어
-// 여기서 그리지 않는다(행성이 없어도 보인다, 스펙 6-6). 이 목록만 세로로 스크롤한다.
+// 바로 날아가기 목록: 색 점 · 이름 · 이 기간 별 개수. "+ 새 행성"(#wNewPlanet)은 목록 위에 고정돼 있고 휴지통 줄(#wTrash)은
+// 목록 맨 끝에 있어 여기서 그리지 않는다(행성이 없어도 보인다, 스펙 6-6). 목록과 휴지통 줄이 함께 세로로 스크롤한다(#wPlanetScroll).
 function paintDock() {
   const dock = $('dock');
   const focused = dock.contains(document.activeElement) ? document.activeElement : null;
@@ -613,7 +612,7 @@ export function initHud() {
     const ro = new ResizeObserver(updateLayoutVars);
     ro.observe($('period'));
     ro.observe($('wHint'));
-    new ResizeObserver(syncNewPlanetWidth).observe($('dock'));
+    new ResizeObserver(syncNewPlanetWidth).observe($('wPlanetScroll'));
   }
   addEventListener('resize', updateLayoutVars);
 

@@ -587,6 +587,11 @@ export function initHomeList({ openStar } = {}) {
   if (typeof openStar === 'function') onOpenStar = openStar;
 
   $('hDock').addEventListener('click', onDockClick);
+  // "+ 새 행성" 줄을 목록 항목과 같은 폭으로: 스크롤 칸(행성 줄 + 휴지통 줄)에 막대가 생기면 그 폭만큼 줄인다(우주 hud.js와 같다)
+  if (typeof ResizeObserver === 'function') {
+    const box = $('hPlanetScroll');
+    new ResizeObserver(() => $('hsNew').style.setProperty('--psbw', `${Math.max(0, box.offsetWidth - box.clientWidth)}px`)).observe(box);
+  }
   $('hTable').addEventListener('click', onTableClick);
   $('hTable').addEventListener('error', onImgError, true);
   $('hQ').addEventListener('input', () => {

@@ -36,6 +36,7 @@ export const CHANGES = [
   ['2026-12-01', '앱의 글자 크기를 정수 px로 맞춘 것(DESIGN.md v0.9.3)을 반영.'],
   ['2026-12-01', '조율 중 12건 · 미정 3건을 정리(DESIGN.md v0.9.4). 미정 항목 세 개를 지우고 정한 것을 해당 항목 규칙으로 옮김.'],
   ['2026-12-03', '문서 양식을 문서 키트(scripts/doc-kit/)의 화면정의서 양식으로 바꿈: 항목 하나가 기능 판 하나(번호 · 개발 요약 · 미리보기 뷰어 · 블록 · 번호 규칙 · 정해야 할 것), 근거는 근거 스위치로, 라이트/다크. 조율 중을 정책 문서와 같은 "확인 필요"로 부름.'],
+  ['2026-12-06', '행성 목록 도구 줄 항목을 "새 행성 · 휴지통 줄"로 바꾸고(새 행성은 맨 위 점선 줄, 휴지통은 목록 맨 끝 줄), 스크롤 막대 항목을 더함(DESIGN.md v0.10.0).'],
 ];
 
 export const GROUPS = [
@@ -185,10 +186,12 @@ const b_seg = (on = 'all', S = {}) =>
 // 검색 상자: web/index.html:68-72
 const b_search = (q = '', W = '') =>
   `<div class="card${W}" id="hSearch" role="search" style="width:340px">${ico('search', 18)}<input type="search" id="hQ" autocomplete="off" placeholder="제목·메모에서 찾기" aria-label="제목, 메모에서 찾기"${q ? ` value="${esc(q)}"` : ''}><button type="button" class="qx" id="hQClear" aria-label="검색어 지우기"${q ? '' : ' hidden'}>${ico('x', 16)}</button></div>`;
-// 도구 줄: web/index.html:58-61 (휴지통 수는 trash.js가 채운다. 비면 .zero)
-const b_tools = (n) =>
-  `<div class="ptools" id="hTools" style="width:280px"><button type="button" class="pt-new" id="hsNew" data-act="newPlanet">${ico('plus', 16)}새 행성</button>` +
-  `<button type="button" class="pt-trash${n ? '' : ' zero'}" id="hsTrash" aria-label="휴지통">${ico('trash-2', 18)}<span class="n">${n}</span></button></div>`;
+// 행성 목록: web/index.html의 #hsNew(맨 위 "+ 새 행성") · #hPlanetScroll(행성 줄 + 맨 끝 휴지통 줄). 휴지통 수는 trash.js가 채운다(비면 .zero)
+const b_pnew = (S = '') => `<button type="button" class="pnew${S}" id="hsNew" data-act="newPlanet"><span class="dot">${ico('plus', 16)}</span><span class="t">새 행성</span></button>`;
+const b_ptrash = (n, S = '') => `<button type="button" class="ptrash${n ? '' : ' zero'}${S}" id="hsTrash" aria-label="휴지통"><span class="dot">${ico('trash-2', 16)}</span><span class="t">휴지통</span><span class="n">${n}</span></button>`;
+const b_plist = (n, { NS = '', TS = '' } = {}) =>
+  `<div style="display:flex;flex-direction:column;gap:8px;width:280px">${b_pnew(NS)}` +
+  `<div class="pscroll" style="overflow:visible"><div class="dock">${b_dockRow(b_P('book'))}${b_dockRow(b_P('trip'))}</div>${b_ptrash(n, TS)}</div></div>`;
 // 토스트: web/index.html:341 + web/src/ui/toast.js:19-40
 const b_toast = (text, action) => `<div id="toast" class="card" role="status" aria-live="polite"><span>${esc(text)}</span>${action ? `<button type="button" class="tact">${esc(action)}</button>` : ''}</div>`;
 // 행성 꾸미기 창: web/index.html:244-257 + planetForm.js:105-135(글자 수 · 안내 · 색 원 · 칩을 채운다)
@@ -452,7 +455,7 @@ export const ITEMS = ordered([
       { t: '누르면 바탕 위에 어두운 막을 덧씌운다.', why: '바탕이 흰색 · 노랑 · 연보라 어느 것이든 같은 만큼 어두워져서, 부품마다 누름 색을 따로 정하지 않아도 된다.', src: ['DESIGN.md@| ② 어두워짐 | 목록 줄(행성 줄 포함), 메뉴 항', 'DESIGN.md@- "어두워짐"을 색 바꾸기가 아니라 막 덧씌우기로 하'] },
     ],
     snippet: '<!-- panel.js:136-139 -->\n<div class="recw fv">\n  <button type="button" class="sfav" aria-pressed="false">☆</button>\n  <button type="button" class="rec" data-id="…">\n    <span class="th">…</span><span class="t">제목</span><span class="d">날짜</span>\n  </button>\n  <button type="button" class="more" aria-haspopup="menu">⋯</button>\n</div>',
-    src: ['web/src/ui/panel.js@// 줄 맨 앞의 자주 찾음 ☆(홈 목록과 같은 모양 +10', 'web/src/styles/app.css@.recs{+4', 'web/src/styles/app.css@.th{width:34px;height:34px;fle', 'web/src/styles/planet.css@@media (hover:hover){', 'web/src/styles/rowmenu.css@.drow,.recw{+18', 'web/src/styles/press.css@:where(.rec,.dock button,.wsr,+1'],
+    src: ['web/src/ui/panel.js@// 줄 맨 앞의 자주 찾음 ☆(홈 목록과 같은 모양 +10', 'web/src/styles/app.css@.recs{+4', 'web/src/styles/app.css@.th{width:34px;height:34px;fle', 'web/src/styles/planet.css@@media (hover:hover){', 'web/src/styles/rowmenu.css@.drow,.recw{+18', 'web/src/styles/press.css@:where(.rec,.dock button,.pnew,.ptrash,.wsr,+1'],
   },
 
   /* ───────── 색 ───────── */
@@ -595,7 +598,7 @@ export const ITEMS = ordered([
     rule: '올림(hover) 바탕은 연보라 한 색이다. 올린 줄 안의 작은 버튼은 한 단계 진한 --hover-2.',
     tokens: [
       { name: '--hover', use: '줄 · 메뉴 항목 · 목록 같은 버튼 · 흰색/패널 바탕 버튼의 올림(= --panel-2)' },
-      { name: '--hover-2', use: '올린 줄 안의 작은 버튼(⋯ · 체크칸 · 알약), --panel-2 면 위의 버튼, 도구 줄 알약' },
+      { name: '--hover-2', use: '올린 줄 안의 작은 버튼(⋯ · 체크칸 · 알약), --panel-2 면 위의 버튼, 행성 목록의 새 행성 줄' },
     ],
     stage: { surface: 'panel', caption: '행성 줄(hud.js:309-313). 마우스를 줄에, 그다음 ⋯에 올려 보세요', html: a_dock(a_dockRow(a_AI)) },
     strips: [
@@ -614,7 +617,7 @@ export const ITEMS = ordered([
     rules: [
       { t: '새 규칙은 색 값을 직접 쓰지 않고 --hover · --hover-2 토큰을 쓴다.', src: 'DESIGN.md@- **올림 색은 하나: 연보라.** 새 규칙은 색 값' },
       { t: '--hover: 목록 줄, 메뉴 항목, 흰색 · 패널 바탕 버튼.', src: 'DESIGN.md@- `--hover`(= `--panel-2`): 목록' },
-      { t: '--hover-2: 올린 줄 안의 작은 버튼, --panel-2 면 위의 버튼, 행성 목록 위 도구 줄의 알약.', why: '줄이 이미 --hover라 같은 색이면 버튼이 안 보인다.', src: 'DESIGN.md@- `--hover-2`(한 단계 진한 연보라): ① ' },
+      { t: '--hover-2: 올린 줄 안의 작은 버튼, --panel-2 면 위의 버튼, 행성 목록 맨 위 새 행성 점선 줄.', why: '줄이 이미 --hover라 같은 색이면 버튼이 안 보인다.', src: 'DESIGN.md@- `--hover-2`(한 단계 진한 연보라): ① ' },
       { t: '고른 노랑 줄 위의 ⋯만 --sel 에 --ink 10%를 섞는다.', src: ['DESIGN.md@- 고른(노랑) 줄 위의 ⋯는 노랑을 한 단계 어둡게(', 'web/src/styles/rowmenu.css@/* 고른(노랑) 줄 위의 ⋯: 쉴 때 투명, 올림 ·+2'] },
     ],
     src: ['web/src/styles/tokens.css@/* 올림(hover) 바탕은 연보라 한 색. 노랑은 +4', 'DESIGN.md@- **올림 색은 하나: 연보라.** 새 규칙은 색 값+5', 'web/src/styles/rowmenu.css@/* ⋯는 쉴 때 투명(행성 줄 · 별 줄 · 홈 표 +2'],
@@ -694,7 +697,7 @@ export const ITEMS = ordered([
         ['#d6d1f2', '목록 줄 사이 얇은 선, 메뉴 안 구분선, 스위치 사이 세로 줄', ['DESIGN.md@| `#d6d1f2` | 목록 줄 사이의 얇은 선, 메', 'web/src/styles/home.css@.srow{', 'web/src/styles/rowmenu.css@#rowMenu button.danger{']],
         ['#8a84ad', '값을 모를 때의 "미확인" 글자', ['DESIGN.md@| `#8a84ad` | 값을 모를 때의 "미확인" 글', 'web/src/styles/app.css@.na{color:#8a84ad}']],
         ['rgba(10,6,30,.6)', '창 뒤를 덮는 막', ['DESIGN.md@| `rgba(10, 6, 30, .6)` | 창 뒤를', 'web/src/styles/app.css@#confirm{']],
-        ['rgba(20,12,50,.10)', '누르는 순간 덧씌우는 어두운 막', ['DESIGN.md@| `rgba(20, 12, 50, .10)` | 누르', 'web/src/styles/press.css@:where(.rec,.dock button,.wsr,#rowMenu button,.menu button,.me-menu button,button.src,.cvb,#planetDel .opt,.authdlg .leave):active:not(:disa']],
+        ['rgba(20,12,50,.10)', '누르는 순간 덧씌우는 어두운 막', ['DESIGN.md@| `rgba(20, 12, 50, .10)` | 누르', 'web/src/styles/press.css@:where(.rec,.dock button,.pnew,.ptrash,.wsr,#rowMenu button,.menu button,.me-menu button,button.src,.cvb,#planetDel .opt,.authdlg .leave):active:not(:disa']],
       ],
     },
     rules: [
@@ -920,6 +923,21 @@ export const ITEMS = ordered([
       ],
     },
     src: ['web/src/styles/tokens.css@/* 선 굵기 세 단계(1단계 · 차분한 화면): 창 +8', 'DESIGN.md@**선 굵기 세 단계**(차분한 화면 1단계, 2026+10'],
+  },
+  {
+    id: 'shape-scroll',
+    group: 'base',
+    sub: '모양 · 선 · 그림자',
+    title: '스크롤 막대',
+    code: '::-webkit-scrollbar',
+    st: 'ok',
+    rule: '스크롤 막대는 앱 어디서나 같은 모양이다: 얇은 --row-line 연보라 손잡이, 투명 길, 화살표 없음.',
+    stage: { surface: 'panel', caption: '패널 안 스크롤 칸(app.css 맨 위 공용 규칙). 칸 안을 내려 보세요', html: `<div class="pscroll" style="height:150px;width:280px;margin:0">${b_dock(b_dockRow(b_P('ai')) + b_dockRow(b_P('book')) + b_dockRow(b_P('trip')) + b_dockRow(b_P('daily')), 262)}</div>` },
+    rules: [
+      { t: '영역마다 스크롤 막대를 따로 꾸미지 않는다. app.css 맨 위 한 규칙이 모든 스크롤 영역에 걸린다.', why: '기본 막대(회색 길 · 화살표)는 연보라 패널 위에서 혼자 튄다.', src: ['DESIGN.md@- 스크롤 막대는 앱 어디서나 같은 모양이다', 'web/src/styles/app.css@::-webkit-scrollbar{+3'] },
+      { t: 'Chrome · Safari는 ::-webkit-scrollbar로, 그것을 모르는 브라우저(Firefox)만 표준 속성(scrollbar-width · scrollbar-color)으로 그린다.', why: 'Chrome에 표준 속성을 주면 ::-webkit-scrollbar 규칙을 덮어 화살표가 다시 생긴다.', src: 'web/src/styles/app.css@@supports not selector(::-webkit-scrollbar)' },
+    ],
+    src: ['web/src/styles/app.css@/* 스크롤 막대: 앱 어디서나 같은 모양+6', 'DESIGN.md@- 스크롤 막대는 앱 어디서나 같은 모양이다'],
   },
   {
     id: 'shape-radius',
@@ -1152,15 +1170,14 @@ export const ITEMS = ordered([
         ],
       },
       {
-        name: '도구 줄 알약',
+        name: '새 행성 줄',
         surface: 'panel',
         states: ['기본', '올림', '누름', '포커스'],
-        html: `<div class="ptools"><button type="button" class="pt-new{S}" data-act="newPlanet">${ico('plus', 16)}새 행성</button></div>`,
+        html: `<div style="width:240px">${b_pnew('{S}')}</div>`,
         rows: [
-          { label: '바탕', sel: '.pt-new', kind: 'bg' },
-          { label: '누름 막', sel: '.pt-new', kind: 'shadow' },
-          { label: '움직임', sel: '.pt-new', kind: 'move' },
-          { label: '포커스 링', sel: '.pt-new', kind: 'ring' },
+          { label: '바탕', sel: '.pnew', kind: 'bg' },
+          { label: '누름 막', sel: '.pnew', kind: 'shadow' },
+          { label: '포커스 링', sel: '.pnew', kind: 'ring' },
         ],
       },
     ],
@@ -1170,7 +1187,7 @@ export const ITEMS = ordered([
       { t: '노랑은 올림에 쓰지 않는다.', src: 'DESIGN.md@- **노랑은 올림에 쓰지 않는다.** 노랑은 고른 것' },
       { t: '올림 색을 바꾸지 않는 것: 기본 · 관제탑 · 보내기 버튼(1px 위로), 보조 · 아이콘 .btn(살짝 어두워짐), 위쪽 손잡이, 글자 링크(밑줄).', src: 'DESIGN.md@- 올림 색을 바꾸지 않는 것: 기본 버튼 · 관제탑 ' },
     ],
-    src: ['DESIGN.md@### 4-1. 상태: 모든 누를 수 있는 것은 여섯 +18', 'web/src/styles/app.css@@media (hover:hover){', 'web/src/styles/app.css@@media (hover:hover){.btn:is(.', 'web/src/styles/app.css@@media (hover:hover){:is(.dock', 'web/src/styles/app.css@@media (hover:hover){.ptools b'],
+    src: ['DESIGN.md@### 4-1. 상태: 모든 누를 수 있는 것은 여섯 +18', 'web/src/styles/app.css@@media (hover:hover){', 'web/src/styles/app.css@@media (hover:hover){.btn:is(.', 'web/src/styles/app.css@@media (hover:hover){:is(.dock', 'web/src/styles/app.css@@media (hover:hover){.pnew:hover'],
   },
   {
     id: 'state-press',
@@ -1749,37 +1766,50 @@ export const ITEMS = ordered([
     id: 'comp-toolbar',
     group: 'comp',
     sub: '거르기 · 도구',
-    title: '행성 목록 도구 줄',
-    code: '.ptools',
+    title: '행성 목록의 새 행성 · 휴지통 줄',
+    code: '.pnew · .ptrash',
     st: 'ok',
-    rule: '행성 목록 위의 [+ 새 행성] · [휴지통 개수]. 둘 다 36px 알약 · --row-line 테두리.',
-    stage: { surface: 'panel', caption: '홈 행성 목록 위(index.html:58-61). 위: 휴지통에 별이 있을 때(수는 trash.js가 채운다), 아래: 비었을 때(.zero)', html: `<div class="dsx-stage dsx-col">${b_tools(3)}${b_tools(0)}</div>` },
+    rule: '행성 목록 맨 위에 고정한 [+ 새 행성] 점선 줄, 맨 끝에 행성 줄과 함께 스크롤하는 [휴지통] 줄.',
+    stage: { surface: 'panel', caption: '홈 행성 목록(index.html #hsNew · #hPlanetScroll, 우주 #wNewPlanet · #wPlanetScroll 같다). 위: 휴지통에 별이 있을 때(수는 trash.js가 채운다), 아래: 비었을 때(.zero)', html: `<div class="dsx-stage dsx-col">${b_plist(3)}${b_plist(0)}</div>` },
     strips: [
       {
-        name: '휴지통 알약',
+        name: '새 행성 줄',
+        surface: 'panel',
+        states: ['기본', '올림', '누름', '포커스'],
+        html: `<div style="width:280px">${b_pnew('{S}')}</div>`,
+        rows: [
+          { label: '바탕', sel: '.pnew', kind: 'bg' },
+          { label: '테두리', sel: '.pnew', kind: 'border' },
+          { label: '누름 막', sel: '.pnew', kind: 'shadow' },
+          { label: '포커스 링', sel: '.pnew', kind: 'ring' },
+        ],
+      },
+      {
+        name: '휴지통 줄',
         surface: 'panel',
         cols: [
-          { k: '기본', html: b_tools(3) },
-          { k: '올림', html: b_tools(3).replace('class="pt-trash"', 'class="pt-trash st-hover"') },
-          { k: '누름', html: b_tools(3).replace('class="pt-trash"', 'class="pt-trash st-hover st-active"') },
-          { k: '포커스', html: b_tools(3).replace('class="pt-trash"', 'class="pt-trash st-focus"') },
-          { k: '비었음', html: b_tools(0) },
+          { k: '기본', html: `<div style="width:280px">${b_ptrash(3)}</div>` },
+          { k: '올림', html: `<div style="width:280px">${b_ptrash(3, ' st-hover')}</div>` },
+          { k: '누름', html: `<div style="width:280px">${b_ptrash(3, ' st-hover st-active')}</div>` },
+          { k: '포커스', html: `<div style="width:280px">${b_ptrash(3, ' st-focus')}</div>` },
+          { k: '비었음', html: `<div style="width:280px">${b_ptrash(0)}</div>` },
         ],
         rows: [
-          { label: '바탕', sel: '.pt-trash', kind: 'bg' },
-          { label: '테두리', sel: '.pt-trash', kind: 'border' },
-          { label: '글자', sel: '.pt-trash', kind: 'color' },
-          { label: '움직임', sel: '.pt-trash', kind: 'move' },
-          { label: '포커스 링', sel: '.pt-trash', kind: 'ring' },
+          { label: '바탕', sel: '.ptrash', kind: 'bg' },
+          { label: '글자', sel: '.ptrash', kind: 'color' },
+          { label: '누름 막', sel: '.ptrash', kind: 'shadow' },
+          { label: '포커스 링', sel: '.ptrash', kind: 'ring' },
         ],
       },
     ],
     rules: [
-      { t: '테두리는 목록 줄과 같은 --row-line 연보라다.', why: '행성 줄보다 한 단계 낮아야 목록이 먼저 읽힌다.', src: ['DESIGN.md@- 행성 목록 위 도구 줄의 두 알약(새 행성 `#hs', 'web/src/styles/app.css@.ptools button{'] },
-      { t: '새 행성만 --panel-2 바탕. 휴지통이 비면 개수를 숨기고 흐리게 한다.', src: 'web/src/styles/app.css@.ptools .pt-new{+4' },
-      { t: '올리면 --hover-2, 누르는 영역은 44px.', src: ['DESIGN.md@누를 수 있는 요소의 누르는 영역은 최소 44px', 'DESIGN.md@- `--hover-2`(한 단계 진한 연보라): ① ', 'web/src/styles/app.css@.ptools button::after{', 'web/src/styles/app.css@@media (hover:hover){.ptools b'] },
+      { t: '새 행성 줄은 행성 줄과 같은 폭 · 높이의 빈 자리 모양이다: --row-line 점선, 옅은 --panel-2 바탕, 색 점 자리에 +. 목록 위에 고정한다.', src: ['DESIGN.md@| 새 행성 | 행성 목록 맨 위에 고정된 점선 줄', 'web/src/styles/app.css@.pnew{'] },
+      { t: '휴지통 줄은 목록 맨 끝에서 행성 줄과 함께 스크롤한다. 테두리 없이 위에 --row-line 점선 구분선, 색 점 대신 휴지통 아이콘.', why: '휴지통은 드물게 쓰므로 자주 쓰는 새 행성과 같은 무게로 늘 보일 필요가 없다.', src: ['DESIGN.md@| 휴지통 | 행성 목록 맨 끝 줄', 'web/src/styles/app.css@.ptrash{', 'web/src/styles/app.css@.pscroll > .dock:not([hidden]) + .ptrash::before{'] },
+      { t: '둘 다 잉크 테두리를 쓰지 않는다.', why: '행성이 아닌 줄은 행성 줄보다 한 단계 낮아야 목록이 먼저 읽힌다.', src: 'DESIGN.md@- 행성 목록의 "+ 새 행성" 줄(`#hsNew`' },
+      { t: '새 행성 줄은 올리면 --hover-2(바탕이 이미 옅은 --panel-2라서), 휴지통 줄은 --hover. 휴지통이 비면 개수를 숨기고 흐리게 한다.', src: ['web/src/styles/app.css@@media (hover:hover){.pnew:hover', 'web/src/styles/app.css@@media (hover:hover){.ptrash:hover', 'web/src/styles/app.css@.ptrash.zero{+1'] },
+      { t: '스크롤 칸에 막대가 생기면 새 행성 줄이 그 폭만큼 좁아져 행성 줄과 끝을 맞춘다.', src: ['web/src/ui/hud.js@function syncNewPlanetWidth() {+3', 'web/src/ui/homeList.js@const box = $(\'hPlanetScroll\');'] },
     ],
-    src: ['web/index.html@<div class="hs-planets">+5', 'web/src/styles/app.css@/* 행성 목록 위 도구 줄(홈 #hTools · 우주+13'],
+    src: ['web/index.html@<div class="hs-planets">+8', 'web/src/styles/app.css@/* 행성 목록(홈 #hSide · 우주 #side 같다)+20'],
   },
   {
     id: 'comp-toast',

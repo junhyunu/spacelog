@@ -1,4 +1,4 @@
-/* 휴지통 창(#trashWin, trash.js). 여는 버튼(#hsTrash 홈 · #wTrash 우주)은 행성 목록 위 도구 줄에 있다(app.css .ptools).
+/* 휴지통 창(#trashWin, trash.js). 여는 버튼(#hsTrash 홈 · #wTrash 우주)은 행성 목록 맨 끝의 휴지통 줄이다(app.css .ptrash).
    창의 틀(어두운 뒤 · 가운데 카드 · 머리)은 .authdlg(account.css)를 같이 쓴다. 값은 tokens.css의 토큰만 쓴다. */
 
 /* ---------- 휴지통 창 ---------- */
