@@ -22,7 +22,7 @@
 | `rag/` | 챗봇 서버(Python, OpenAI). Node 서버가 함께 켜고 끈다 |
 | `docs/design/` | DESIGN.md에 쓰는 화면 캡처 |
 | `docs/screen-definition/` | 화면정의서 캡처(노란 번호 표시, PC · 좁은 화면). `scripts/screen-definition/capture.mjs`로 다시 찍는다 |
-| `docs/research/ab-test/` | 비교 테스트 화면(`npm run build:abtest`로 다시 만든다) |
+| `docs/research/ab-test/` | 비교 테스트 화면. **쓰지 않음**(2026-12-06부터 앱을 따라 맞추지 않는다. 남겨 둔 기록) |
 | `docs/superpowers/` | 기능별 스펙 · 계획 문서 |
 | `docs/launch-notes.md` | 출시(여러 사용자 · 배포) 때 고칠 것. 지금은 개인용이라 미뤄 둔 결정 |
 | `docs/decisions.md` | 결정 기록(날짜 · 결정 · 이유 · 근거). 줄은 지우지 않고 더한다 |
@@ -39,12 +39,13 @@
 | `npm run demo` | 가짜 데이터로 진짜 서버를 4848에 띄운다(`~/spaceLog-demo`). 화면 확인은 이걸로 한다 |
 | `npm run build:demo` · `preview:demo` | 서버 없는 체험판 빌드 · 미리보기(4850) |
 | `npm run deploy:demo` | 체험판을 이 컴퓨터에서 바로 Vercel에 올린다(급할 때만). 보통은 `master`에 push하면 Vercel이 저절로 빌드 · 배포한다 |
-| `npm run build:abtest` | 비교 테스트용 `universe.html` 다시 만들기 |
+| `npm run build:abtest` | 비교 테스트용 `universe.html` 다시 만들기. **쓰지 않음**(2026-12-06부터 다시 만들지 않는다) |
 | `npm run build:docs` | 문서 세 개(서비스 정책 · 디자인 시스템 · 화면정의서)를 각 `.data.mjs`로 `.html` · `.md` 함께 만든다(`scripts/build-docs.mjs`) |
 
 ## 작업 규칙
 
-- **`web/` · `server/`를 고치기 전에** 어느 파일을 어떻게 바꿀지 먼저 보여 주고 허락받는다. abtest · 체험판 빌드도 같다.
+- **`web/` · `server/`를 고치기 전에** 어느 파일을 어떻게 바꿀지 먼저 보여 주고 허락받는다. 체험판 빌드도 같다.
+- **맞추는 것은 실제 앱과 체험판 둘이다.** 비교 테스트 화면(`docs/research/ab-test/`, `build:abtest`)은 쓰지 않으므로 앱을 바꿔도 다시 만들거나 맞추지 않는다.
 - **커밋 · push는 허락받은 뒤에만.** 바뀐 것을 보여 주고 승인받는다. 승인받으면 브랜치 · PR 없이 `master`에 바로 올린다. 서브에이전트도 같다. `master`에 push하면 체험판(https://spacelog-eta.vercel.app)도 저절로 다시 배포된다(Vercel이 GitHub에 연결돼 있다).
 - **새 기능은 실제 앱과 체험판 둘 다에 넣는다.** 서버 요청을 더하면 `web/demo/mockApi.js`에 같은 요청을, 보여 줄 데이터가 필요하면 `web/demo/seed.js`에 더한다.
 - **짝 화면을 먼저 묻는다.** PC↔모바일(760px 이하), 홈↔우주에 같이 걸릴 만한 변경이면 시작 전에 범위를 확인한다.
