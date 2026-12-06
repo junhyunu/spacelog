@@ -8,7 +8,13 @@
    원자 그림은 위 · 아래 · 왼쪽을 똑같이 4px 띄운다(알약의 둥근 끝과 동심원이 된다).
    글자는 본문 서체 굵게(제목 서체는 이 크기에서 "물"의 획이 뭉친다). 폭은 고정(--chat-w): 기록하기 · 말풍선이 이 폭만큼 왼쪽으로 비킨다.
    --chat-btn(56px)은 챗봇 창이 버튼 위에 뜨는 높이 계산에 그대로 쓴다. */
-#chatBtn{position:fixed;right:calc(var(--edge) + env(safe-area-inset-right,0px));bottom:calc(16px + (var(--chat-btn) - 50px) / 2 + env(safe-area-inset-bottom,0px));z-index:var(--z-chat);width:var(--chat-w);height:var(--chat-h);box-sizing:border-box;padding:0 14px 0 4px;margin:0;overflow:visible;border:var(--line-btn) solid var(--ink);border-radius:999px;background:var(--chat-face);color:var(--ink);box-shadow:var(--drop-btn);cursor:pointer;display:flex;align-items:center;gap:8px;font:800 16px var(--f-body);white-space:nowrap;transition:transform .15s ease-out,box-shadow .15s ease-out,width .22s ease}
+/* 버튼 · 처음 말풍선 · 창의 오른쪽 자리(--chat-r). 우주는 화면 끝에서 --edge.
+   홈은 넓은 화면에서 내용(.home-wrap, 최대 --home-w) 바깥 오른쪽 여백에 둔다: 버튼 왼쪽 끝이 내용 오른쪽 끝에서 --chat-gap(12px) 떨어진다.
+   까닭: 화면 끝에 두면 가운데 모인 내용과 멀리 떨어지고, 내용 끝에 맞추면 별 목록을 가린다.
+   내용 끝까지의 거리 = 가운데 정렬 여백 + #home 스크롤 막대의 절반. 여백이 버튼을 놓기에 모자라면(화면 폭 ≈ 1540px 이하) 지금처럼 --edge */
+body{--chat-r:calc(var(--edge) + env(safe-area-inset-right,0px))}
+body:has(#home:not([hidden])){--chat-r:max(calc(var(--edge) + env(safe-area-inset-right,0px)),calc((100vw - var(--home-w)) / 2 + var(--sb) / 2 - var(--chat-gap) - var(--chat-w)))}
+#chatBtn{position:fixed;right:var(--chat-r);bottom:calc(16px + (var(--chat-btn) - 50px) / 2 + env(safe-area-inset-bottom,0px));z-index:var(--z-chat);width:var(--chat-w);height:var(--chat-h);box-sizing:border-box;padding:0 14px 0 4px;margin:0;overflow:visible;border:var(--line-btn) solid var(--ink);border-radius:999px;background:var(--chat-face);color:var(--ink);box-shadow:var(--drop-btn);cursor:pointer;display:flex;align-items:center;gap:8px;font:800 16px var(--f-body);white-space:nowrap;transition:transform .15s ease-out,box-shadow .15s ease-out,width .22s ease}
 @media (hover:hover){#chatBtn:hover{transform:translateY(-1px)}}
 #chatBtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink);transition-duration:0s}
 #chatBtn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
@@ -27,7 +33,7 @@
 
 /* 처음 한 번 말풍선: 버튼 바로 위, 꼬리가 아래로 버튼을 가리킨다(빈 우주 말풍선 #wHint와 같은 모양).
    행성 패널 · 왼쪽 서랍이 열려 있거나 우주로 들어가는 중에는 보이지 않는다 */
-#chatHint{position:fixed;right:calc(var(--edge) + env(safe-area-inset-right,0px));bottom:calc(16px + var(--chat-btn) + 18px + env(safe-area-inset-bottom,0px));z-index:var(--z-chat);width:min(264px,calc(100vw - 2 * var(--edge)));box-sizing:border-box;padding:12px 46px 13px 15px}
+#chatHint{position:fixed;right:var(--chat-r);bottom:calc(16px + var(--chat-btn) + 18px + env(safe-area-inset-bottom,0px));z-index:var(--z-chat);width:min(264px,calc(100vw - 2 * var(--edge)));box-sizing:border-box;padding:12px 46px 13px 15px}
 #chatHint p{margin:0;display:flex;flex-direction:column;gap:4px}
 #chatHint b{font:800 16px/1.25 var(--f-body)}
 #chatHint p span{font-size:14px;line-height:1.5;color:var(--mute);text-wrap:pretty}
@@ -49,7 +55,7 @@ body.picking :is(#chatBtn,#chatHint){display:none}
 body:has(#left.drawer) #chatBtn{visibility:hidden}
 
 /* ---------- 창 ---------- */
-#chatPanel{position:fixed;right:calc(var(--edge) + env(safe-area-inset-right,0px));bottom:calc(16px + var(--chat-btn) + 14px + env(safe-area-inset-bottom,0px));z-index:var(--z-chat-panel);width:min(380px,calc(100vw - 2 * var(--edge)));height:min(640px,75vh);max-height:75vh;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;animation:pop .22s cubic-bezier(.3,1.5,.6,1);transform-origin:100% 100%}
+#chatPanel{position:fixed;right:var(--chat-r);bottom:calc(16px + var(--chat-btn) + 14px + env(safe-area-inset-bottom,0px));z-index:var(--z-chat-panel);width:min(380px,calc(100vw - 2 * var(--edge)));height:min(640px,75vh);max-height:75vh;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;animation:pop .22s cubic-bezier(.3,1.5,.6,1);transform-origin:100% 100%}
 #chatPanel :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 #chatPanel .lbl{color:var(--violet-text)}
 .cp-head{flex:none;display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 14px;border-bottom:var(--line) solid var(--ink);box-sizing:border-box}

@@ -2,7 +2,7 @@
    뺀 것: 탐사선 창 · 칩 · 체크박스 · 시안 상태 선택 상자 · 제자리 이름 입력칸 · 패널의 발 · 태그 · 추가 입력줄. */
 [hidden]{display:none!important}
 /* 스크롤 막대: 앱 어디서나 같은 모양. 얇게, 연보라(--row-line) 손잡이, 투명 길(DESIGN.md 4-1). 화살표 · 회색 기본 막대를 쓰지 않는다 */
-::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar{width:var(--sb);height:var(--sb)}
 ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--row-line);border-radius:var(--r-pill);border:4px solid transparent;background-clip:padding-box}
 ::-webkit-scrollbar-button{display:none}
@@ -316,11 +316,11 @@ body{word-break:keep-all}
 #side .sd-planets{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:var(--gap-2);padding:12px 16px 0;border-top:var(--line) solid var(--ink)}
 #side .label{flex:none;font-family:var(--f-body);font-weight:800;font-size:12px;color:var(--violet-text);letter-spacing:.06em}
 /* 행성 목록(홈 #hSide · 우주 #side 같다): 맨 위 "+ 새 행성" 점선 줄(고정) → 스크롤 칸(.pscroll: 행성 줄 + 맨 끝 휴지통 줄).
-   "+ 새 행성"은 행성 줄과 같은 폭 · 높이의 빈 자리 모양: 2px --row-line 점선, 옅은 --panel-2 바탕, 색 점 자리에 +. 올리면 바탕만 --hover-2.
+   "+ 새 행성"은 행성 줄과 같은 폭 · 높이의 빈 자리 모양: 2px --row-line 점선, 옅은 --panel-2 바탕, 색 점 자리에 +. 올리면 행성 줄과 같은 --hover.
    스크롤 칸에 막대가 생기면 그 폭만큼 좁아진다(--psbw: 우주 hud.js · 홈 homeList.js가 넣는다) */
 .pnew{flex:none;display:flex;align-items:center;gap:10px;width:calc(100% - var(--psbw,0px));min-width:0;min-height:44px;box-sizing:border-box;font:600 14px var(--f-body);color:var(--ink);background:color-mix(in srgb,var(--panel-2) 60%,var(--white));border:var(--line-thin) dashed var(--row-line);border-radius:14px;padding:7px 12px 7px 8px;cursor:pointer;text-align:left;white-space:nowrap}
 :is(.pnew,.ptrash) .dot{width:22px;height:22px;flex:none;display:grid;place-items:center}
-@media (hover:hover){.pnew:hover{background:var(--hover-2)}}
+@media (hover:hover){.pnew:hover{background:var(--hover)}}
 :is(.pnew,.ptrash):focus-visible{outline:var(--ring) solid var(--sky);outline-offset:2px}
 /* 스크롤 칸: 행성 줄과 휴지통 줄이 함께 스크롤한다. 안쪽 여백은 그림자 · 포커스 링이 잘리지 않게 */
 .pscroll{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:4px 6px 8px;margin:0 -6px}

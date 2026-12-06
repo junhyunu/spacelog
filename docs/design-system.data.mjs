@@ -36,6 +36,7 @@ export const CHANGES = [
   ['2026-12-01', '앱의 글자 크기를 정수 px로 맞춘 것(DESIGN.md v0.9.3)을 반영.'],
   ['2026-12-01', '조율 중 12건 · 미정 3건을 정리(DESIGN.md v0.9.4). 미정 항목 세 개를 지우고 정한 것을 해당 항목 규칙으로 옮김.'],
   ['2026-12-03', '문서 양식을 문서 키트(scripts/doc-kit/)의 화면정의서 양식으로 바꿈: 항목 하나가 기능 판 하나(번호 · 개발 요약 · 미리보기 뷰어 · 블록 · 번호 규칙 · 정해야 할 것), 근거는 근거 스위치로, 라이트/다크. 조율 중을 정책 문서와 같은 "확인 필요"로 부름.'],
+  ['2026-12-06', '새 행성 줄 올림을 행성 줄과 같은 --hover로 되돌림(--hover-2 예외 지움). 홈 관제탑 버튼은 넓은 화면에서 내용 바깥 여백(내용 끝에서 12px)에 둠, 토큰 --home-w · --sb 더함(DESIGN.md v0.10.2).'],
   ['2026-12-06', '행성 목록 도구 줄 항목을 "새 행성 · 휴지통 줄"로 바꾸고(새 행성은 맨 위 점선 줄, 휴지통은 목록 맨 끝 줄), 스크롤 막대 항목을 더함(DESIGN.md v0.10.0).'],
 ];
 
@@ -56,6 +57,7 @@ export const NUMS = [
   ['44px', '누를 수 있는 것의 최소 누르는 영역'],
   ['3px', '키보드 포커스 링 굵기 (--sky, 2px 띄움)'],
   ['14px', '화면 가장자리 여백 (--edge)'],
+  ['1240px', '홈 내용의 최대 폭 (--home-w)'],
   ['760px', '좁은 화면 기준'],
   ['2.2초 / 7초', '토스트 / 되돌리기 토스트'],
   ['6 · 8 · 12 · 16 · 24px', '간격 토큰 --gap-1 ~ --gap-5'],
@@ -598,7 +600,7 @@ export const ITEMS = ordered([
     rule: '올림(hover) 바탕은 연보라 한 색이다. 올린 줄 안의 작은 버튼은 한 단계 진한 --hover-2.',
     tokens: [
       { name: '--hover', use: '줄 · 메뉴 항목 · 목록 같은 버튼 · 흰색/패널 바탕 버튼의 올림(= --panel-2)' },
-      { name: '--hover-2', use: '올린 줄 안의 작은 버튼(⋯ · 체크칸 · 알약), --panel-2 면 위의 버튼, 행성 목록의 새 행성 줄' },
+      { name: '--hover-2', use: '올린 줄 안의 작은 버튼(⋯ · 체크칸 · 알약), --panel-2 면 위의 버튼' },
     ],
     stage: { surface: 'panel', caption: '행성 줄(hud.js:309-313). 마우스를 줄에, 그다음 ⋯에 올려 보세요', html: a_dock(a_dockRow(a_AI)) },
     strips: [
@@ -617,7 +619,7 @@ export const ITEMS = ordered([
     rules: [
       { t: '새 규칙은 색 값을 직접 쓰지 않고 --hover · --hover-2 토큰을 쓴다.', src: 'DESIGN.md@- **올림 색은 하나: 연보라.** 새 규칙은 색 값' },
       { t: '--hover: 목록 줄, 메뉴 항목, 흰색 · 패널 바탕 버튼.', src: 'DESIGN.md@- `--hover`(= `--panel-2`): 목록' },
-      { t: '--hover-2: 올린 줄 안의 작은 버튼, --panel-2 면 위의 버튼, 행성 목록 맨 위 새 행성 점선 줄.', why: '줄이 이미 --hover라 같은 색이면 버튼이 안 보인다.', src: 'DESIGN.md@- `--hover-2`(한 단계 진한 연보라): ① ' },
+      { t: '--hover-2: 올린 줄 안의 작은 버튼, --panel-2 면 위의 버튼. 행성 목록의 새 행성 · 휴지통 줄은 행성 줄과 같은 --hover다.', why: '줄이 이미 --hover라 같은 색이면 버튼이 안 보인다.', src: 'DESIGN.md@- `--hover-2`(한 단계 진한 연보라): ① ' },
       { t: '고른 노랑 줄 위의 ⋯만 --sel 에 --ink 10%를 섞는다.', src: ['DESIGN.md@- 고른(노랑) 줄 위의 ⋯는 노랑을 한 단계 어둡게(', 'web/src/styles/rowmenu.css@/* 고른(노랑) 줄 위의 ⋯: 쉴 때 투명, 올림 ·+2'] },
     ],
     src: ['web/src/styles/tokens.css@/* 올림(hover) 바탕은 연보라 한 색. 노랑은 +4', 'DESIGN.md@- **올림 색은 하나: 연보라.** 새 규칙은 색 값+5', 'web/src/styles/rowmenu.css@/* ⋯는 쉴 때 투명(행성 줄 · 별 줄 · 홈 표 +2'],
@@ -1115,7 +1117,7 @@ export const ITEMS = ordered([
         ['우주 위 UI', '2', '--z-hud', '왼쪽 패널, 기간 바, 행성 패널, 기록하기', ['DESIGN.md@| 우주 위 UI | 2 | ', 'web/src/styles/app.css@#left,#near,#panel{', 'web/src/styles/app.css@#period{', 'web/src/styles/app.css@#wLog{position:fixed;right:cal']],
         ['상태 카드', '3', '--z-state', '빈 상태 · 오류 카드', ['DESIGN.md@| 상태 카드 | 3 | ', 'web/src/styles/app.css@#worldMsg{']],
         ['홈', '20', '--z-home', '홈 전체. 그 안에서 붙은 상단 줄 6, 서랍 뒤 막 8, 서랍 9', ['DESIGN.md@| 홈 | 20 | ', 'web/src/styles/app.css@#home{', 'web/src/styles/home.css@.home-top{', 'web/src/styles/home.css@body.hside-open #hSide{+2']],
-        ['관제탑 버튼', '21', '--z-chat', '홈 · 우주 오른쪽 아래', ['DESIGN.md@| 챗봇 버튼 | 21 | ', 'web/src/styles/chat.css@#chatBtn{']],
+        ['관제탑 버튼', '21', '--z-chat', '홈 · 우주 오른쪽 아래(우주는 화면 끝, 홈은 넓은 화면에서 내용 바깥 여백)', ['DESIGN.md@| 챗봇 버튼 | 21 | ', 'web/src/styles/chat.css@#chatBtn{']],
         ['관제탑 창', '22', '--z-chat-panel', '관제탑 창', ['DESIGN.md@| 챗봇 창 | 22 |', 'web/src/styles/chat.css@#chatPanel{']],
         ['전환 막', '30', '--z-veil', '블랙홀 전환. 좁은 화면의 꽉 찬 행성 패널도 이 층', ['DESIGN.md@| 전환 막 | 30 | ', 'web/src/styles/app.css@#veil{', 'web/src/styles/app.css@#panel{inset:0;width:auto;heig']],
         ['떠 있는 메뉴', '40', '--z-menu', '⋯ 메뉴', ['DESIGN.md@| 떠 있는 메뉴 | 40 | ', 'web/src/styles/rowmenu.css@#rowMenu{']],
@@ -1806,7 +1808,7 @@ export const ITEMS = ordered([
       { t: '새 행성 줄은 행성 줄과 같은 폭 · 높이의 빈 자리 모양이다: --row-line 점선, 옅은 --panel-2 바탕, 색 점 자리에 +. 목록 위에 고정한다.', src: ['DESIGN.md@| 새 행성 | 행성 목록 맨 위에 고정된 점선 줄', 'web/src/styles/app.css@.pnew{'] },
       { t: '휴지통 줄은 목록 맨 끝에서 행성 줄과 함께 스크롤한다. 테두리 없이 위에 --row-line 점선 구분선, 색 점 대신 휴지통 아이콘.', why: '휴지통은 드물게 쓰므로 자주 쓰는 새 행성과 같은 무게로 늘 보일 필요가 없다.', src: ['DESIGN.md@| 휴지통 | 행성 목록 맨 끝 줄', 'web/src/styles/app.css@.ptrash{', 'web/src/styles/app.css@.pscroll > .dock:not([hidden]) + .ptrash::before{'] },
       { t: '둘 다 잉크 테두리를 쓰지 않는다.', why: '행성이 아닌 줄은 행성 줄보다 한 단계 낮아야 목록이 먼저 읽힌다.', src: 'DESIGN.md@- 행성 목록의 "+ 새 행성" 줄(`#hsNew`' },
-      { t: '새 행성 줄은 올리면 --hover-2(바탕이 이미 옅은 --panel-2라서), 휴지통 줄은 --hover. 휴지통이 비면 개수를 숨기고 흐리게 한다.', src: ['web/src/styles/app.css@@media (hover:hover){.pnew:hover', 'web/src/styles/app.css@@media (hover:hover){.ptrash:hover', 'web/src/styles/app.css@.ptrash.zero{+1'] },
+      { t: '새 행성 줄 · 휴지통 줄은 올리면 행성 줄과 같은 --hover(같은 목록 안에서 올림 색을 나누지 않는다). 휴지통이 비면 개수를 숨기고 흐리게 한다.', src: ['web/src/styles/app.css@@media (hover:hover){.pnew:hover', 'web/src/styles/app.css@@media (hover:hover){.ptrash:hover', 'web/src/styles/app.css@.ptrash.zero{+1'] },
       { t: '스크롤 칸에 막대가 생기면 새 행성 줄이 그 폭만큼 좁아져 행성 줄과 끝을 맞춘다.', src: ['web/src/ui/hud.js@function syncNewPlanetWidth() {+3', 'web/src/ui/homeList.js@const box = $(\'hPlanetScroll\');'] },
     ],
     src: ['web/index.html@<div class="hs-planets">+8', 'web/src/styles/app.css@/* 행성 목록(홈 #hSide · 우주 #side 같다)+20'],

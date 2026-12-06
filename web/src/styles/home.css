@@ -5,7 +5,7 @@
 
 /* ---------- 상단 줄: 스크롤하면 위에 붙는다 ---------- */
 #home{--htop:66px} /* 붙은 상단 줄의 높이(왼쪽 패널이 그 아래에 붙는다) */
-.home-wrap{max-width:1240px}
+.home-wrap{max-width:var(--home-w)}
 .home-top{position:sticky;top:0;z-index:6;padding:10px 0;margin:-10px 0}
 /* 붙어 있는 동안: 화면 폭 전체에 어두운 띠와 잉크 밑줄(#home이 overflow-x:hidden이라 밖으로 넘친 부분은 잘린다) */
 .home-top::before{content:"";position:absolute;inset:0 -100vmax;z-index:-1;background:rgba(21,16,58,.94);border-bottom:var(--line) solid var(--ink);opacity:0;transition:opacity .15s;pointer-events:none}

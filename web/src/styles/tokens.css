@@ -48,6 +48,8 @@
   --drop-btn:0 3px 0 var(--ink);
   --gap-1:6px; --gap-2:8px; --gap-3:12px; --gap-4:16px; --gap-5:24px;
   --edge:14px; /* 화면 가장자리에서 떨어지는 거리 */
+  --home-w:1240px; /* 홈 내용의 최대 폭(.home-wrap). 넓은 화면에서 홈의 챗봇 버튼이 이 폭 바깥 여백에 놓인다 */
+  --sb:12px; /* 스크롤 막대 폭(app.css 공용 스크롤 막대) */
 
   /* 쌓임 순서 */
   --z-stage:1; --z-hud:2; --z-state:3; --z-home:20; --z-chat:21; --z-chat-panel:22; --z-veil:30;
