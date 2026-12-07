@@ -60,11 +60,16 @@ describe('periodRange', () => {
     expect(Date.parse(from)).toBeLessThanOrEqual(NOW.getTime());
     expect(NOW.getTime()).toBeLessThan(Date.parse(to));
   });
-  test('periodRange week = 7 local days ending tomorrow midnight', () => {
+  test('periodRange week = this Monday local midnight to tomorrow midnight (calendar week)', () => {
+    // NOW 2026-11-11은 수요일: 월요일 11-09부터
     const { from, to } = periodRange('week', null, NOW);
     expect(to).toBe(localIso(2026, 11, 12));
-    expect(from).toBe(localIso(2026, 11, 5));
-    expect(Date.parse(to) - Date.parse(from)).toBe(7 * DAY);
+    expect(from).toBe(localIso(2026, 11, 9));
+    // 월요일이면 그날 하루, 일요일이면 그 주 월요일부터 7일
+    expect(periodRange('week', null, new Date(2026, 10, 9, 8, 0)).from).toBe(localIso(2026, 11, 9));
+    const sun = periodRange('week', null, new Date(2026, 10, 15, 23, 0));
+    expect(sun.from).toBe(localIso(2026, 11, 9));
+    expect(sun.to).toBe(localIso(2026, 11, 16));
   });
   test('periodRange custom is inclusive of the end date', () => {
     const { from, to } = periodRange('custom', { from: '2026-11-01', to: '2026-11-03' }, NOW);

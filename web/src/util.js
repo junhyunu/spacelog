@@ -76,7 +76,7 @@ function parseDay(s) {
 /**
  * 기간을 서버에 보낼 ISO 범위로 바꾼다. from은 포함, to는 미포함.
  * - today: 오늘 현지 자정 ~ 내일 자정
- * - week: 오늘 포함 최근 7일
+ * - week: 이번 주 월요일 자정 ~ 내일 자정(달력 주. 월요일이면 그날 하루). 관제탑(rag/answer.py _week_info)과 같은 범위
  * - custom: { from: 'YYYY-MM-DD', to: 'YYYY-MM-DD' } 끝 날짜 포함. 날짜가 없거나 틀리면 오늘.
  * - all: 빈 범위(서버는 조건 없이 모든 별을 준다)
  */
@@ -85,7 +85,7 @@ export function periodRange(period, custom, now = new Date()) {
   let start = midnight(now);
   let end = midnight(now, 1);
   if (period === 'week') {
-    start = midnight(now, -6);
+    start = midnight(now, -((now.getDay() + 6) % 7)); // getDay: 일 0 · 월 1 … 토 6 → 월요일부터 지난 날수
   } else if (period === 'custom') {
     let a = parseDay(custom?.from);
     let b = parseDay(custom?.to);

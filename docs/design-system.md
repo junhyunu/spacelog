@@ -568,7 +568,7 @@
 | 6. 조작 UI | 200ms, ease-out | 왼쪽 패널 · 기간 바 · 기록하기가 나타난다 | `DESIGN.md:1281 · web/src/ui/transition.js:114-121` |
 | 돌아가기(우주 → 홈) | 구멍 닫힘 400ms → 홈 페이드 250ms | 홈은 보던 그대로다 | `DESIGN.md:1290 · web/src/ui/transition.js:415 · web/src/ui/transition.js:428` |
 
-1. 전환은 매번 전체 길이로 한다. 짧게 넘기려면 클릭 · Esc(건너뛰기). `DESIGN.md:1580 · DESIGN.md:1284`
+1. 전환은 매번 전체 길이로 한다. 짧게 넘기려면 클릭 · Esc(건너뛰기). `DESIGN.md:1581 · DESIGN.md:1284`
 2. 1 ~ 3단계 중 클릭이나 Esc면 남은 흡입을 생략하고 닫힘을 120ms로 줄인다. `DESIGN.md:1284 · web/src/ui/transition.js:300`
 3. 모션 줄이기 설정이면 블랙홀 · 흡입 없이 200ms 잉크 페이드 → 200ms 페이드 아웃이다. `DESIGN.md:1286 · web/src/ui/transition.js:255-259`
 4. 빨려 들어가는 요소에는 data-suck 을 붙인다. 홈에 새 덩어리를 넣으면 이것도 붙인다. `DESIGN.md:1283`
@@ -626,7 +626,7 @@
 | 패널 | 도착하고 0.2초 뒤 열린다 | `DESIGN.md:1306` |
 | 멈춤 | 자동 비행 중 이동 키를 누르면 멈춘다 | `DESIGN.md:1335` |
 
-1. 자동 비행은 거리와 상관없이 1.2초로 한다. `DESIGN.md:1580 · web/src/three/controls.js:408`
+1. 자동 비행은 거리와 상관없이 1.2초로 한다. `DESIGN.md:1581 · web/src/three/controls.js:408`
 
 근거: `DESIGN.md:1306` · `web/src/three/controls.js:406-410`
 
@@ -1255,7 +1255,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 쓰는 말: “관제탑”, “관제탑 열기”, “관제탑에 물어보세요”
 
-근거: `DESIGN.md:1603` · `web/index.html:191` · `web/index.html:334-337`
+근거: `DESIGN.md:1604` · `web/index.html:191` · `web/index.html:334-337`
 
 ### 말투 · 말투 · 버튼 · 토스트
 
@@ -1347,7 +1347,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 쓰는 말: “1,240개 · 18,200 / 20,000”, “1.2MB”, “미확인”, “전체 · 오늘 · 이번 주 · 직접 지정”, “전체 별 · 오늘 별 · 이번 주 별 · 이 기간 별”
 
-1. 홈 목록의 종류 표기는 "글 · 파일 1개"처럼 쓴다(글자 수 · 크기는 더 보이지 않는다). `DESIGN.md:1580`
+1. 홈 목록의 종류 표기는 "글 · 파일 1개"처럼 쓴다(글자 수 · 크기는 더 보이지 않는다). `DESIGN.md:1581`
 
 근거: `DESIGN.md:1543-1545` · `web/src/util.js:101` · `web/src/ui/homeList.js:40`
 

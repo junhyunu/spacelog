@@ -27,6 +27,7 @@ export const CHANGES = [
   ['2026-12-02', '질문 카드를 주제별 규칙("~한다")으로 바꾸고 확정 표시를 뺌. 정하지 않은 것만 확인 필요 · 미정으로 표시. 확인 필요 후보 13건을 지금 동작대로 정함(docs/decisions.md). 관제탑 찾기 기준 점수 0.25 · 글 자르기 800자와 예전 긴 메모 처리를 규칙에 더함. 화면 동작 9장은 디자인 시스템 · DESIGN.md로 옮김. 근거를 파일@글자로 바꿔 줄이 밀려도 맞게 함.'],
   ['2026-12-03', '문서 양식을 docs/example 의 서비스 정책 문서 그대로 바꿈(목차 · 표지 · 주제 판 · 카드 · 번호 규칙 · 근거 스위치 · 라이트/다크 · 모아 보기). 규칙 74개를 카드 29장으로 묶고 문장을 "~입니다"로 바꿈. 확정 수는 세지 않고 확인 필요 · 미정만 셈.'],
   ['2026-12-07', '별에 담는 것에 "자주 찾음 안내" 규칙을 더함: 우주에서 ☆를 켜면 토스트로 알리고, 홈 스위치를 켜거나 3번 보면 멈춤(DESIGN.md v0.10.3).'],
+  ['2026-12-07', '화면 · 기기의 기간 규칙에 "이번 주 = 월요일 ~ 오늘(달력 주)"을 적음. 기간 바(최근 7일)를 관제탑과 같은 달력 주로 맞춤(DESIGN.md v0.10.4).'],
 ];
 
 // 핵심 숫자: [값, 뜻, 규칙 id]. 값은 그 규칙의 문장에 있어야 한다(만들 때 확인).
@@ -325,7 +326,7 @@ export const TOPICS = [
         title: '화면 기준 · 처음 기간',
         rules: [
           { id: 'device-narrow', text: '760px 이하를 좁은 화면으로 보고 배치를 바꿉니다.', src: ['web/src/ui/hudLogic.js@* 왼쪽 패널의 처음 상태(스펙 6-+7', 'web/src/ui/topbarLogic.js@* 막대가 위로 숨는지(tucked)+9', 'web/src/three/scene.js@const narrow = typeof matchMed'] },
-          { id: 'device-period', text: '처음 열면 전체 기간입니다. 홈과 우주가 같은 기간을 쓰고, 기간 바에서 전체 · 오늘 · 이번 주 · 직접 지정으로 바꿉니다.', src: ['web/src/store.js@period: +1', 'web/index.html@<div class="seg" id="hSeg" rol', 'web/index.html@<div class="seg" role="group" ', 'web/src/ui/homeList.js@const everyPeriod = store.stat'] },
+          { id: 'device-period', text: '처음 열면 전체 기간입니다. 홈과 우주가 같은 기간을 쓰고, 기간 바에서 전체 · 오늘 · 이번 주 · 직접 지정으로 바꿉니다. 이번 주는 이번 주 월요일 0시부터 오늘까지(달력 주)이고, 관제탑도 같은 범위로 셉니다.', src: ['web/src/store.js@period: +1', 'web/src/util.js@ * - week: 이번 주 월요일 자정', 'rag/answer.py@week_start = today - timedelta(days=today.weekday())', 'web/index.html@<div class="seg" id="hSeg" rol', 'web/index.html@<div class="seg" role="group" ', 'web/src/ui/homeList.js@const everyPeriod = store.stat'] },
         ],
       },
       {

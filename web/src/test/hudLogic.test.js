@@ -55,9 +55,13 @@ describe('isOutsidePeriod (guest star decision)', () => {
     expect(isOutsidePeriod(at(2026, 11, 3), today)).toBe(true);
     expect(isOutsidePeriod(at(2026, 11, 3), week)).toBe(true);
   });
-  test('a star from 6 days ago is inside this week but outside today', () => {
-    expect(isOutsidePeriod(at(2026, 11, 5), week)).toBe(false);
-    expect(isOutsidePeriod(at(2026, 11, 5), today)).toBe(true);
+  test('a star from this Monday is inside this week but outside today (calendar week)', () => {
+    // now 2026-11-11은 수요일: 이번 주는 월요일 11-09부터
+    expect(isOutsidePeriod(at(2026, 11, 9), week)).toBe(false);
+    expect(isOutsidePeriod(at(2026, 11, 9), today)).toBe(true);
+  });
+  test('a star from last Sunday is outside this week', () => {
+    expect(isOutsidePeriod(at(2026, 11, 8, 23), week)).toBe(true);
   });
   test('from is inclusive, to is exclusive', () => {
     expect(isOutsidePeriod({ created_at: today.from }, today)).toBe(false);

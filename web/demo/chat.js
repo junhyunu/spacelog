@@ -112,12 +112,13 @@ function todayAnswer(v) {
 }
 
 function weekAnswer(v) {
-  const from = v.dayMs(v.today) - 6 * 86_400_000;
+  // 이번 주 = 월요일 ~ 오늘(달력 주, 화면 기간 바 · 진짜 관제탑과 같다)
+  const from = v.dayMs(v.today) - ((new Date(v.dayMs(v.today)).getUTCDay() + 6) % 7) * 86_400_000;
   const list = v.stars.filter((s) => {
     const d = v.dayMs(v.dayOf(s.created_at));
     return d >= from && d <= v.dayMs(v.today);
   }).sort(v.newest);
-  if (!list.length) return answer('이번 주(오늘까지 7일)에 띄운 별은 아직 없어요.', [], true);
+  if (!list.length) return answer('이번 주(월요일부터 오늘까지)에 띄운 별은 아직 없어요.', [], true);
   const groups = planetCounts(v, list).map(({ planet, n }) => {
     const titles = list.filter((s) => s.planet_id === planet.id).slice(0, 3).map((s) => s.title);
     return `- ${planet.name} ${n}개: ${titles.join(', ')}${n > 3 ? ' 등' : ''}`;
@@ -125,7 +126,7 @@ function weekAnswer(v) {
   const favs = list.filter((s) => s.fav);
   const favLine = favs.length ? `\n자주 찾음으로 표시한 별은 ${favs.map((s) => s.title).join(', ')}이에요.` : '';
   const picked = [...favs, ...list.filter((s) => !s.fav)].slice(0, LIST_MAX);
-  return answer(`이번 주(오늘까지 7일)에는 별을 ${list.length}개 띄우셨어요. 행성별로 보면 이래요.\n${groups.join('\n')}${favLine}`, picked.map((s) => v.src(s)));
+  return answer(`이번 주(월요일부터 오늘까지)에는 별을 ${list.length}개 띄우셨어요. 행성별로 보면 이래요.\n${groups.join('\n')}${favLine}`, picked.map((s) => v.src(s)));
 }
 
 function linkLines(v, list) {
