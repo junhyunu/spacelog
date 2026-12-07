@@ -26,6 +26,7 @@ export const CHANGES = [
   ['2026-12-01', '미정 5장(N1 · N2 · N3 · N5 · N6)을 정한 대로 확정으로 바꾸고, 근거 줄을 지금 코드에 다시 맞춤(DESIGN.md v0.9.4).'],
   ['2026-12-02', '질문 카드를 주제별 규칙("~한다")으로 바꾸고 확정 표시를 뺌. 정하지 않은 것만 확인 필요 · 미정으로 표시. 확인 필요 후보 13건을 지금 동작대로 정함(docs/decisions.md). 관제탑 찾기 기준 점수 0.25 · 글 자르기 800자와 예전 긴 메모 처리를 규칙에 더함. 화면 동작 9장은 디자인 시스템 · DESIGN.md로 옮김. 근거를 파일@글자로 바꿔 줄이 밀려도 맞게 함.'],
   ['2026-12-03', '문서 양식을 docs/example 의 서비스 정책 문서 그대로 바꿈(목차 · 표지 · 주제 판 · 카드 · 번호 규칙 · 근거 스위치 · 라이트/다크 · 모아 보기). 규칙 74개를 카드 29장으로 묶고 문장을 "~입니다"로 바꿈. 확정 수는 세지 않고 확인 필요 · 미정만 셈.'],
+  ['2026-12-07', '별에 담는 것에 "자주 찾음 안내" 규칙을 더함: 우주에서 ☆를 켜면 토스트로 알리고, 홈 스위치를 켜거나 3번 보면 멈춤(DESIGN.md v0.10.3).'],
 ];
 
 // 핵심 숫자: [값, 뜻, 규칙 id]. 값은 그 규칙의 문장에 있어야 한다(만들 때 확인).
@@ -72,6 +73,7 @@ export const TOPICS = [
           { id: 'star-content', text: '메모(글) · 파일 · 링크를 함께 담아 별 하나로 저장합니다. 별의 종류는 첫 첨부의 종류이고, 첨부가 없으면 글입니다.', src: ['web/src/ui/saveLogic.js@// 글 + 첨부 파일 + 링크를 저장하면 별 하나가 ', 'server/files.js@// POST /api/stars — 글 + 첨부 파일+5', 'server/stars.js@// 별의 type 은 계산한 값이다: 첨부가 없으면 +3'] },
           { id: 'star-memo-save', text: '메모는 저장 버튼 없이, 입력을 멈추고 0.6초 뒤에 저장합니다.', src: ['web/src/ui/detailLogic.js@export const MEMO_DELAY = 600;', 'web/src/ui/detailLogic.js@* 메모 자동 저장기. 별 하나에 하+13'] },
           { id: 'star-fav', text: '별마다 ☆(자주 찾음)를 켜고 끌 수 있고, 홈 목록에서 ☆ 별만 걸러 봅니다.', src: ['server/stars.js@fav: row.fav === 1 || row.fav ', 'server/stars.js@// fav=1: 자주 찾음만. 그 밖의 값은 받지 않+4'] },
+          { id: 'star-fav-tip', text: '우주에서 ☆를 켜면 홈 목록에서 자주 찾음만 모아 볼 수 있다고 토스트로 알립니다. 홈에서 "자주 찾음만"을 한 번 켜거나 3번 보면 더는 알리지 않고, 본 횟수는 이 브라우저에만 남깁니다(서버로 보내지 않습니다).', src: ['web/src/ui/favTip.js@export const FAV_TIP_MAX = 3;', 'web/src/ui/favTip.js@export function markFavFilterUsed', 'web/src/ui/favTip.js@export const FAV_TIP_KEY'] },
         ],
       },
       {

@@ -22,6 +22,8 @@
    근거: `web/src/ui/detailLogic.js:6` · `web/src/ui/detailLogic.js:211-224`
 3. 별마다 ☆(자주 찾음)를 켜고 끌 수 있고, 홈 목록에서 ☆ 별만 걸러 봅니다. <a id="star-fav"></a>  
    근거: `server/stars.js:62` · `server/stars.js:247-251`
+4. 우주에서 ☆를 켜면 홈 목록에서 자주 찾음만 모아 볼 수 있다고 토스트로 알립니다. 홈에서 "자주 찾음만"을 한 번 켜거나 3번 보면 더는 알리지 않고, 본 횟수는 이 브라우저에만 남깁니다(서버로 보내지 않습니다). <a id="star-fav-tip"></a>  
+   근거: `web/src/ui/favTip.js:7` · `web/src/ui/favTip.js:43` · `web/src/ui/favTip.js:6`
 
 <a id="star-limits"></a>
 
@@ -199,7 +201,7 @@
 
 **덧붙임** (배경 · 이유 · 세부)
 
-- 배포하면 누를 때마다 모든 별을 OpenAI로 다시 보내 비용이 듭니다. `DESIGN.md:1603`
+- 배포하면 누를 때마다 모든 별을 OpenAI로 다시 보내 비용이 듭니다. `DESIGN.md:1605`
 
 ## 06 찾기 · 검색
 
@@ -296,7 +298,7 @@
 1. 760px 이하를 좁은 화면으로 보고 배치를 바꿉니다. <a id="device-narrow"></a>  
    근거: `web/src/ui/hudLogic.js:107-114` · `web/src/ui/topbarLogic.js:4-13` · `web/src/three/scene.js:84`
 2. 처음 열면 전체 기간입니다. 홈과 우주가 같은 기간을 쓰고, 기간 바에서 전체 · 오늘 · 이번 주 · 직접 지정으로 바꿉니다. <a id="device-period"></a>  
-   근거: `web/src/store.js:32-33` · `web/index.html:85` · `web/index.html:156` · `web/src/ui/homeList.js:198`
+   근거: `web/src/store.js:32-33` · `web/index.html:85` · `web/index.html:156` · `web/src/ui/homeList.js:199`
 
 <a id="device-load"></a>
 
@@ -412,3 +414,4 @@
 | 2026-12-01 | 미정 5장(N1 · N2 · N3 · N5 · N6)을 정한 대로 확정으로 바꾸고, 근거 줄을 지금 코드에 다시 맞춤(DESIGN.md v0.9.4). |
 | 2026-12-02 | 질문 카드를 주제별 규칙("~한다")으로 바꾸고 확정 표시를 뺌. 정하지 않은 것만 확인 필요 · 미정으로 표시. 확인 필요 후보 13건을 지금 동작대로 정함(docs/decisions.md). 관제탑 찾기 기준 점수 0.25 · 글 자르기 800자와 예전 긴 메모 처리를 규칙에 더함. 화면 동작 9장은 디자인 시스템 · DESIGN.md로 옮김. 근거를 파일@글자로 바꿔 줄이 밀려도 맞게 함. |
 | 2026-12-03 | 문서 양식을 docs/example 의 서비스 정책 문서 그대로 바꿈(목차 · 표지 · 주제 판 · 카드 · 번호 규칙 · 근거 스위치 · 라이트/다크 · 모아 보기). 규칙 74개를 카드 29장으로 묶고 문장을 "~입니다"로 바꿈. 확정 수는 세지 않고 확인 필요 · 미정만 셈. |
+| 2026-12-07 | 별에 담는 것에 "자주 찾음 안내" 규칙을 더함: 우주에서 ☆를 켜면 토스트로 알리고, 홈 스위치를 켜거나 3번 보면 멈춤(DESIGN.md v0.10.3). |

@@ -28,6 +28,7 @@ import { mergePlanet, mergeTargets } from './planetMerge.js';
 import { keepPicked, moveTargets, pickAllHtml, pickAllState, pickBarHtml, pickButtonHtml, planetLocked, thumbKind, toggleAll, togglePickedId } from './planetLogic.js';
 import { openRowMenu } from './rowMenu.js';
 import { deletePickedStars, deleteStar, movePickedStars, moveStar, setPickingUi, toggleFavStar } from './starActions.js';
+import { markFavFilterUsed } from './favTip.js';
 import { createTitleEditor, titleEditHtml } from './titleEdit.js';
 
 const $ = (id) => document.getElementById(id);
@@ -614,6 +615,7 @@ export function initHomeList({ openStar } = {}) {
   });
   $('hFavSw').addEventListener('click', () => {
     S.fav = !S.fav;
+    if (S.fav) markFavFilterUsed(); // 우주의 자주 찾음 안내 토스트를 더 띄우지 않는다
     refilter();
   });
   $('hSeg').addEventListener('click', (e) => {

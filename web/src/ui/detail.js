@@ -34,6 +34,7 @@ import {
 } from './detailLogic.js';
 import { registerEscape } from './escape.js';
 import { clearGuestStar } from './hud.js';
+import { showFavTip } from './favTip.js';
 import { moveCopy, toggleFavStar } from './starActions.js';
 import { createTitleEditor, titleEditHtml } from './titleEdit.js';
 import { toast } from './toast.js';
@@ -537,7 +538,10 @@ function bindPart(ctx, part, el) {
       // 먼저 바뀐 값으로 그리고, 저장하지 못해 되돌렸으면 다시 그린다
       const done = toggleFavStar(ctx.star);
       if (live(ctx)) renderPart(ctx, 'head');
-      done.then(() => live(ctx) && renderPart(ctx, 'head'));
+      done.then((ok) => {
+        if (live(ctx)) renderPart(ctx, 'head');
+        if (ok && !ctx.home && ctx.star.fav) showFavTip(); // 우주 상세만: 홈은 바로 위에 ☆ 스위치가 있다
+      });
     });
     titles.bind(el.querySelector('[data-tedit]'), ctx.star);
     bindTitleToggle(ctx, el.querySelector('.ttl h2'));

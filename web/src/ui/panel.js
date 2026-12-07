@@ -28,6 +28,7 @@ import { detailKey, keepPicked, moveTargets, panelStars, pickAllHtml, pickAllSta
 import { openRowMenu } from './rowMenu.js';
 import { deletePickedStars, deleteStar, movePickedStars, moveStar, toggleFavStar } from './starActions.js';
 import { createTitleEditor, titleEditHtml } from './titleEdit.js';
+import { showFavTip } from './favTip.js';
 import { toast } from './toast.js';
 
 const $ = (id) => document.getElementById(id);
@@ -536,7 +537,8 @@ function onClick(e) {
   const favEl = e.target.closest('[data-fav]');
   if (favEl) {
     const star = store.state.stars.find((s) => same(s.id, favEl.dataset.fav));
-    if (star) toggleFavStar(star); // 'starChanged'로 다시 그린다
+    // 'starChanged'로 다시 그린다. 켜고 저장했으면 홈에서 모아 볼 수 있다고 알린다(favTip.js)
+    if (star) toggleFavStar(star).then((ok) => ok && star.fav && showFavTip());
     return;
   }
   const more = e.target.closest('[data-more-star]');
