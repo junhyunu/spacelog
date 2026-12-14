@@ -83,7 +83,7 @@
 #hTable .scount{margin:0;padding:14px 4px 2px;font-family:var(--f-display);font-weight:400;font-size:19px;line-height:1.2;color:var(--ink)}
 .sqmore{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0;padding:2px 4px 8px;font-size:13px;color:var(--mute)}
 .sqmore button{border:0;background:transparent;padding:6px 2px;min-height:36px;color:var(--ink);font:700 13px var(--f-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.srow{--dtw:84px;display:grid;grid-template-columns:36px minmax(0,1fr) 170px minmax(0,.75fr) var(--dtw);align-items:center;gap:var(--gap-3);padding:10px 4px;border-top:1.5px solid #d6d1f2;min-height:64px;box-sizing:border-box}
+.srow{--dtw:84px;display:grid;grid-template-columns:36px minmax(0,1.3fr) minmax(0,1fr) var(--dtw);align-items:center;gap:var(--gap-3);padding:10px 4px;border-top:1.5px solid #d6d1f2;min-height:64px;box-sizing:border-box}
 .srow.head{min-height:0;padding:12px 4px 10px;border-top:0;font-size:12px;font-weight:700;color:var(--mute)}
 .srow .c-dt{text-align:right;position:relative}
 /* 제목 칸: 종류 그림 + 제목 / 종류. 누르면 그 별을 연다 */
@@ -99,9 +99,6 @@
 .sttl .k-dt{display:none;flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* 메모에서 찾았을 때 제목 아래의 한 줄: 메모 칸이 숨는 폭(900px 이하)에서만 */
 .sttl .snip{display:none;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.spl{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px;font-weight:600}
-.spl .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);flex:none;box-sizing:border-box}
-.spl .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .smemo{min-width:0;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sdate{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* 자주 찾음 ☆: 줄 맨 왼쪽 고정 칸 */
@@ -178,7 +175,7 @@
 
 /* ---------- 폭에 따라 ---------- */
 @media (max-width:900px){
-  .srow{grid-template-columns:36px minmax(0,1fr) 150px var(--dtw)}
+  .srow{grid-template-columns:36px minmax(0,1fr) var(--dtw)}
   .srow > .c-memo{display:none}
   .sttl .snip{display:block}
 }
@@ -250,7 +247,6 @@
   #hDetail header .tpen{grid-area:pen}
   /* [☆][제목 · 종류 ··· 날짜][⋯]: 날짜는 종류 줄 오른쪽 끝, ⋯는 늘 보인다 */
   .srow{grid-template-columns:36px minmax(0,1fr) 36px;gap:var(--gap-2)}
-  .srow > .c-pl{display:none}
   .srow.head > .c-dt{visibility:hidden}
   .srow .c-dt{display:block}
   .srow .c-dt .d{display:none}

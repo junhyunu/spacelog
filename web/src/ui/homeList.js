@@ -160,18 +160,16 @@ function rowHtml(s, planet, q) {
       `<span class="c-fav"><button type="button" class="pickcb" data-a="pick" data-fk="pick:${id}" role="checkbox" aria-checked="${on}" aria-label="${esc(title)}"><span class="cb" aria-hidden="true"></span></button></span>` +
       `<span class="sttl">${thumb(s)}<span class="tx"><span class="n">${markHtml(title, q)}</span>` +
       `<span class="k"><span>${esc(contentLabel(s))}</span><span class="k-dt">${date}</span></span>${snip ? `<span class="snip">메모: ${snip}</span>` : ''}</span></span>` +
-      `<span class="spl c-pl"><span class="dot" style="background:${faceOf(planet)}"></span><span class="t">${esc(planet?.name ?? '')}</span></span>` +
       `<span class="smemo c-memo"${note ? ` title="${esc(note)}"` : ''}>${snip ?? esc(note)}</span>` +
       `<span class="sdate c-dt"><span class="d">${date}</span></span></div>`
     );
   }
   const fav = `<span class="c-fav"><button type="button" class="sfav" data-a="fav" data-fk="fav:${id}" aria-pressed="${Boolean(s.fav)}" aria-label="${esc(`'${title}' 자주 찾음`)}" title="자주 찾음">${ico('star', 18)}</button></span>`;
   if (rowEdit.is(s.id)) {
-    // 이름을 바꾸는 중: 제목 칸이 입력칸 + 저장. 행성 · 메모 · 날짜는 그대로, ⋯은 없다
+    // 이름을 바꾸는 중: 제목 칸이 입력칸 + 저장. 메모 · 날짜는 그대로, ⋯은 없다
     return (
       `<div class="srow editing" data-id="${id}">${fav}` +
       `<div class="sttl">${thumb(s)}${titleEditHtml({ focusAttr: 'data-fk', key: `tin:${s.id}` })}</div>` +
-      `<span class="spl c-pl"><span class="dot" style="background:${faceOf(planet)}"></span><span class="t">${esc(planet?.name ?? '')}</span></span>` +
       `<span class="smemo c-memo">${esc(note)}</span>` +
       `<span class="sdate c-dt"><span class="d">${date}</span></span></div>`
     );
@@ -180,7 +178,6 @@ function rowHtml(s, planet, q) {
     `<div class="srow${S.fav && !s.fav ? ' dim' : ''}" data-id="${id}">${fav}` +
     `<button type="button" class="sttl" data-a="open" data-fk="open:${id}">${thumb(s)}<span class="tx"><span class="n">${markHtml(title, q)}</span>` +
     `<span class="k"><span>${esc(contentLabel(s))}</span><span class="k-dt">${date}</span></span>${snip ? `<span class="snip">메모: ${snip}</span>` : ''}</span></button>` +
-    `<span class="spl c-pl"><span class="dot" style="background:${faceOf(planet)}"></span><span class="t">${esc(planet?.name ?? '')}</span></span>` +
     `<span class="smemo c-memo"${note ? ` title="${esc(note)}"` : ''}>${snip ?? esc(note)}</span>` +
     `<span class="sdate c-dt"><span class="d">${date}</span>` +
     `<button type="button" class="more" data-a="more" data-fk="more:${id}" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(`'${title}' 별 메뉴`)}" title="별 메뉴">${ico('ellipsis', 18)}</button></span></div>`
@@ -232,7 +229,7 @@ function paintTable(planets, stars, list) {
     const favHead = picking
       ? `<span class="c-fav">${pickAllHtml({ state: pickAllState(pickedIds, rows.map((s) => s.id)), focusAttr: 'data-fk' })}</span>`
       : '<span class="c-fav" aria-hidden="true"></span>';
-    html += `<div class="srow head">${favHead}<span>제목 · 종류</span><span class="c-pl">행성</span><span class="c-memo">메모</span><span class="c-dt">넣은 날</span></div>`;
+    html += `<div class="srow head">${favHead}<span>제목 · 종류</span><span class="c-memo">메모</span><span class="c-dt">넣은 날</span></div>`;
     let last = null;
     for (const s of rows) {
       const p = byId.get(String(s.planet_id));

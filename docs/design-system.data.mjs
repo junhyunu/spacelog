@@ -38,6 +38,7 @@ export const CHANGES = [
   ['2026-12-03', '문서 양식을 문서 키트(scripts/doc-kit/)의 화면정의서 양식으로 바꿈: 항목 하나가 기능 판 하나(번호 · 개발 요약 · 미리보기 뷰어 · 블록 · 번호 규칙 · 정해야 할 것), 근거는 근거 스위치로, 라이트/다크. 조율 중을 정책 문서와 같은 "확인 필요"로 부름.'],
   ['2026-12-06', '새 행성 줄 올림을 행성 줄과 같은 --hover로 되돌림(--hover-2 예외 지움). 홈 관제탑 버튼은 넓은 화면에서 내용 바깥 여백(내용 끝에서 12px)에 둠, 토큰 --home-w · --sb 더함(DESIGN.md v0.10.2).'],
   ['2026-12-06', '행성 목록 도구 줄 항목을 "새 행성 · 휴지통 줄"로 바꾸고(새 행성은 맨 위 점선 줄, 휴지통은 목록 맨 끝 줄), 스크롤 막대 항목을 더함(DESIGN.md v0.10.0).'],
+  ['2026-12-14', '홈 별 목록에서 행성 칸을 뺌. 제목 · 종류와 메모 칸을 1.3 : 1로(DESIGN.md v0.10.5).'],
 ];
 
 export const GROUPS = [
@@ -158,22 +159,20 @@ const b_dockRow = (p, { here = false, zero = false, W = '', S = '' } = {}) =>
   `<div class="drow${W}"><button type="button" class="${[here ? 'here' : '', zero ? 'zero' : ''].filter(Boolean).join(' ')}${S}" data-planet="${p.key}"><span class="dot" style="background:${planetFace(p)}"></span><span class="t">${esc(p.name)}</span><span class="n">${b_count(p.key)}</span></button>` +
   `<button type="button" class="more" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(`'${p.name}' 행성 메뉴`)}" title="행성 메뉴">${ico('ellipsis', 18)}</button></div>`;
 const b_dock = (rows, w = 280) => `<div class="dock" style="display:flex;flex-direction:column;gap:7px;width:${w}px">${rows}</div>`;
-// 홈 별 목록 한 줄: web/src/ui/homeList.js:146-184 (제목 · 종류 · 행성 · 메모 첫 줄 · 넣은 날 · ⋯)
+// 홈 별 목록 한 줄: web/src/ui/homeList.js:148-185 (제목 · 종류 · 메모 첫 줄 · 넣은 날 · ⋯)
 const b_homeRow = (s, { W = '' } = {}) => {
-  const p = b_P(s.p);
   const date = esc(listDate(b_ago(s.d), b_NOW));
   const note = firstLine(s.body);
   return (
     `<div class="srow${W}"><span class="c-fav"><button type="button" class="sfav" aria-pressed="${Boolean(s.fav)}" aria-label="${esc(`'${s.title}' 자주 찾음`)}" title="자주 찾음">${ico('star', 18)}</button></span>` +
     `<button type="button" class="sttl"><span class="th" aria-hidden="true">${ico(s.links ? 'link' : 'type', 18)}</span><span class="tx"><span class="n">${esc(s.title)}</span>` +
     `<span class="k"><span>${esc(contentLabel(s))}</span><span class="k-dt">${date}</span></span></span></button>` +
-    `<span class="spl c-pl"><span class="dot" style="background:${planetFace(p)}"></span><span class="t">${esc(p.name)}</span></span>` +
     `<span class="smemo c-memo"${note ? ` title="${esc(note)}"` : ''}>${esc(note)}</span>` +
     `<span class="sdate c-dt"><span class="d">${date}</span><button type="button" class="more" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(`'${s.title}' 별 메뉴`)}" title="별 메뉴">${ico('ellipsis', 18)}</button></span></div>`
   );
 };
 // 홈 목록 카드와 머리줄: homeList.js:233, 묶음 머리: homeList.js:240
-const b_homeHead = '<div class="srow head"><span class="c-fav" aria-hidden="true"></span><span>제목 · 종류</span><span class="c-pl">행성</span><span class="c-memo">메모</span><span class="c-dt">넣은 날</span></div>';
+const b_homeHead = '<div class="srow head"><span class="c-fav" aria-hidden="true"></span><span>제목 · 종류</span><span class="c-memo">메모</span><span class="c-dt">넣은 날</span></div>';
 const b_sgrp = (p, n) => `<div class="sgrp"><span class="dot" style="background:${planetFace(p)}"></span>${esc(p.name)}<span class="n">${n}</span></div>`;
 // ⋯ 메뉴: web/src/ui/rowMenu.js:14-18 · 92-97, 별 메뉴 항목은 panel.js:566-568
 const b_menu = `<div id="rowMenu" class="card" role="menu" aria-label="별 메뉴"><button type="button" role="menuitem" data-k="rename">이름 바꾸기</button><button type="button" role="menuitem" data-k="move">행성 옮기기</button><button type="button" role="menuitem" data-k="del" class="danger">지우기</button></div>`;
@@ -1582,7 +1581,7 @@ export const ITEMS = ordered([
       },
     ],
     spec: [
-      ['칸', '36px · 제목 · 170px · 메모 · 84px', 'web/src/styles/home.css@.srow{--dtw:84px'],
+      ['칸', '36px · 제목 1.3fr · 메모 1fr · 84px', 'web/src/styles/home.css@.srow{--dtw:84px'],
       ['그림 칸', '38px, 10px 모서리', 'web/src/styles/home.css@.sttl .th{'],
       ['제목 / 종류', '{{.sttl .n|font-size}} / {{.sttl .n|font-weight}} · {{.sttl .k|font-size}} / {{.sttl .k|font-weight}} --mute', ['web/src/styles/home.css@.sttl .n{+1']],
       ['묶음 머리', '색 점 16px · 이름 800 15px · 개수 배지, 다음 줄 위 2px 잉크 선', ['web/src/styles/home.css@.sgrp{+3']],
@@ -1592,6 +1591,7 @@ export const ITEMS = ordered([
       { t: '상세의 "우주에서 보기"로 나갔다가 홈으로 돌아오면 상세를 닫고 목록을 보인다.', src: ['DESIGN.md@다만 상세의 "우주에서 보기"로 나갔으면', 'web/src/ui/homeList.js@store.on(\'leavingWorld\''] },
       { t: '올리면 제목에 밑줄, 넣은 날 자리에 ⋯가 나오고 날짜는 숨는다.', src: ['web/src/styles/home.css@@media (hover:hover){.sttl:hov', 'web/src/styles/home.css@.srow:is(:hover,:focus-within) .more,.srow .more[aria-expanded="true"]{+1'] },
       { t: '"자주 찾음만" 보는 중에 ☆를 끈 줄은 바로 빼지 않고 흐리게(45%) 남긴다.', src: 'web/src/styles/home.css@.srow.dim > :not(.c-fav){' },
+      { t: '행성 칸은 두지 않는다. 남는 폭은 제목 · 종류 칸과 메모 칸이 1.3 : 1로 나눈다.', src: ['DESIGN.md@- 행성 칸은 두지 않는다.', 'web/src/styles/home.css@.srow{--dtw:84px'] },
       { t: '900px 이하에서는 메모 칸을 먼저 숨긴다.', src: 'DESIGN.md@- 900px 이하에서는 홈 목록의 메모 칸을 먼저 숨' },
     ],
     src: ['DESIGN.md@| 별 줄(표) | 바깥 카드 하나 안에서 얇은 선(1+3', 'web/src/ui/homeList.js@function rowHtml(s, planet, q) {+38', 'web/src/styles/home.css@#hTable{+56'],

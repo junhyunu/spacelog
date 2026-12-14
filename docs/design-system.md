@@ -165,7 +165,7 @@
 | `--sky` | `#5ec8ff` | 키보드 포커스 링 |
 
 1. 포커스 링은 3px --sky, 2px 띄운다. `DESIGN.md:240 · web/src/styles/app.css:20`
-2. 행성 패널(W-02)과 별 상세의 루트에 --accent(그 행성의 진한 색)를 주고, 그 안의 포커스 링이 이 색을 쓴다. `DESIGN.md:127 · web/src/styles/app.css:280-282 · web/src/styles/home.css:157-160`
+2. 행성 패널(W-02)과 별 상세의 루트에 --accent(그 행성의 진한 색)를 주고, 그 안의 포커스 링이 이 색을 쓴다. `DESIGN.md:127 · web/src/styles/app.css:280-282 · web/src/styles/home.css:154-157`
 3. 라벨에는 --accent 를 쓰지 않는다. 라벨은 앱 전체에서 --violet-text 한 색이다. `DESIGN.md:127`
 
 근거: `web/src/styles/tokens.css:14`
@@ -254,7 +254,7 @@
 |---|---|---|---|---|
 | 큰 제목 | display | clamp(24px, 3.4vw, 34px) | 홈 인사말 | `DESIGN.md:142 · web/src/styles/app.css:128` |
 | 화면 제목 | display | 24px | 행성 패널의 행성 이름 | `DESIGN.md:143 · web/src/styles/app.css:84` |
-| 별 제목 | display | 19px(우주 패널) · 22px(홈 상세), 줄간격 1.25 | 별 상세 머리 | `DESIGN.md:144 · web/src/styles/app.css:195 · web/src/styles/home.css:170` |
+| 별 제목 | display | 19px(우주 패널) · 22px(홈 상세), 줄간격 1.25 | 별 상세 머리 | `DESIGN.md:144 · web/src/styles/app.css:195 · web/src/styles/home.css:167` |
 | 창 제목 | display | 20px | 기록하기 · 행성 꾸미기 · 캐릭터 꾸미기 창 | `DESIGN.md:145 · web/src/styles/planet.css:30` |
 | 확인 창 제목 | body | 17px, 줄간격 1.4 | 확인 창 | `DESIGN.md:146 · web/src/styles/app.css:287` |
 | 목록 제목 | body | 16px / 700 | 홈 별 목록의 제목 | `DESIGN.md:147 · web/src/styles/home.css:96` |
@@ -280,7 +280,7 @@
 
 | 치수 | 값 | 근거 |
 |---|---|---|
-| 홈 위 줄 로고 | 24px (좁은 화면 18px) | `web/src/styles/app.css:125 · web/src/styles/home.css:213` |
+| 홈 위 줄 로고 | 24px (좁은 화면 18px) | `web/src/styles/app.css:125 · web/src/styles/home.css:210` |
 | 우주 펼친 왼쪽 패널 제목 | 26px | `web/src/styles/app.css:307` |
 | 우주 접힌 로고 버튼 | 20px (좁은 화면 18px) | `web/src/styles/app.css:359 · web/src/styles/app.css:404` |
 
@@ -299,7 +299,7 @@
 | 목록 라벨("1주차:") | 700 | `DESIGN.md:153 · web/src/styles/chat.css:165` |
 | 본문 · 간격 | 500, 문단 · 목록 사이 8px | `web/src/styles/chat.css:157-158 · web/src/styles/chat.css:160` |
 
-근거: `DESIGN.md:959-970` · `web/src/styles/chat.css:157-167`
+근거: `DESIGN.md:960-971` · `web/src/styles/chat.css:157-167`
 
 ### 글자 · 날짜와 숫자 `tabular-nums`
 
@@ -560,22 +560,22 @@
 
 | 단계 | 시간 · 움직임 | 무엇이 일어나나 | 근거 |
 |---|---|---|---|
-| 1. 열림 | 0 – 300ms, scale 1 → 2.5, ease-in | 블랙홀이 커지고 고리가 빨라진다 | `DESIGN.md:1276 · web/src/ui/transition.js:266` |
-| 2. 흡입 | 요소마다 520ms, 30ms 간격, cubic-bezier(.55,0,1,.45) | 홈의 카드 · 글자가 가까운 것부터 빨려 들어간다 | `DESIGN.md:1277 · web/src/ui/transition.js:283` |
-| 3. 닫힘 | 300ms, 가속(건너뛰면 120ms) | 버튼 자리에서 잉크색 원이 퍼져 화면을 덮는다 | `DESIGN.md:1278 · web/src/ui/transition.js:300` |
-| 4. 기다림 | 최소 380ms, 준비될 때까지 | 3D를 준비한다 | `DESIGN.md:1279 · web/src/ui/transition.js:213` |
-| 5. 열림 | 650ms, 감속 | 가운데 구멍으로 우주가 열린다 | `DESIGN.md:1280 · web/src/ui/transition.js:343` |
-| 6. 조작 UI | 200ms, ease-out | 왼쪽 패널 · 기간 바 · 기록하기가 나타난다 | `DESIGN.md:1281 · web/src/ui/transition.js:114-121` |
-| 돌아가기(우주 → 홈) | 구멍 닫힘 400ms → 홈 페이드 250ms | 홈은 보던 그대로다 | `DESIGN.md:1290 · web/src/ui/transition.js:415 · web/src/ui/transition.js:428` |
+| 1. 열림 | 0 – 300ms, scale 1 → 2.5, ease-in | 블랙홀이 커지고 고리가 빨라진다 | `DESIGN.md:1277 · web/src/ui/transition.js:266` |
+| 2. 흡입 | 요소마다 520ms, 30ms 간격, cubic-bezier(.55,0,1,.45) | 홈의 카드 · 글자가 가까운 것부터 빨려 들어간다 | `DESIGN.md:1278 · web/src/ui/transition.js:283` |
+| 3. 닫힘 | 300ms, 가속(건너뛰면 120ms) | 버튼 자리에서 잉크색 원이 퍼져 화면을 덮는다 | `DESIGN.md:1279 · web/src/ui/transition.js:300` |
+| 4. 기다림 | 최소 380ms, 준비될 때까지 | 3D를 준비한다 | `DESIGN.md:1280 · web/src/ui/transition.js:213` |
+| 5. 열림 | 650ms, 감속 | 가운데 구멍으로 우주가 열린다 | `DESIGN.md:1281 · web/src/ui/transition.js:343` |
+| 6. 조작 UI | 200ms, ease-out | 왼쪽 패널 · 기간 바 · 기록하기가 나타난다 | `DESIGN.md:1282 · web/src/ui/transition.js:114-121` |
+| 돌아가기(우주 → 홈) | 구멍 닫힘 400ms → 홈 페이드 250ms | 홈은 보던 그대로다 | `DESIGN.md:1291 · web/src/ui/transition.js:415 · web/src/ui/transition.js:428` |
 
-1. 전환은 매번 전체 길이로 한다. 짧게 넘기려면 클릭 · Esc(건너뛰기). `DESIGN.md:1581 · DESIGN.md:1284`
-2. 1 ~ 3단계 중 클릭이나 Esc면 남은 흡입을 생략하고 닫힘을 120ms로 줄인다. `DESIGN.md:1284 · web/src/ui/transition.js:300`
-3. 모션 줄이기 설정이면 블랙홀 · 흡입 없이 200ms 잉크 페이드 → 200ms 페이드 아웃이다. `DESIGN.md:1286 · web/src/ui/transition.js:255-259`
-4. 빨려 들어가는 요소에는 data-suck 을 붙인다. 홈에 새 덩어리를 넣으면 이것도 붙인다. `DESIGN.md:1283`
-5. 별로 들어온 경우(홈 상세의 "우주에서 보기", 챗봇 근거) 5단계가 끝나면 그 별로 자동 비행한다. `DESIGN.md:1285`
-6. 2D는 transform · opacity · clip-path만 움직인다. 열림 구멍은 잉크 막의 radial-gradient로 만든다. `DESIGN.md:1287`
+1. 전환은 매번 전체 길이로 한다. 짧게 넘기려면 클릭 · Esc(건너뛰기). `DESIGN.md:1582 · DESIGN.md:1285`
+2. 1 ~ 3단계 중 클릭이나 Esc면 남은 흡입을 생략하고 닫힘을 120ms로 줄인다. `DESIGN.md:1285 · web/src/ui/transition.js:300`
+3. 모션 줄이기 설정이면 블랙홀 · 흡입 없이 200ms 잉크 페이드 → 200ms 페이드 아웃이다. `DESIGN.md:1287 · web/src/ui/transition.js:255-259`
+4. 빨려 들어가는 요소에는 data-suck 을 붙인다. 홈에 새 덩어리를 넣으면 이것도 붙인다. `DESIGN.md:1284`
+5. 별로 들어온 경우(홈 상세의 "우주에서 보기", 챗봇 근거) 5단계가 끝나면 그 별로 자동 비행한다. `DESIGN.md:1286`
+6. 2D는 transform · opacity · clip-path만 움직인다. 열림 구멍은 잉크 막의 radial-gradient로 만든다. `DESIGN.md:1288`
 
-근거: `DESIGN.md:1272-1290` · `web/src/ui/transition.js:255-343`
+근거: `DESIGN.md:1273-1291` · `web/src/ui/transition.js:255-343`
 
 ### 모션 · 패널 · 창 열림 `@keyframes pop`
 
@@ -585,9 +585,9 @@
 
 | 무엇 | 움직임 | 근거 |
 |---|---|---|
-| 행성 패널 | 0.92배에서 튀어 오름 0.22초, cubic-bezier(.3,1.5,.6,1) | `DESIGN.md:1309 · web/src/styles/app.css:58 · web/src/styles/app.css:81` |
-| 옆 칸 상세 · 긴 답 크게 보기 | 패널 열림과 같다 | `DESIGN.md:1312 · web/src/styles/app.css:72 · web/src/styles/chat.css:247` |
-| 좁은 화면의 꽉 찬 패널 | 아래에서 16px 올라오며 0.18초 | `DESIGN.md:1313 · web/src/styles/app.css:417-418` |
+| 행성 패널 | 0.92배에서 튀어 오름 0.22초, cubic-bezier(.3,1.5,.6,1) | `DESIGN.md:1310 · web/src/styles/app.css:58 · web/src/styles/app.css:81` |
+| 옆 칸 상세 · 긴 답 크게 보기 | 패널 열림과 같다 | `DESIGN.md:1313 · web/src/styles/app.css:72 · web/src/styles/chat.css:247` |
+| 좁은 화면의 꽉 찬 패널 | 아래에서 16px 올라오며 0.18초 | `DESIGN.md:1314 · web/src/styles/app.css:417-418` |
 
 ```
 /* app.css */
@@ -595,7 +595,7 @@
 @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
 ```
 
-근거: `web/src/styles/app.css:58` · `web/src/styles/app.css:81` · `DESIGN.md:1309-1313`
+근거: `web/src/styles/app.css:58` · `web/src/styles/app.css:81` · `DESIGN.md:1310-1314`
 
 ### 모션 · 작은 부품의 움직임
 
@@ -605,15 +605,15 @@
 
 | 움직임 | 시간 | 근거 |
 |---|---|---|
-| 누르는 반응 | 누르는 즉시(0초), 떼면 0.15초 ease-out | `DESIGN.md:1296 · web/src/styles/press.css:17-18` |
-| ⋯ 버튼 나타남 | 투명도 0.1초 | `DESIGN.md:1298 · web/src/styles/rowmenu.css:8` |
-| 떠 있는 메뉴 | 위에서 4px 내려오며 0.12초 | `DESIGN.md:1299 · web/src/styles/rowmenu.css:39-40` |
-| 서랍(좁은 화면) | 왼쪽에서 미끄러져 0.2초 | `DESIGN.md:1300 · web/src/styles/app.css:407-408 · web/src/styles/home.css:193-194` |
-| 스위치 | 손잡이 이동 · 트랙 색 0.12초 | `DESIGN.md:1301 · web/src/styles/home.css:71-72` |
-| 상단 줄 띠 | 붙을 때 투명도 0.15초 | `DESIGN.md:1302 · web/src/styles/home.css:11-12` |
-| 새 항목 | 목록 줄 1.2초 핑크 | `DESIGN.md:1310 · web/src/styles/app.css:95-96` |
+| 누르는 반응 | 누르는 즉시(0초), 떼면 0.15초 ease-out | `DESIGN.md:1297 · web/src/styles/press.css:17-18` |
+| ⋯ 버튼 나타남 | 투명도 0.1초 | `DESIGN.md:1299 · web/src/styles/rowmenu.css:8` |
+| 떠 있는 메뉴 | 위에서 4px 내려오며 0.12초 | `DESIGN.md:1300 · web/src/styles/rowmenu.css:39-40` |
+| 서랍(좁은 화면) | 왼쪽에서 미끄러져 0.2초 | `DESIGN.md:1301 · web/src/styles/app.css:407-408 · web/src/styles/home.css:190-191` |
+| 스위치 | 손잡이 이동 · 트랙 색 0.12초 | `DESIGN.md:1302 · web/src/styles/home.css:71-72` |
+| 상단 줄 띠 | 붙을 때 투명도 0.15초 | `DESIGN.md:1303 · web/src/styles/home.css:11-12` |
+| 새 항목 | 목록 줄 1.2초 핑크 | `DESIGN.md:1311 · web/src/styles/app.css:95-96` |
 
-근거: `DESIGN.md:1292-1313` · `web/src/styles/rowmenu.css:39-40` · `web/src/styles/app.css:95-96`
+근거: `DESIGN.md:1293-1314` · `web/src/styles/rowmenu.css:39-40` · `web/src/styles/app.css:95-96`
 
 ### 모션 · 자동 비행
 
@@ -621,14 +621,14 @@
 
 | 값 | 값 | 근거 |
 |---|---|---|
-| 시간 | 1.2초(거리와 상관없이) | `DESIGN.md:1306 · web/src/three/controls.js:408` |
-| 속도 곡선 | 천천히 출발 → 빨라짐 → 천천히 멈춤(ease-in-out) | `DESIGN.md:1306 · web/src/three/controls.js:409` |
-| 패널 | 도착하고 0.2초 뒤 열린다 | `DESIGN.md:1306` |
-| 멈춤 | 자동 비행 중 이동 키를 누르면 멈춘다 | `DESIGN.md:1335` |
+| 시간 | 1.2초(거리와 상관없이) | `DESIGN.md:1307 · web/src/three/controls.js:408` |
+| 속도 곡선 | 천천히 출발 → 빨라짐 → 천천히 멈춤(ease-in-out) | `DESIGN.md:1307 · web/src/three/controls.js:409` |
+| 패널 | 도착하고 0.2초 뒤 열린다 | `DESIGN.md:1307` |
+| 멈춤 | 자동 비행 중 이동 키를 누르면 멈춘다 | `DESIGN.md:1336` |
 
-1. 자동 비행은 거리와 상관없이 1.2초로 한다. `DESIGN.md:1581 · web/src/three/controls.js:408`
+1. 자동 비행은 거리와 상관없이 1.2초로 한다. `DESIGN.md:1582 · web/src/three/controls.js:408`
 
-근거: `DESIGN.md:1306` · `web/src/three/controls.js:406-410`
+근거: `DESIGN.md:1307` · `web/src/three/controls.js:406-410`
 
 ### 모션 · 잠든 별 화면 전환
 
@@ -638,19 +638,19 @@
 
 | 어디서 | 방향 | 시간 | 근거 |
 |---|---|---|---|
-| 우주 | 들어가기 | 1.8초, 가속 | `DESIGN.md:1350 · web/src/ui/remindTransition.js:116` |
-| 우주 | 나오기 | 1초, 감속 | `DESIGN.md:1351 · web/src/ui/remindTransition.js:148` |
-| 우주 | 받지 못했을 때 | 0.6초 | `DESIGN.md:1352 · web/src/ui/remindTransition.js:127` |
-| 홈 | 들어가기 | 0.32초, 가속 | `DESIGN.md:1361 · web/src/ui/remindTransition.js:186` |
-| 홈 | 나오기 | 0.38초, 감속 | `DESIGN.md:1362 · web/src/ui/remindTransition.js:194` |
-| 홈 | 받지 못했을 때 | 0.3초 | `DESIGN.md:1363 · web/src/ui/remindTransition.js:200` |
-| 둘 다 | 모션 줄이기 설정 | 0.2초 흐려지기만 | `DESIGN.md:1355 · DESIGN.md:1328 · web/src/ui/remindTransition.js:173` |
+| 우주 | 들어가기 | 1.8초, 가속 | `DESIGN.md:1351 · web/src/ui/remindTransition.js:116` |
+| 우주 | 나오기 | 1초, 감속 | `DESIGN.md:1352 · web/src/ui/remindTransition.js:148` |
+| 우주 | 받지 못했을 때 | 0.6초 | `DESIGN.md:1353 · web/src/ui/remindTransition.js:127` |
+| 홈 | 들어가기 | 0.32초, 가속 | `DESIGN.md:1362 · web/src/ui/remindTransition.js:186` |
+| 홈 | 나오기 | 0.38초, 감속 | `DESIGN.md:1363 · web/src/ui/remindTransition.js:194` |
+| 홈 | 받지 못했을 때 | 0.3초 | `DESIGN.md:1364 · web/src/ui/remindTransition.js:200` |
+| 둘 다 | 모션 줄이기 설정 | 0.2초 흐려지기만 | `DESIGN.md:1356 · DESIGN.md:1328 · web/src/ui/remindTransition.js:173` |
 
-1. 홈 쪽은 9-1 블랙홀 전환의 "닫힘"과 같은 방식(clip-path 원)이다. 새 움직임을 만들지 않았다. `DESIGN.md:1365`
-2. 전환 중과 잠든 별 화면이 열린 동안에는 앱의 토스트를 숨긴다. `DESIGN.md:1367`
-3. 받지 못하면 되돌리고 토스트 "잠든 별을 불러오지 못했어요"를 보인다. `DESIGN.md:1352 · DESIGN.md:1363`
+1. 홈 쪽은 9-1 블랙홀 전환의 "닫힘"과 같은 방식(clip-path 원)이다. 새 움직임을 만들지 않았다. `DESIGN.md:1366`
+2. 전환 중과 잠든 별 화면이 열린 동안에는 앱의 토스트를 숨긴다. `DESIGN.md:1368`
+3. 받지 못하면 되돌리고 토스트 "잠든 별을 불러오지 못했어요"를 보인다. `DESIGN.md:1353 · DESIGN.md:1364`
 
-근거: `DESIGN.md:1344-1367` · `web/src/ui/remindTransition.js:116-200`
+근거: `DESIGN.md:1345-1368` · `web/src/ui/remindTransition.js:116-200`
 
 ### 모션 · 모션 줄이기 `prefers-reduced-motion: reduce`
 
@@ -660,13 +660,13 @@
 
 | 무엇 | 설정이 켜지면 | 근거 |
 |---|---|---|
-| 패널 · 옆 칸 상세 · 새 별 줄 · 서랍 | 움직이지 않는다(animation · transition 없음) | `DESIGN.md:1318 · web/src/styles/app.css:453` |
+| 패널 · 옆 칸 상세 · 새 별 줄 · 서랍 | 움직이지 않는다(animation · transition 없음) | `DESIGN.md:1319 · web/src/styles/app.css:453` |
 | 누르는 반응 | 꺼짐 · 줄어듦은 빼고 색만 바뀐다 | `DESIGN.md:267 · web/src/styles/press.css:30-35` |
-| 관제탑 버튼 궤도 · 관제탑 창 | 돌지 않고 튀어 오르지 않는다 | `DESIGN.md:1318 · web/src/styles/chat.css:236-240` |
-| 블랙홀 전환 | 200ms 잉크 페이드 | `DESIGN.md:1286 · web/src/ui/transition.js:255-259` |
-| 잠든 별 전환 | 0.2초 흐려지기만 | `DESIGN.md:1355 · DESIGN.md:1328` |
+| 관제탑 버튼 궤도 · 관제탑 창 | 돌지 않고 튀어 오르지 않는다 | `DESIGN.md:1319 · web/src/styles/chat.css:236-240` |
+| 블랙홀 전환 | 200ms 잉크 페이드 | `DESIGN.md:1287 · web/src/ui/transition.js:255-259` |
+| 잠든 별 전환 | 0.2초 흐려지기만 | `DESIGN.md:1356 · DESIGN.md:1328` |
 
-근거: `DESIGN.md:267` · `DESIGN.md:1318` · `web/src/styles/app.css:453` · `web/src/styles/press.css:30-35` · `web/src/styles/chat.css:236-240`
+근거: `DESIGN.md:267` · `DESIGN.md:1319` · `web/src/styles/app.css:453` · `web/src/styles/press.css:30-35` · `web/src/styles/chat.css:236-240`
 
 ### 쌓임 순서 · 층 순서 `z-index · --z-*`
 
@@ -679,7 +679,7 @@
 | 3D | 1 | --z-stage | 우주 캔버스 | `DESIGN.md:210 · web/src/styles/app.css:115` |
 | 우주 위 UI | 2 | --z-hud | 왼쪽 패널, 기간 바, 행성 패널, 기록하기 | `DESIGN.md:211 · web/src/styles/app.css:116 · web/src/styles/app.css:168 · web/src/styles/app.css:182` |
 | 상태 카드 | 3 | --z-state | 빈 상태 · 오류 카드 | `DESIGN.md:212 · web/src/styles/app.css:183` |
-| 홈 | 20 | --z-home | 홈 전체. 그 안에서 붙은 상단 줄 6, 서랍 뒤 막 8, 서랍 9 | `DESIGN.md:213 · web/src/styles/app.css:120 · web/src/styles/home.css:9 · web/src/styles/home.css:193-195` |
+| 홈 | 20 | --z-home | 홈 전체. 그 안에서 붙은 상단 줄 6, 서랍 뒤 막 8, 서랍 9 | `DESIGN.md:213 · web/src/styles/app.css:120 · web/src/styles/home.css:9 · web/src/styles/home.css:190-192` |
 | 관제탑 버튼 | 21 | --z-chat | 홈 · 우주 오른쪽 아래(우주는 화면 끝, 홈은 넓은 화면에서 내용 바깥 여백) | `DESIGN.md:214 · web/src/styles/chat.css:17` |
 | 관제탑 창 | 22 | --z-chat-panel | 관제탑 창 | `DESIGN.md:215 · web/src/styles/chat.css:58` |
 | 전환 막 | 30 | --z-veil | 블랙홀 전환. 좁은 화면의 꽉 찬 행성 패널도 이 층 | `DESIGN.md:216 · web/src/styles/app.css:159 · web/src/styles/app.css:417` |
@@ -878,16 +878,17 @@ ask({
 
 | 치수 | 값 | 근거 |
 |---|---|---|
-| 칸 | 36px · 제목 · 170px · 메모 · 84px | `web/src/styles/home.css:86` |
+| 칸 | 36px · 제목 1.3fr · 메모 1fr · 84px | `web/src/styles/home.css:86` |
 | 그림 칸 | 38px, 10px 모서리 | `web/src/styles/home.css:93` |
 | 제목 / 종류 | 16px / 700 · 13px / 500 --mute | `web/src/styles/home.css:96-97` |
-| 묶음 머리 | 색 점 16px · 이름 800 15px · 개수 배지, 다음 줄 위 2px 잉크 선 | `web/src/styles/home.css:135-138` |
+| 묶음 머리 | 색 점 16px · 이름 800 15px · 개수 배지, 다음 줄 위 2px 잉크 선 | `web/src/styles/home.css:132-135` |
 
-1. 묶음 머리의 행성 이름 · 개수 배지는 Pretendard 800 이다. `DESIGN.md:414 · web/src/styles/home.css:135-137`
-2. 상세의 "우주에서 보기"로 나갔다가 홈으로 돌아오면 상세를 닫고 목록을 보인다. `DESIGN.md:1290 · web/src/ui/homeList.js:700`
-3. 올리면 제목에 밑줄, 넣은 날 자리에 ⋯가 나오고 날짜는 숨는다. `web/src/styles/home.css:92 · web/src/styles/home.css:123-124`
-4. "자주 찾음만" 보는 중에 ☆를 끈 줄은 바로 빼지 않고 흐리게(45%) 남긴다. `web/src/styles/home.css:114`
-5. 900px 이하에서는 메모 칸을 먼저 숨긴다. `DESIGN.md:317`
+1. 묶음 머리의 행성 이름 · 개수 배지는 Pretendard 800 이다. `DESIGN.md:414 · web/src/styles/home.css:132-134`
+2. 상세의 "우주에서 보기"로 나갔다가 홈으로 돌아오면 상세를 닫고 목록을 보인다. `DESIGN.md:1291 · web/src/ui/homeList.js:697`
+3. 올리면 제목에 밑줄, 넣은 날 자리에 ⋯가 나오고 날짜는 숨는다. `web/src/styles/home.css:92 · web/src/styles/home.css:120-121`
+4. "자주 찾음만" 보는 중에 ☆를 끈 줄은 바로 빼지 않고 흐리게(45%) 남긴다. `web/src/styles/home.css:111`
+5. 행성 칸은 두지 않는다. 남는 폭은 제목 · 종류 칸과 메모 칸이 1.3 : 1로 나눈다. `DESIGN.md:596 · web/src/styles/home.css:86`
+6. 900px 이하에서는 메모 칸을 먼저 숨긴다. `DESIGN.md:317`
 
 근거: `DESIGN.md:413-416` · `web/src/ui/homeList.js:148-186` · `web/src/styles/home.css:82-138`
 
@@ -1003,7 +1004,7 @@ ask({
 2. 휴지통 줄은 목록 맨 끝에서 행성 줄과 함께 스크롤한다. 테두리 없이 위에 --row-line 점선 구분선, 색 점 대신 휴지통 아이콘. 까닭: 휴지통은 드물게 쓰므로 자주 쓰는 새 행성과 같은 무게로 늘 보일 필요가 없다. `DESIGN.md:565 · web/src/styles/app.css:331 · web/src/styles/app.css:333`
 3. 둘 다 잉크 테두리를 쓰지 않는다. 까닭: 행성이 아닌 줄은 행성 줄보다 한 단계 낮아야 목록이 먼저 읽힌다. `DESIGN.md:202`
 4. 새 행성 줄 · 휴지통 줄은 올리면 행성 줄과 같은 --hover(같은 목록 안에서 올림 색을 나누지 않는다). 휴지통이 비면 개수를 숨기고 흐리게 한다. `web/src/styles/app.css:323 · web/src/styles/app.css:337 · web/src/styles/app.css:335-336`
-5. 스크롤 칸에 막대가 생기면 새 행성 줄이 그 폭만큼 좁아져 행성 줄과 끝을 맞춘다. `web/src/ui/hud.js:284-287 · web/src/ui/homeList.js:593`
+5. 스크롤 칸에 막대가 생기면 새 행성 줄이 그 폭만큼 좁아져 행성 줄과 끝을 맞춘다. `web/src/ui/hud.js:284-287 · web/src/ui/homeList.js:590`
 
 근거: `web/index.html:56-64` · `web/src/styles/app.css:318-338`
 
@@ -1024,7 +1025,7 @@ ask({
 2. 누를 수 있는 토스트는 되돌리기 토스트뿐이다. 누르면 닫히며 되돌린다. `DESIGN.md:455 · web/src/styles/app.css:108-109`
 3. 알림 모양은 노랑 카드 하나다. 잠든 별 화면의 알림도 같은 모양 · 같은 자리. 까닭: 같은 "되돌리기"가 화면마다 다른 모양이면 다른 기능처럼 보인다. `DESIGN.md:460 · web/src/styles/remind.css:57`
 4. 위쪽이 아니라 아래에 둔다. 까닭: 홈 위쪽에는 노랑 · 보라 버튼이 모여 있어 노랑 카드가 그 사이에 묻힌다. `DESIGN.md:463`
-5. 끝난 일을 과거형으로 쓴다. `DESIGN.md:1527 · web/src/ui/toast.js:1`
+5. 끝난 일을 과거형으로 쓴다. `DESIGN.md:1528 · web/src/ui/toast.js:1`
 
 근거: `DESIGN.md:452-461` · `web/index.html:342` · `web/src/ui/toast.js:1-40` · `web/src/styles/app.css:104-117`
 
@@ -1048,9 +1049,9 @@ ask({
 
 | 치수 | 값 | 근거 |
 |---|---|---|
-| 제목 | display 18px | `web/src/styles/home.css:141` |
-| 설명 | 14px --mute, 줄 높이 1.6 | `web/src/styles/home.css:142` |
-| 여백 | 40px 16px, 가운데 정렬 | `web/src/styles/home.css:140` |
+| 제목 | display 18px | `web/src/styles/home.css:138` |
+| 설명 | 14px --mute, 줄 높이 1.6 | `web/src/styles/home.css:139` |
+| 여백 | 40px 16px, 가운데 정렬 | `web/src/styles/home.css:137` |
 
 **까닭마다 문구**
 
@@ -1059,13 +1060,13 @@ ask({
 | 찾은 것이 다른 행성 · 기간에 있음 | ‘낱말’에 맞는 별이 없어요 | 전체에서 찾기 | `web/src/ui/homeList.js:191` |
 | 찾은 것이 없음 | ‘낱말’에 맞는 별이 없어요 | 검색어 지우기 | `web/src/ui/homeList.js:192` |
 | 자주 찾음만 보는데 없음 | 자주 찾음으로 표시한 별이 없어요 | 자주 찾음만 끄기 | `web/src/ui/homeList.js:193` |
-| 별이 하나도 없음 | 아직 별이 없어요 | 기록하기 | `web/src/ui/homeList.js:197` |
-| 이 행성에 별이 없음(전체 기간) | 이 행성에는 아직 별이 없어요 | 전체 보기로 | `web/src/ui/homeList.js:202` |
-| 이 기간에 별이 없음 | 이 기간에는 별이 없어요 | 전체 기간 · 전체 보기로 | `web/src/ui/homeList.js:203` |
+| 별이 하나도 없음 | 아직 별이 없어요 | 기록하기 | `web/src/ui/homeList.js:194` |
+| 이 행성에 별이 없음(전체 기간) | 이 행성에는 아직 별이 없어요 | 전체 보기로 | `web/src/ui/homeList.js:199` |
+| 이 기간에 별이 없음 | 이 기간에는 별이 없어요 | 전체 기간 · 전체 보기로 | `web/src/ui/homeList.js:200` |
 
-1. 사실 한 줄 + 할 수 있는 일 한 줄로 쓴다. `DESIGN.md:1534`
+1. 사실 한 줄 + 할 수 있는 일 한 줄로 쓴다. `DESIGN.md:1535`
 
-근거: `DESIGN.md:457` · `web/src/ui/homeList.js:190-204` · `web/src/styles/home.css:139-142`
+근거: `DESIGN.md:457` · `web/src/ui/homeList.js:187-201` · `web/src/styles/home.css:136-139`
 
 ### 아이콘 · 아이콘 `ico()`
 
@@ -1117,8 +1118,8 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 | 폭 기준 | 값 | 근거 |
 |---|---|---|
-| 좁은 화면 | 760px 이하 | `DESIGN.md:302 · web/src/styles/app.css:385 · web/src/styles/home.css:185 · web/src/styles/chat.css:213` |
-| 홈 목록 메모 칸 | 900px 이하에서 먼저 숨긴다 | `DESIGN.md:317 · web/src/styles/home.css:180-184` |
+| 좁은 화면 | 760px 이하 | `DESIGN.md:302 · web/src/styles/app.css:385 · web/src/styles/home.css:182 · web/src/styles/chat.css:213` |
+| 홈 목록 메모 칸 | 900px 이하에서 먼저 숨긴다 | `DESIGN.md:317 · web/src/styles/home.css:177-181` |
 | 행성 패널 · 관제탑 창 | 1100px 이상은 나란히, 그 아래는 관제탑 창이 열린 동안 행성 패널을 숨긴다 | `web/src/styles/app.css:59-66` |
 | 가장자리 여백 | 모든 너비에서 최소 14px(창은 위 표대로) | `DESIGN.md:318` |
 
@@ -1144,15 +1145,15 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 | 치수 | 값 | 근거 |
 |---|---|---|
-| 폭 | min(300px, 100vw − 48px) | `web/src/styles/home.css:193 · web/src/styles/app.css:407` |
-| 열림 | 왼쪽에서 미끄러져 0.2초 | `DESIGN.md:1300 · web/src/styles/home.css:194 · web/src/styles/app.css:408` |
-| 뒤 막 | rgba(10,6,30,.6) | `web/src/styles/home.css:195` |
+| 폭 | min(300px, 100vw − 48px) | `web/src/styles/home.css:190 · web/src/styles/app.css:407` |
+| 열림 | 왼쪽에서 미끄러져 0.2초 | `DESIGN.md:1301 · web/src/styles/home.css:191 · web/src/styles/app.css:408` |
+| 뒤 막 | rgba(10,6,30,.6) | `web/src/styles/home.css:192` |
 
-1. 로고 옆 펼치기 아이콘으로 연다. 접기 아이콘 · 바깥 · Esc · 항목 고르기로 닫는다. `DESIGN.md:308 · web/src/styles/home.css:188-189`
+1. 로고 옆 펼치기 아이콘으로 연다. 접기 아이콘 · 바깥 · Esc · 항목 고르기로 닫는다. `DESIGN.md:308 · web/src/styles/home.css:185-186`
 2. 열린 동안 뒤쪽은 누를 수 없다(inert). `DESIGN.md:308`
 3. 서랍 안의 행성 ⋯ 메뉴로 창(꾸미기 · 합치기 · 지우기)이 떠도 서랍을 닫지 않는다. 창을 닫으면 초점이 그 줄의 ⋯로 돌아온다. `DESIGN.md:314`
 
-근거: `DESIGN.md:308` · `web/src/styles/home.css:188-195` · `web/src/styles/app.css:405-408`
+근거: `DESIGN.md:308` · `web/src/styles/home.css:185-192` · `web/src/styles/app.css:405-408`
 
 ### 바뀌는 부품 · 접히는 기간 바 `#hPeriodBtn · #wPeriodBtn`
 
@@ -1161,11 +1162,11 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 ![홈에서 시계를 눌러 펼친 기간 바(좁은 화면)](design/home-narrow-period.png)
 
 1. 전체 · 오늘 · 이번 주를 고르면 접히고, 직접 지정은 날짜를 고르게 남는다. `DESIGN.md:309`
-2. 홈: 펼치지 않았으면 기간 바를 숨긴다. `web/src/styles/home.css:209`
+2. 홈: 펼치지 않았으면 기간 바를 숨긴다. `web/src/styles/home.css:206`
 3. 홈: 기간이 "전체"가 아니면 시계 오른쪽 위에 분홍 점(10px, 투명도 0.7). `DESIGN.md:309 · web/src/styles/home.css:46-48`
 4. 우주: 🕐 옆에 지금 기간 글자를 붙여 접어도 기간이 보이게 하고, 펼치면 아이콘 줄 아래에 화면 폭 가득 연다. `web/src/styles/app.css:503-508`
 
-근거: `DESIGN.md:309` · `web/src/styles/home.css:46-48` · `web/src/styles/home.css:209` · `web/src/styles/app.css:503-508`
+근거: `DESIGN.md:309` · `web/src/styles/home.css:46-48` · `web/src/styles/home.css:206` · `web/src/styles/app.css:503-508`
 
 ### 바뀌는 부품 · 꽉 찬 패널 · 아이콘만 남는 버튼
 
@@ -1178,13 +1179,13 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 | 행성 패널 | 화면 전체, 모서리 · 테두리 · 그림자 없음, 안쪽에 안전 영역 | `web/src/styles/app.css:414-417` |
 | 패널이 열린 동안 | 위 줄 · 기간 바 · 아래 버튼(기록하기 · 관제탑) · 띠 배너를 숨긴다 | `web/src/styles/app.css:419` |
 | 닫기 | 머리 왼쪽의 ← 우주로 | `DESIGN.md:313 · web/src/styles/app.css:416` |
-| 홈 위 줄 버튼 | 모두 44px 높이, 우주로 들어가기는 아이콘만(글자는 화면에서만 숨김) | `web/src/styles/home.css:210-222` |
+| 홈 위 줄 버튼 | 모두 44px 높이, 우주로 들어가기는 아이콘만(글자는 화면에서만 숨김) | `web/src/styles/home.css:207-219` |
 
-1. 거르기 줄의 행성 버튼은 "전체 보기"를 "전체"로 줄인다(360px 폰에서 잘리기 때문). `DESIGN.md:659 · web/src/ui/homeList.js:271`
-2. 자리가 모자란 버튼은 아이콘만 남기고 이름은 aria-label이나 화면에서만 숨긴 글자로 둔다. `DESIGN.md:311 · web/src/styles/home.css:219-220`
+1. 거르기 줄의 행성 버튼은 "전체 보기"를 "전체"로 줄인다(360px 폰에서 잘리기 때문). `DESIGN.md:660 · web/src/ui/homeList.js:268`
+2. 자리가 모자란 버튼은 아이콘만 남기고 이름은 aria-label이나 화면에서만 숨긴 글자로 둔다. `DESIGN.md:311 · web/src/styles/home.css:216-217`
 3. 패널이 열린 동안 위 줄 · 아래 버튼은 visibility:hidden 으로 숨긴다. 까닭: 가려진 채 초점을 받지 않게 한다. `web/src/styles/app.css:415 · web/src/styles/app.css:419`
 
-근거: `DESIGN.md:311-313` · `web/src/styles/app.css:414-419` · `web/src/styles/home.css:210-222`
+근거: `DESIGN.md:311-313` · `web/src/styles/app.css:414-419` · `web/src/styles/home.css:207-219`
 
 ### 터치 · 터치 기기 가르기 · 길게 누르기 `(hover:none)`
 
@@ -1213,14 +1214,14 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 | 손짓 | 동작 | 근거 |
 |---|---|---|
-| 한 손가락 끌기 | 시점 회전 | `DESIGN.md:1327` |
-| 두 손가락 집기 | 거리(휠과 같다). 집는 동안은 시점 회전 · 누르기를 받지 않는다 | `DESIGN.md:1328` |
-| 빈 곳 누르기 | 그 지점으로 1.2초 동안 날아간다(착륙 · 토스트 없음). 조망 거리 밖으로는 나가지 않는다 | `DESIGN.md:1329 · web/src/three/controls.js:195-197` |
-| ⛶ 우주 전체 보기(좁은 화면) | 카메라를 조망 자리로. 캐릭터는 그 자리 | `DESIGN.md:1330 · web/src/three/controls.js:181-183` |
+| 한 손가락 끌기 | 시점 회전 | `DESIGN.md:1328` |
+| 두 손가락 집기 | 거리(휠과 같다). 집는 동안은 시점 회전 · 누르기를 받지 않는다 | `DESIGN.md:1329` |
+| 빈 곳 누르기 | 그 지점으로 1.2초 동안 날아간다(착륙 · 토스트 없음). 조망 거리 밖으로는 나가지 않는다 | `DESIGN.md:1330 · web/src/three/controls.js:195-197` |
+| ⛶ 우주 전체 보기(좁은 화면) | 카메라를 조망 자리로. 캐릭터는 그 자리 | `DESIGN.md:1331 · web/src/three/controls.js:181-183` |
 
 1. 터치 화면의 우주 안내 문구: "행성이나 빈 곳을 누르면 날아가요 · 끌어서 둘러보기 · 두 손가락으로 확대 · 축소". `web/index.html:136`
 
-근거: `DESIGN.md:1326-1330` · `web/src/three/controls.js:181-211`
+근거: `DESIGN.md:1327-1331` · `web/src/three/controls.js:181-211`
 
 ### 터치 · 노치 · 홈 표시줄 `env(safe-area-inset-*)`
 
@@ -1247,7 +1248,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 쓰지 않는 말: “본문 · 내용”, “리마인드 · 재발견 · 안 읽은 별”, “복원 · 복구”
 
-근거: `DESIGN.md:1521-1524`
+근거: `DESIGN.md:1522-1525`
 
 ### 말 · 관제탑
 
@@ -1255,7 +1256,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 쓰는 말: “관제탑”, “관제탑 열기”, “관제탑에 물어보세요”
 
-근거: `DESIGN.md:1604` · `web/index.html:191` · `web/index.html:334-337`
+근거: `DESIGN.md:1605` · `web/index.html:191` · `web/index.html:334-337`
 
 ### 말투 · 말투 · 버튼 · 토스트
 
@@ -1265,13 +1266,13 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 쓰지 않는 말: “확인”
 
-1. 말투는 차분하고 단정한 해요체다. 느낌표와 과장된 표현은 쓰지 않는다. 사과하지 않는다. `DESIGN.md:1525`
-2. 버튼은 누르면 일어나는 일을 쓴다. "확인"이라고 쓰지 않는다. `DESIGN.md:1526 · DESIGN.md:403`
-3. 토스트는 끝난 일을 과거형으로 쓴다. `DESIGN.md:1527`
+1. 말투는 차분하고 단정한 해요체다. 느낌표와 과장된 표현은 쓰지 않는다. 사과하지 않는다. `DESIGN.md:1526`
+2. 버튼은 누르면 일어나는 일을 쓴다. "확인"이라고 쓰지 않는다. `DESIGN.md:1527 · DESIGN.md:403`
+3. 토스트는 끝난 일을 과거형으로 쓴다. `DESIGN.md:1528`
 
-맞음 · 틀림: 버튼에 "확인"이라고 쓰지 않는다. 맞음: 확정 버튼 = 그 일의 이름(trashLogic.js:74) / 틀림: 확정 버튼 = "확인" `DESIGN.md:1526`
+맞음 · 틀림: 버튼에 "확인"이라고 쓰지 않는다. 맞음: 확정 버튼 = 그 일의 이름(trashLogic.js:74) / 틀림: 확정 버튼 = "확인" `DESIGN.md:1527`
 
-근거: `DESIGN.md:1525-1527` · `web/src/ui/toast.js:1` · `web/src/ui/toast.js:19-20`
+근거: `DESIGN.md:1526-1528` · `web/src/ui/toast.js:1` · `web/src/ui/toast.js:19-20`
 
 ### 말투 · 지우기 · 되돌릴 수 없음
 
@@ -1285,7 +1286,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 2. 여러 개를 한꺼번에 옮길 때는 한 번 묻고, 확정은 노랑 "N개 옮기기"다. `DESIGN.md:334`
 3. 핑크 확정(영구 삭제 · 휴지통 비우기 · 행성 지우기)은 처음 초점이 취소다. `DESIGN.md:335 · DESIGN.md:399`
 
-근거: `DESIGN.md:333-335` · `DESIGN.md:1522`
+근거: `DESIGN.md:333-335` · `DESIGN.md:1523`
 
 ### 말투 · 확인 창 제목 · 이름 넣기
 
@@ -1293,10 +1294,10 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 쓰는 말: “'OO'을(를) 영구 삭제할까요?”, “행성 'OO'을(를) 지울까요?”
 
-1. 이름을 문장에 넣을 때는 작은따옴표로 감싸고 조사는 "을(를)", "(으)로"처럼 둘 다 쓴다. `DESIGN.md:1535`
+1. 이름을 문장에 넣을 때는 작은따옴표로 감싸고 조사는 "을(를)", "(으)로"처럼 둘 다 쓴다. `DESIGN.md:1536`
 2. 설명에는 함께 사라지는 것과 되돌릴 수 있는지를 적는다. `DESIGN.md:402`
 
-근거: `DESIGN.md:401-403` · `DESIGN.md:1529` · `DESIGN.md:1535` · `web/src/ui/trashLogic.js:56-62`
+근거: `DESIGN.md:401-403` · `DESIGN.md:1530` · `DESIGN.md:1536` · `web/src/ui/trashLogic.js:56-62`
 
 ### 말투 · 오류 · 잠긴 까닭
 
@@ -1310,7 +1311,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 2. 빨간 글(--danger-text, 700)은 사용자가 넘긴 것(20자 초과, 주소가 아님)과 실패에만 쓴다. `DESIGN.md:281`
 3. 까닭이 여럿이면 한 번에 하나만 보인다. `DESIGN.md:280`
 
-근거: `DESIGN.md:277-281` · `DESIGN.md:1532-1533`
+근거: `DESIGN.md:277-281` · `DESIGN.md:1533-1534`
 
 ### 말투 · 빈 목록 문구 `.sempty`
 
@@ -1318,7 +1319,7 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 쓰는 말: “이 기간에는 별이 없어요 / 기간을 넓히거나 다른 행성을 골라 보세요.”
 
-근거: `DESIGN.md:1534` · `web/src/ui/homeList.js:190-203` · `web/src/styles/home.css:139-142`
+근거: `DESIGN.md:1535` · `web/src/ui/homeList.js:187-200` · `web/src/styles/home.css:136-139`
 
 ### 값 · 날짜
 
@@ -1334,12 +1335,12 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 | 10일 전 | 11.21 | 2026-11-21 · 10일 전 | `web/src/util.js:136-143 · web/src/util.js:146-150` |
 | 400일 전(다른 해) | 25.10.27 | 2025-10-27 · 400일 전 | `web/src/util.js:136-143 · web/src/util.js:146-150` |
 
-1. 목록: 오늘 "오늘", 하루 전 "어제", 2 ~ 6일 전 "3일 전", 그보다 오래되면 11.26, 다른 해면 25.11.26. 까닭: 요즘 것은 며칠 전인지가, 오래된 것은 날짜가 더 빨리 읽힌다. `DESIGN.md:1537`
-2. 상세: 2026-11-26 · 오늘. "0일 전", "1일 전"이라고 쓰지 않는다. `DESIGN.md:1538`
-3. 날짜와 "N일 전"은 기록을 넣은 시각 기준, 현지 달력의 날짜로 센다. `DESIGN.md:1539 · web/src/util.js:120-127`
-4. 잠든 별만 마지막으로 본 시각 기준이다: "N일째 안 봤어요", "마지막으로 본 날 N일 전". `DESIGN.md:1540`
+1. 목록: 오늘 "오늘", 하루 전 "어제", 2 ~ 6일 전 "3일 전", 그보다 오래되면 11.26, 다른 해면 25.11.26. 까닭: 요즘 것은 며칠 전인지가, 오래된 것은 날짜가 더 빨리 읽힌다. `DESIGN.md:1538`
+2. 상세: 2026-11-26 · 오늘. "0일 전", "1일 전"이라고 쓰지 않는다. `DESIGN.md:1539`
+3. 날짜와 "N일 전"은 기록을 넣은 시각 기준, 현지 달력의 날짜로 센다. `DESIGN.md:1540 · web/src/util.js:120-127`
+4. 잠든 별만 마지막으로 본 시각 기준이다: "N일째 안 봤어요", "마지막으로 본 날 N일 전". `DESIGN.md:1541`
 
-근거: `DESIGN.md:1536-1540` · `web/src/util.js:129-150`
+근거: `DESIGN.md:1537-1541` · `web/src/util.js:129-150`
 
 ### 값 · 숫자 · 모르는 값 · 기간 이름
 
@@ -1347,9 +1348,9 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 쓰는 말: “1,240개 · 18,200 / 20,000”, “1.2MB”, “미확인”, “전체 · 오늘 · 이번 주 · 직접 지정”, “전체 별 · 오늘 별 · 이번 주 별 · 이 기간 별”
 
-1. 홈 목록의 종류 표기는 "글 · 파일 1개"처럼 쓴다(글자 수 · 크기는 더 보이지 않는다). `DESIGN.md:1581`
+1. 홈 목록의 종류 표기는 "글 · 파일 1개"처럼 쓴다(글자 수 · 크기는 더 보이지 않는다). `DESIGN.md:1582`
 
-근거: `DESIGN.md:1543-1545` · `web/src/util.js:101` · `web/src/ui/homeList.js:40`
+근거: `DESIGN.md:1544-1546` · `web/src/util.js:101` · `web/src/ui/homeList.js:40`
 
 ## 토큰 전체
 
@@ -1429,3 +1430,4 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 - 2026-12-03 문서 양식을 문서 키트(scripts/doc-kit/)의 화면정의서 양식으로 바꿈: 항목 하나가 기능 판 하나(번호 · 개발 요약 · 미리보기 뷰어 · 블록 · 번호 규칙 · 정해야 할 것), 근거는 근거 스위치로, 라이트/다크. 조율 중을 정책 문서와 같은 "확인 필요"로 부름.
 - 2026-12-06 새 행성 줄 올림을 행성 줄과 같은 --hover로 되돌림(--hover-2 예외 지움). 홈 관제탑 버튼은 넓은 화면에서 내용 바깥 여백(내용 끝에서 12px)에 둠, 토큰 --home-w · --sb 더함(DESIGN.md v0.10.2).
 - 2026-12-06 행성 목록 도구 줄 항목을 "새 행성 · 휴지통 줄"로 바꾸고(새 행성은 맨 위 점선 줄, 휴지통은 목록 맨 끝 줄), 스크롤 막대 항목을 더함(DESIGN.md v0.10.0).
+- 2026-12-14 홈 별 목록에서 행성 칸을 뺌. 제목 · 종류와 메모 칸을 1.3 : 1로(DESIGN.md v0.10.5).

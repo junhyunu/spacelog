@@ -201,7 +201,7 @@
 
 **덧붙임** (배경 · 이유 · 세부)
 
-- 배포하면 누를 때마다 모든 별을 OpenAI로 다시 보내 비용이 듭니다. `DESIGN.md:1606`
+- 배포하면 누를 때마다 모든 별을 OpenAI로 다시 보내 비용이 듭니다. `DESIGN.md:1607`
 
 ## 06 찾기 · 검색
 
@@ -298,7 +298,7 @@
 1. 760px 이하를 좁은 화면으로 보고 배치를 바꿉니다. <a id="device-narrow"></a>  
    근거: `web/src/ui/hudLogic.js:107-114` · `web/src/ui/topbarLogic.js:4-13` · `web/src/three/scene.js:84`
 2. 처음 열면 전체 기간입니다. 홈과 우주가 같은 기간을 쓰고, 기간 바에서 전체 · 오늘 · 이번 주 · 직접 지정으로 바꿉니다. 이번 주는 이번 주 월요일 0시부터 오늘까지(달력 주)이고, 관제탑도 같은 범위로 셉니다. <a id="device-period"></a>  
-   근거: `web/src/store.js:32-33` · `web/src/util.js:79` · `rag/answer.py:287` · `web/index.html:85` · `web/index.html:156` · `web/src/ui/homeList.js:199`
+   근거: `web/src/store.js:32-33` · `web/src/util.js:79` · `rag/answer.py:287` · `web/index.html:85` · `web/index.html:156` · `web/src/ui/homeList.js:196`
 
 <a id="device-load"></a>
 
