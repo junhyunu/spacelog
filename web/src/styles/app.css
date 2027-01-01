@@ -145,7 +145,6 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--space);color:var
 .hcard .btn{align-self:flex-start;display:flex;align-items:center;gap:8px;font-size:14px}
 .hlist{display:flex;flex-direction:column;gap:7px}
 .pdot{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--ink);flex:none}
-.rec .n2{margin-left:auto;font-family:var(--f-body);font-weight:800;font-size:12px;background:var(--ink);color:var(--yellow);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
 .hlist .rec{min-height:44px}
 .btn.sm{font-size:13px;padding:6px 10px;gap:6px}
 .hcard .btn{max-width:100%}

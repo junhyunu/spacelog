@@ -9,9 +9,11 @@ import { defineConfig, normalizePath } from 'vite';
 const root = fileURLToPath(new URL('.', import.meta.url));
 const web = path.join(root, 'web');
 const realApi = normalizePath(path.join(web, 'src', 'api.js'));
-const mockApi = normalizePath(path.join(web, 'demo', 'mockApi.js'));
+// Windows: 터미널의 작업 폴더가 c:\ 로 잡히면 설정 파일과 Vite가 같은 파일을 c: · C: 로 다르게 적는다. 드라이브 문자만 맞춰 비교한다
+const sameDrive = (p) => p.replace(/^[a-z]:/, (d) => d.toUpperCase());
 
 function demo() {
+  let swapped = false;
   return {
     name: 'spacelog-demo',
     enforce: 'pre',
@@ -19,7 +21,15 @@ function demo() {
     async resolveId(source, importer, options) {
       if (!importer || !/api\.js$/.test(source)) return null;
       const r = await this.resolve(source, importer, { ...options, skipSelf: true });
-      return r && normalizePath(r.id) === realApi ? mockApi : null;
+      const id = r && normalizePath(r.id);
+      if (!id || sameDrive(id) !== sameDrive(realApi)) return null;
+      swapped = true;
+      // Vite가 적은 경로에서 바꾼다: 드라이브 문자가 다르면 mockApi.js가 두 벌 들어간다(demo/main.js도 가져온다)
+      return id.replace(/src\/api\.js$/, 'demo/mockApi.js');
+    },
+    // 가짜 api로 바꿔 끼우지 못했으면 빌드를 멈춘다(그대로 두면 데이터가 안 나오는 체험판이 조용히 만들어진다)
+    generateBundle() {
+      if (!swapped) this.error('web/src/api.js를 체험판 api(web/demo/mockApi.js)로 바꿔 끼우지 못했어요');
     },
     // 시작점을 체험판용으로. order: 'pre' — Vite 가 <script>를 묶기 전에 바꿔야 한다
     transformIndexHtml: {

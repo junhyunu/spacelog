@@ -34,7 +34,7 @@
 | 명령 | 하는 일 |
 |---|---|
 | `npm run dev` | 화면(5173) + 서버(4747) 개발 모드. **실제 데이터 폴더 `~/spaceLog`를 쓴다** |
-| `npm test` | vitest (web · server) |
+| `npm test` | vitest (web · server). 일부만: `npm test -- web`. `npx vitest`로 바로 켜지 않는다(Windows에서 작업 폴더가 `c:\`로 잡히면 모두 실패해 `scripts/test.mjs`가 맞춰 켠다) |
 | `npm run rag:test` | 챗봇 파이썬 테스트(OpenAI를 부르지 않는다) |
 | `npm run demo` | 가짜 데이터로 진짜 서버를 4848에 띄운다(`~/spaceLog-demo`). 화면 확인은 이걸로 한다 |
 | `npm run build:demo` · `preview:demo` | 서버 없는 체험판 빌드 · 미리보기(4850) |

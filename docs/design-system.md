@@ -41,7 +41,7 @@
 | `--mute` | `#5b5480` | 보조 글자(부제 · 날짜 · 안내 · 잠긴 글자) |
 
 1. 다크 테마 하나만 쓴다. 카드 안쪽만 밝다. `DESIGN.md:125`
-2. 카드에는 color-scheme: light 를 준다(.card 에 이미 들어 있다). 까닭: 밝은 카드 안의 체크박스 · 라디오 · 선택 상자 · 날짜 칸이 어둡게 나오지 않도록. `DESIGN.md:125 · web/src/styles/app.css:276`
+2. 카드에는 color-scheme: light 를 준다(.card 에 이미 들어 있다). 까닭: 밝은 카드 안의 체크박스 · 라디오 · 선택 상자 · 날짜 칸이 어둡게 나오지 않도록. `DESIGN.md:125 · web/src/styles/app.css:275`
 
 근거: `web/src/styles/tokens.css:4-9` · `web/src/styles/app.css:11` · `web/src/styles/app.css:15` · `DESIGN.md:74-81`
 
@@ -54,8 +54,8 @@
 | `--yellow` | `#ffd23f` | 기본 버튼, 펼친 버튼(aria-expanded), 별, 찾은 낱말(<mark>) |
 
 1. 기본 버튼 바탕은 --yellow, 글자는 --ink. `web/src/styles/app.css:16 · DESIGN.md:123`
-2. 펼친 버튼(aria-expanded="true")은 --yellow 바탕. `web/src/styles/app.css:498`
-3. 찾은 낱말(<mark>)은 --yellow 바탕. `web/src/styles/app.css:485`
+2. 펼친 버튼(aria-expanded="true")은 --yellow 바탕. `web/src/styles/app.css:497`
+3. 찾은 낱말(<mark>)은 --yellow 바탕. `web/src/styles/app.css:484`
 4. 노랑은 올림에 쓰지 않는다. 고른 것(--sel) · 펼친 버튼 · 기본 버튼에만 쓴다. `DESIGN.md:250`
 
 근거: `web/src/styles/tokens.css:10` · `DESIGN.md:83`
@@ -86,7 +86,7 @@
 
 1. 노랑은 고른 것(--sel) · 펼친 버튼 · 기본 버튼에만 쓴다. `DESIGN.md:250`
 2. 올림(hover)은 연보라 하나(--hover)다. 노랑을 쓰지 않는다. `DESIGN.md:246-250`
-3. 여러 개 고르는 중에 고른 별 줄은 --sel이 아니라 옅은 노랑(--yellow 22%) + 잉크 테두리다. `DESIGN.md:242 · web/src/styles/app.css:247`
+3. 여러 개 고르는 중에 고른 별 줄은 --sel이 아니라 옅은 노랑(--yellow 22%) + 잉크 테두리다. `DESIGN.md:242 · web/src/styles/app.css:246`
 4. 고른 노랑 줄 위의 ⋯는 노랑을 한 단계 어둡게(--ink 10% + --sel). `web/src/styles/rowmenu.css:15-17`
 
 맞음 · 틀림: 노랑은 올림에 쓰지 않는다. 맞음: 올린 줄: --hover(연보라) / 틀림: 올린 줄을 --sel로 칠함 `DESIGN.md:250`
@@ -111,10 +111,10 @@
 | `--violet-text` | `#5a4ad1` | 작은 글자 라벨(12 ~ 13px): .lbl, .eyebrow, 왼쪽 패널 라벨 |
 
 1. 작은 라벨은 --violet 이 아니라 --violet-text 로 쓴다. 까닭: --violet은 --panel 위에서 3.5:1이라 작은 글자 AA(4.5:1)에 못 미친다. `DESIGN.md:86 · web/src/styles/tokens.css:13`
-2. 행성 패널 안의 라벨도 --violet-text 한 색이다(행성 색을 쓰지 않는다). `DESIGN.md:127 · web/src/styles/app.css:284`
+2. 행성 패널 안의 라벨도 --violet-text 한 색이다(행성 색을 쓰지 않는다). `DESIGN.md:127 · web/src/styles/app.css:283`
 3. 로고의 "Log" 글자는 --violet. `web/src/styles/app.css:128`
 
-근거: `web/src/styles/tokens.css:12-13` · `DESIGN.md:85-86` · `web/src/styles/app.css:208`
+근거: `web/src/styles/tokens.css:12-13` · `DESIGN.md:85-86` · `web/src/styles/app.css:207`
 
 ### 색 · 색 바탕 위의 글자 `--ink · --white`
 
@@ -150,8 +150,8 @@
 | `--notice` | `#fff4c2` | 띠 배너(관제탑 막힘 안내 띠 포함) |
 | `--danger-text` | `#c2185b` | 지우기 글자 링크, 오류 글, 필수 표시(*) |
 
-1. 띠 배너는 --notice 바탕(관제탑 대화의 막힘 안내 띠도 같다). `web/src/styles/app.css:300 · web/src/styles/chat.css:191`
-2. 지우기 글자 링크는 --danger-text, 밑줄. `web/src/styles/app.css:268`
+1. 띠 배너는 --notice 바탕(관제탑 대화의 막힘 안내 띠도 같다). `web/src/styles/app.css:299 · web/src/styles/chat.css:191`
+2. 지우기 글자 링크는 --danger-text, 밑줄. `web/src/styles/app.css:267`
 3. 오류 글과 필수 표시(*)도 --danger-text. `web/src/styles/planet.css:20 · web/src/styles/planet.css:34`
 
 근거: `web/src/styles/tokens.css:15-16` · `DESIGN.md:89-90`
@@ -165,7 +165,7 @@
 | `--sky` | `#5ec8ff` | 키보드 포커스 링 |
 
 1. 포커스 링은 3px --sky, 2px 띄운다. `DESIGN.md:240 · web/src/styles/app.css:20`
-2. 행성 패널(W-02)과 별 상세의 루트에 --accent(그 행성의 진한 색)를 주고, 그 안의 포커스 링이 이 색을 쓴다. `DESIGN.md:127 · web/src/styles/app.css:283-285 · web/src/styles/home.css:154-157`
+2. 행성 패널(W-02)과 별 상세의 루트에 --accent(그 행성의 진한 색)를 주고, 그 안의 포커스 링이 이 색을 쓴다. `DESIGN.md:127 · web/src/styles/app.css:282-284 · web/src/styles/home.css:154-157`
 3. 라벨에는 --accent 를 쓰지 않는다. 라벨은 앱 전체에서 --violet-text 한 색이다. `DESIGN.md:127`
 
 근거: `web/src/styles/tokens.css:14`
@@ -188,13 +188,13 @@
 | 색 | 쓰는 곳 | 근거 |
 |---|---|---|
 | #d6d1f2 | 목록 줄 사이 얇은 선, 메뉴 안 구분선, 스위치 사이 세로 줄 | `DESIGN.md:105 · web/src/styles/home.css:86 · web/src/styles/rowmenu.css:45` |
-| #8a84ad | 값을 모를 때의 "미확인" 글자 | `DESIGN.md:106 · web/src/styles/app.css:282` |
-| rgba(10,6,30,.6) | 창 뒤를 덮는 막 | `DESIGN.md:107 · web/src/styles/app.css:288` |
+| #8a84ad | 값을 모를 때의 "미확인" 글자 | `DESIGN.md:106 · web/src/styles/app.css:281` |
+| rgba(10,6,30,.6) | 창 뒤를 덮는 막 | `DESIGN.md:107 · web/src/styles/app.css:287` |
 | rgba(20,12,50,.10) | 누르는 순간 덧씌우는 어두운 막 | `DESIGN.md:108 · web/src/styles/press.css:22` |
 
 1. 토큰 밖 색은 네 가지만 정해 둔다. 그 밖의 색은 모두 토큰으로 쓴다. `DESIGN.md:101`
 
-근거: `DESIGN.md:101-108` · `web/src/styles/tokens.css:17-22` · `web/src/styles/app.css:249`
+근거: `DESIGN.md:101-108` · `web/src/styles/tokens.css:17-22` · `web/src/styles/app.css:248`
 
 ### 색 · 행성 색 16가지 `PLANET_COLORS`
 
@@ -239,8 +239,8 @@
 
 1. Black Han Sans 는 18px 이상 제목에만 쓴다. 버튼 · 라벨 · 배지 · 탭 같은 작은 글씨는 Pretendard 800. 까닭: 획이 두꺼워 16px 이하에서는 받침이 메워져 뭉개진다. `DESIGN.md:159 · web/src/styles/chat.css:9 · web/src/styles/app.css:90`
 2. 서체는 npm 패키지로 번들에 넣고 CDN 에 의존하지 않는다. 까닭: 인터넷 없이도 열려야 한다. `DESIGN.md:161 · web/src/main.js:3-5`
-3. 한글은 단어 단위로 줄을 바꾼다(word-break: keep-all, body 에 들어 있다). `DESIGN.md:160 · web/src/styles/app.css:275`
-4. 버튼 · 탭 · 키 표시는 줄바꿈하지 않는다(white-space: nowrap). `DESIGN.md:160 · web/src/styles/app.css:277`
+3. 한글은 단어 단위로 줄을 바꾼다(word-break: keep-all, body 에 들어 있다). `DESIGN.md:160 · web/src/styles/app.css:274`
+4. 버튼 · 탭 · 키 표시는 줄바꿈하지 않는다(white-space: nowrap). `DESIGN.md:160 · web/src/styles/app.css:276`
 
 근거: `web/src/styles/tokens.css:24-28` · `DESIGN.md:124-130` · `DESIGN.md:157`
 
@@ -254,9 +254,9 @@
 |---|---|---|---|---|
 | 큰 제목 | display | clamp(24px, 3.4vw, 34px) | 홈 인사말 | `DESIGN.md:142 · web/src/styles/app.css:130` |
 | 화면 제목 | display | 24px | 행성 패널의 행성 이름 | `DESIGN.md:143 · web/src/styles/app.css:86` |
-| 별 제목 | display | 19px(우주 패널) · 22px(홈 상세), 줄간격 1.25 | 별 상세 머리 | `DESIGN.md:144 · web/src/styles/app.css:198 · web/src/styles/home.css:167` |
+| 별 제목 | display | 19px(우주 패널) · 22px(홈 상세), 줄간격 1.25 | 별 상세 머리 | `DESIGN.md:144 · web/src/styles/app.css:197 · web/src/styles/home.css:167` |
 | 창 제목 | display | 20px | 기록하기 · 행성 꾸미기 · 캐릭터 꾸미기 창 | `DESIGN.md:145 · web/src/styles/planet.css:30` |
-| 확인 창 제목 | body | 17px, 줄간격 1.4 | 확인 창 | `DESIGN.md:146 · web/src/styles/app.css:290` |
+| 확인 창 제목 | body | 17px, 줄간격 1.4 | 확인 창 | `DESIGN.md:146 · web/src/styles/app.css:289` |
 | 목록 제목 | body | 16px / 700 | 홈 별 목록의 제목 | `DESIGN.md:147 · web/src/styles/home.css:96` |
 | 본문 | body | 14px / 600 | 목록, 상세, 메뉴 항목 | `DESIGN.md:150 · web/src/styles/app.css:92` |
 | 보조 | body | 13px / 500, --mute | 부제, 안내, 종류 | `DESIGN.md:151 · web/src/styles/app.css:87` |
@@ -281,8 +281,8 @@
 | 치수 | 값 | 근거 |
 |---|---|---|
 | 홈 위 줄 로고 | 24px (좁은 화면 18px) | `web/src/styles/app.css:127 · web/src/styles/home.css:210` |
-| 우주 펼친 왼쪽 패널 제목 | 26px | `web/src/styles/app.css:310` |
-| 우주 접힌 로고 버튼 | 20px (좁은 화면 18px) | `web/src/styles/app.css:362 · web/src/styles/app.css:407` |
+| 우주 펼친 왼쪽 패널 제목 | 26px | `web/src/styles/app.css:309` |
+| 우주 접힌 로고 버튼 | 20px (좁은 화면 18px) | `web/src/styles/app.css:361 · web/src/styles/app.css:406` |
 
 근거: `DESIGN.md:141` · `DESIGN.md:159`
 
@@ -306,7 +306,7 @@
 **한글이 섞이는 날짜는 Pretendard + tabular-nums 로 쓴다. 글자 수 · 파일 크기만 mono 다.**
 
 1. 한글이 섞이는 날짜("오늘" · "어제" · "3일 전" · "2026-11-26 · 오늘")는 mono 로 쓰지 않는다. 까닭: IBM Plex Mono에는 한글이 없어 한글만 다른 서체로 그려지고, 고정폭 공백 때문에 "3일  전"처럼 사이가 벌어진다. `DESIGN.md:158 · web/src/styles/app.css:93`
-2. 글자 수 · 파일 크기는 mono. `DESIGN.md:155 · web/src/styles/planet.css:39 · web/src/styles/app.css:261-262`
+2. 글자 수 · 파일 크기는 mono. `DESIGN.md:155 · web/src/styles/planet.css:39 · web/src/styles/app.css:260-261`
 
 맞음 · 틀림: 한글이 섞이는 날짜는 mono로 쓰지 않는다. 맞음: Pretendard + tabular-nums / 틀림: 날짜를 mono로 `DESIGN.md:158`
 
@@ -333,11 +333,11 @@
 | 기본 버튼 | .btn(노랑 · 분홍 · 보라), 챗봇 버튼 | --line-btn 2.5px 잉크 | --drop-btn 0 3px 0 | `DESIGN.md:194 · web/src/styles/app.css:16` |
 | 보조 · 아이콘 버튼 | .btn.ghost, .btn.x, 알약 버튼 | --line 2px 잉크 | 없음 | `DESIGN.md:195 · web/src/styles/app.css:25` |
 | 목록 줄 | 행성 줄, 별 줄, 추천 질문, 대화 줄, 첨부 줄 · 칩 | --line-row 1.5px --row-line | 없음 | `DESIGN.md:196 · web/src/styles/app.css:92` |
-| 줄 안의 작은 그림 칸 | .th, 이미지 축소본, 첨부 파일 아이콘 | --line-row 1.5px --thumb-line | 없음 | `DESIGN.md:197 · web/src/styles/app.css:248` |
+| 줄 안의 작은 그림 칸 | .th, 이미지 축소본, 첨부 파일 아이콘 | --line-row 1.5px --thumb-line | 없음 | `DESIGN.md:197 · web/src/styles/app.css:247` |
 
 1. 모든 부품에 같은 굵은 테두리 + 그림자를 주지 않고 무게를 나눈다. 잉크 테두리 · 단색 그림자는 남긴다. 까닭: 모든 부품에 3px 잉크 테두리 + 그림자를 주면 눈이 아프다는 의견에 따라 무게를 나눴다. `DESIGN.md:189`
 2. 카드 안의 잉크 구분선(머리 아래 선 등)과 입력칸 · 검색 · 기간 바는 2px 잉크. `DESIGN.md:199 · web/src/styles/app.css:84`
-3. 바꾸지 않는 것: 포커스 링(3px --sky), 체크칸(2.5px 잉크), 색 점 · 행성 아이콘 테두리, 위쪽 손잡이, 3D 장면. `DESIGN.md:204 · web/src/styles/tokens.css:36-37 · web/src/styles/app.css:211 · web/src/styles/app.css:43`
+3. 바꾸지 않는 것: 포커스 링(3px --sky), 체크칸(2.5px 잉크), 색 점 · 행성 아이콘 테두리, 위쪽 손잡이, 3D 장면. `DESIGN.md:204 · web/src/styles/tokens.css:36-37 · web/src/styles/app.css:210 · web/src/styles/app.css:43`
 
 근거: `web/src/styles/tokens.css:31-39` · `DESIGN.md:189-199`
 
@@ -363,7 +363,7 @@
 | `--r-pill` | `999px` | 알약 |
 
 1. 모서리는 숫자 대신 토큰(--r-*)으로 쓴다. .card · .btn 도 --r-card · --r-btn 을 쓴다. `web/src/styles/app.css:15 · web/src/styles/app.css:16`
-2. 안쪽 모서리 = 바깥 모서리 − 테두리 − 안쪽 여백. 카드(16px) 안 5px 여백의 버튼은 8px. 까닭: 그래야 바깥과 안쪽 테두리가 같은 곡선으로 휜다. `DESIGN.md:291 · web/src/styles/app.css:175-177 · web/src/styles/home.css:60-62`
+2. 안쪽 모서리 = 바깥 모서리 − 테두리 − 안쪽 여백. 카드(16px) 안 5px 여백의 버튼은 8px. 까닭: 그래야 바깥과 안쪽 테두리가 같은 곡선으로 휜다. `DESIGN.md:291 · web/src/styles/app.css:174-176 · web/src/styles/home.css:60-62`
 3. 카드 안에 버튼을 줄지어 넣을 때 안쪽 여백은 사방 5px로 고르게 한다. 까닭: 위아래와 좌우가 다르면 안쪽 것이 떠 보인다. `DESIGN.md:292`
 4. 둥근 사각형 카드 안에 알약(999px) 버튼을 넣지 않는다. `DESIGN.md:293`
 5. 입력창 · 선택 상자는 10px, 행성 줄은 14px. `DESIGN.md:187 · web/src/styles/app.css:40`
@@ -383,7 +383,7 @@
 
 1. 떠 있는 메뉴(⋯ 메뉴 · 사람 아이콘 메뉴)도 --drop-card 하나만 쓴다. 흐린 그림자를 더하지 않는다. `DESIGN.md:185 · web/src/styles/rowmenu.css:39 · web/src/styles/account.css:39`
 2. 그림자는 흐리지 않는다. 항상 아래로 떨어지는 단색 잉크 그림자. `DESIGN.md:185 · web/src/styles/tokens.css:47-48`
-3. 좁은 띠 안의 작은 기본 버튼(띠 배너의 버튼, 관제탑 막힘 안내 띠의 버튼, 보내기 동그라미)은 0 2px 0. 까닭: 띠 높이 안에 들어가게 하려는 것이다. `DESIGN.md:200 · web/src/styles/app.css:302 · web/src/styles/chat.css:194 · web/src/styles/chat.css:204`
+3. 좁은 띠 안의 작은 기본 버튼(띠 배너의 버튼, 관제탑 막힘 안내 띠의 버튼, 보내기 동그라미)은 0 2px 0. 까닭: 띠 높이 안에 들어가게 하려는 것이다. `DESIGN.md:200 · web/src/styles/app.css:301 · web/src/styles/chat.css:194 · web/src/styles/chat.css:204`
 
 근거: `web/src/styles/tokens.css:47-48` · `DESIGN.md:185` · `DESIGN.md:200`
 
@@ -391,10 +391,10 @@
 
 **누를 수 있는 것의 누르는 영역은 최소 44px 이다. 작게 보이는 것은 ::after 로 투명한 영역만 넓힌다.**
 
-1. 보이는 크기가 작은 것(34px 버튼, ☆, 스위치, 기간 버튼)은 보이는 크기를 두고 ::after 로 투명한 영역만 44px 로 넓힌다. `DESIGN.md:271 · web/src/styles/app.css:271-274`
+1. 보이는 크기가 작은 것(34px 버튼, ☆, 스위치, 기간 버튼)은 보이는 크기를 두고 ::after 로 투명한 영역만 44px 로 넓힌다. `DESIGN.md:271 · web/src/styles/app.css:270-273`
 2. 목록 줄의 ⋯는 ::after 로 사방 5px 넓혀 44px. `web/src/styles/rowmenu.css:9-10`
 
-근거: `DESIGN.md:269-271` · `web/src/styles/app.css:239` · `web/src/styles/home.css:63`
+근거: `DESIGN.md:269-271` · `web/src/styles/app.css:238` · `web/src/styles/home.css:63`
 
 ### 크기 · 간격 · 간격과 가장자리 `--gap-1 ~ --gap-5 · --edge`
 
@@ -410,7 +410,7 @@
 | `--edge` | `14px` | 화면 가장자리에서 떨어지는 거리 |
 
 1. 형제 요소 사이 간격은 gap 으로 준다. `DESIGN.md:186 · web/src/styles/chat.css:127-129`
-2. 모든 너비에서 화면 가장자리 여백은 최소 14px(--edge). `DESIGN.md:318 · web/src/styles/app.css:171`
+2. 모든 너비에서 화면 가장자리 여백은 최소 14px(--edge). `DESIGN.md:318 · web/src/styles/app.css:170`
 3. 좁은 화면의 가운데 창만 가장자리 여백을 8 ~ 10px 로 줄인다. `DESIGN.md:315 · web/src/styles/planet.css:64-66`
 
 근거: `web/src/styles/tokens.css:49-50` · `DESIGN.md:178-179`
@@ -428,9 +428,9 @@
 | 홈 거르기 줄(검색 상자 · 스위치 묶음 · 기간 바 · 좁은 화면의 행성 · 시계 버튼) | 50px | `DESIGN.md:294 · web/src/styles/home.css:50-52 · web/src/styles/home.css:75-77 · web/src/styles/home.css:38` |
 | 홈 기간 바 안의 버튼 | 34px(바 50px 안에 여백 5px) | `web/src/styles/home.css:77 · web/src/styles/home.css:61` |
 | 우주 기록하기 · 관제탑 버튼 | 46px | `DESIGN.md:371 · web/src/styles/chat.css:4` |
-| 넓은 화면 찾기 원 · 옆 기간 바 | 48px · 43px | `DESIGN.md:372 · web/src/styles/app.css:173 · web/src/styles/app.css:490-493` |
+| 넓은 화면 찾기 원 · 옆 기간 바 | 48px · 43px | `DESIGN.md:372 · web/src/styles/app.css:172 · web/src/styles/app.css:489-492` |
 | 좁은 화면 둥근 관제탑 버튼 · 옆 기록하기 | 52px · 46px | `DESIGN.md:372 · web/src/styles/chat.css:220-222` |
-| 좁은 화면 위 줄 아이콘 버튼(⛶ · 찾기 · 🕐) | 44px(로고 버튼과 같다) | `DESIGN.md:371 · web/src/styles/app.css:503` |
+| 좁은 화면 위 줄 아이콘 버튼(⛶ · 찾기 · 🕐) | 44px(로고 버튼과 같다) | `DESIGN.md:371 · web/src/styles/app.css:502` |
 
 1. 나란히 놓인 버튼은 높이를 맞춘다. `DESIGN.md:371`
 2. 동그란 버튼은 옆의 네모 버튼보다 조금 크게 그린다. 까닭: 같은 높이로 두면 원이 작아 보인다. `DESIGN.md:372`
@@ -456,7 +456,7 @@
 3. 노랑은 올림에 쓰지 않는다. `DESIGN.md:250`
 4. 올림 색을 바꾸지 않는 것: 기본 · 관제탑 · 보내기 버튼(1px 위로), 보조 · 아이콘 .btn(살짝 어두워짐), 위쪽 손잡이, 글자 링크(밑줄). `DESIGN.md:251`
 
-근거: `DESIGN.md:233-251` · `web/src/styles/app.css:17` · `web/src/styles/app.css:26` · `web/src/styles/app.css:42` · `web/src/styles/app.css:326`
+근거: `DESIGN.md:233-251` · `web/src/styles/app.css:17` · `web/src/styles/app.css:26` · `web/src/styles/app.css:42` · `web/src/styles/app.css:325`
 
 ### 상태 · 반응 · 누르는 순간 `press.css`
 
@@ -484,14 +484,14 @@
 **잠긴 버튼은 회색이고, 가까이에 왜 잠겼는지를 한 줄로 알린다.**
 
 1. 잠긴 버튼은 회색이다. 노란 채로 두지 않는다. 까닭: 누를 수 있어 보이는데 눌러도 반응이 없으면 고장으로 보인다. `DESIGN.md:275`
-2. 처리 중(저장 중 · 띄우는 중)은 aria-busy="true", 글자를 "저장 중…"처럼 바꾸고 색은 그대로 둔다. `DESIGN.md:276 · web/src/styles/app.css:294-296 · web/src/ui/planetForm.js:181-183`
+2. 처리 중(저장 중 · 띄우는 중)은 aria-busy="true", 글자를 "저장 중…"처럼 바꾸고 색은 그대로 둔다. `DESIGN.md:276 · web/src/styles/app.css:293-295 · web/src/ui/planetForm.js:181-183`
 3. 잠긴 까닭은 12 ~ 13px · 600 · --mute 한 줄. 풀리면 사라진다. `DESIGN.md:277`
 4. 칸 하나가 비어서 잠기면 그 칸 바로 아래 왼쪽, 여러 가지 중 하나가 필요하면 버튼 바로 위 오른쪽. 까닭은 한 번에 하나만. `DESIGN.md:278-280`
 5. 이 안내는 오류가 아니다. 빨간색을 쓰지 않는다. 빨간 글은 사용자가 넘긴 것과 실패에만. 까닭: 창을 열자마자 보이기 때문이다. `DESIGN.md:281`
 
 맞음 · 틀림: 잠긴 버튼을 노란 채로 두지 않는다. 맞음: 잠기면 회색(--panel-2 · --mute) / 틀림: 잠겼는데 노랑 그대로 `DESIGN.md:275`
 
-근거: `DESIGN.md:241` · `DESIGN.md:273-281` · `web/src/styles/app.css:193` · `web/src/styles/app.css:295-296` · `web/src/ui/planetLogic.js:87-92` · `web/src/styles/planet.css:36-37`
+근거: `DESIGN.md:241` · `DESIGN.md:273-281` · `web/src/styles/app.css:192` · `web/src/styles/app.css:294-295` · `web/src/ui/planetLogic.js:87-92` · `web/src/styles/planet.css:36-37`
 
 ### 상태 · 반응 · 필수 칸과 글자 수
 
@@ -587,7 +587,7 @@
 |---|---|---|
 | 행성 패널 | 0.92배에서 튀어 오름 0.22초, cubic-bezier(.3,1.5,.6,1) | `DESIGN.md:1312 · web/src/styles/app.css:60 · web/src/styles/app.css:83` |
 | 옆 칸 상세 · 긴 답 크게 보기 | 패널 열림과 같다 | `DESIGN.md:1315 · web/src/styles/app.css:74 · web/src/styles/chat.css:247` |
-| 좁은 화면의 꽉 찬 패널 | 아래에서 16px 올라오며 0.18초 | `DESIGN.md:1316 · web/src/styles/app.css:420-421` |
+| 좁은 화면의 꽉 찬 패널 | 아래에서 16px 올라오며 0.18초 | `DESIGN.md:1316 · web/src/styles/app.css:419-420` |
 
 ```
 /* app.css */
@@ -608,7 +608,7 @@
 | 누르는 반응 | 누르는 즉시(0초), 떼면 0.15초 ease-out | `DESIGN.md:1299 · web/src/styles/press.css:17-18` |
 | ⋯ 버튼 나타남 | 투명도 0.1초 | `DESIGN.md:1301 · web/src/styles/rowmenu.css:8` |
 | 떠 있는 메뉴 | 위에서 4px 내려오며 0.12초 | `DESIGN.md:1302 · web/src/styles/rowmenu.css:39-40` |
-| 서랍(좁은 화면) | 왼쪽에서 미끄러져 0.2초 | `DESIGN.md:1303 · web/src/styles/app.css:410-411 · web/src/styles/home.css:190-191` |
+| 서랍(좁은 화면) | 왼쪽에서 미끄러져 0.2초 | `DESIGN.md:1303 · web/src/styles/app.css:409-410 · web/src/styles/home.css:190-191` |
 | 스위치 | 손잡이 이동 · 트랙 색 0.12초 | `DESIGN.md:1304 · web/src/styles/home.css:71-72` |
 | 상단 줄 띠 | 붙을 때 투명도 0.15초 | `DESIGN.md:1305 · web/src/styles/home.css:11-12` |
 | 새 항목 | 목록 줄 1.2초 핑크 | `DESIGN.md:1313 · web/src/styles/app.css:97-98` |
@@ -660,13 +660,13 @@
 
 | 무엇 | 설정이 켜지면 | 근거 |
 |---|---|---|
-| 패널 · 옆 칸 상세 · 새 별 줄 · 서랍 | 움직이지 않는다(animation · transition 없음) | `DESIGN.md:1321 · web/src/styles/app.css:456` |
+| 패널 · 옆 칸 상세 · 새 별 줄 · 서랍 | 움직이지 않는다(animation · transition 없음) | `DESIGN.md:1321 · web/src/styles/app.css:455` |
 | 누르는 반응 | 꺼짐 · 줄어듦은 빼고 색만 바뀐다 | `DESIGN.md:267 · web/src/styles/press.css:30-35` |
 | 관제탑 버튼 궤도 · 관제탑 창 | 돌지 않고 튀어 오르지 않는다 | `DESIGN.md:1321 · web/src/styles/chat.css:236-240` |
 | 블랙홀 전환 | 200ms 잉크 페이드 | `DESIGN.md:1289 · web/src/ui/transition.js:255-259` |
 | 잠든 별 전환 | 0.2초 흐려지기만 | `DESIGN.md:1358 · DESIGN.md:1328` |
 
-근거: `DESIGN.md:267` · `DESIGN.md:1321` · `web/src/styles/app.css:456` · `web/src/styles/press.css:30-35` · `web/src/styles/chat.css:236-240`
+근거: `DESIGN.md:267` · `DESIGN.md:1321` · `web/src/styles/app.css:455` · `web/src/styles/press.css:30-35` · `web/src/styles/chat.css:236-240`
 
 ### 쌓임 순서 · 층 순서 `z-index · --z-*`
 
@@ -677,23 +677,23 @@
 | 층 | z-index | 토큰 | 무엇 | 근거 |
 |---|---|---|---|---|
 | 3D | 1 | --z-stage | 우주 캔버스 | `DESIGN.md:210 · web/src/styles/app.css:117` |
-| 우주 위 UI | 2 | --z-hud | 왼쪽 패널, 기간 바, 행성 패널, 기록하기 | `DESIGN.md:211 · web/src/styles/app.css:118 · web/src/styles/app.css:171 · web/src/styles/app.css:185` |
-| 상태 카드 | 3 | --z-state | 빈 상태 · 오류 카드 | `DESIGN.md:212 · web/src/styles/app.css:186` |
+| 우주 위 UI | 2 | --z-hud | 왼쪽 패널, 기간 바, 행성 패널, 기록하기 | `DESIGN.md:211 · web/src/styles/app.css:118 · web/src/styles/app.css:170 · web/src/styles/app.css:184` |
+| 상태 카드 | 3 | --z-state | 빈 상태 · 오류 카드 | `DESIGN.md:212 · web/src/styles/app.css:185` |
 | 홈 | 20 | --z-home | 홈 전체. 그 안에서 붙은 상단 줄 6, 서랍 뒤 막 8, 서랍 9 | `DESIGN.md:213 · web/src/styles/app.css:122 · web/src/styles/home.css:9 · web/src/styles/home.css:190-192` |
 | 관제탑 버튼 | 21 | --z-chat | 홈 · 우주 오른쪽 아래(우주는 화면 끝, 홈은 넓은 화면에서 내용 바깥 여백) | `DESIGN.md:214 · web/src/styles/chat.css:17` |
 | 관제탑 창 | 22 | --z-chat-panel | 관제탑 창 | `DESIGN.md:215 · web/src/styles/chat.css:58` |
-| 전환 막 | 30 | --z-veil | 블랙홀 전환. 좁은 화면의 꽉 찬 행성 패널도 이 층 | `DESIGN.md:216 · web/src/styles/app.css:162 · web/src/styles/app.css:420` |
+| 전환 막 | 30 | --z-veil | 블랙홀 전환. 좁은 화면의 꽉 찬 행성 패널도 이 층 | `DESIGN.md:216 · web/src/styles/app.css:161 · web/src/styles/app.css:419` |
 | 떠 있는 메뉴 | 40 | --z-menu | ⋯ 메뉴 | `DESIGN.md:217 · web/src/styles/rowmenu.css:39` |
 | 화면을 덮는 것 | 41 | --z-cover | 잠든 별 화면, 관제탑 긴 답 크게 보기 | `DESIGN.md:218 · web/src/styles/remind.css:4 · web/src/styles/chat.css:246` |
 | 놓기 막 | 42 | --z-drop | 파일을 끌고 올 때 | `DESIGN.md:219 · web/src/styles/save.css:4` |
 | 기록하기 창 | 43 | --z-save |  | `DESIGN.md:220 · web/src/styles/save.css:9` |
 | 꾸미기 · 지우기 · 로그인 창 | 44 | --z-planet-form | 행성 꾸미기, 행성 지우기, 캐릭터 꾸미기, 로그인, 계정 | `DESIGN.md:221 · web/src/styles/planet.css:15 · web/src/styles/account.css:52` |
-| 확인 창 | 45 | --z-confirm | 다른 창 위에서도 뜬다 | `DESIGN.md:222 · web/src/styles/app.css:288` |
+| 확인 창 | 45 | --z-confirm | 다른 창 위에서도 뜬다 | `DESIGN.md:222 · web/src/styles/app.css:287` |
 | 토스트 | 50 | --z-toast | 가장 위 층 | `DESIGN.md:223 · web/src/styles/app.css:119` |
 
 1. 이 표의 층은 숫자 대신 토큰(--z-*)으로 쓴다. 부품 안의 순서는 숫자로 둔다. `DESIGN.md:225 · web/src/styles/tokens.css:55-56`
-2. 확인 창(45)은 다른 창 위에서도 뜬다. 토스트(50)는 가장 위 층이다. `DESIGN.md:222-223 · web/src/styles/app.css:288 · web/src/styles/app.css:119`
-3. 좁은 화면의 꽉 찬 행성 패널은 30, 그 위에 머리의 "행성 이름 ▾"로 연 왼쪽 서랍이 31이다. 토스트 · 확인 창 · 꾸미기 창은 그보다 위다. `DESIGN.md:216 · web/src/styles/app.css:420 · web/src/styles/app.css:423-424`
+2. 확인 창(45)은 다른 창 위에서도 뜬다. 토스트(50)는 가장 위 층이다. `DESIGN.md:222-223 · web/src/styles/app.css:287 · web/src/styles/app.css:119`
+3. 좁은 화면의 꽉 찬 행성 패널은 30, 그 위에 머리의 "행성 이름 ▾"로 연 왼쪽 서랍이 31이다. 토스트 · 확인 창 · 꾸미기 창은 그보다 위다. `DESIGN.md:216 · web/src/styles/app.css:419 · web/src/styles/app.css:422-423`
 
 근거: `DESIGN.md:206-222` · `web/src/styles/tokens.css:54-56`
 
@@ -705,8 +705,8 @@
 
 **창 · 패널 · 거르기 줄의 상자 · 목록의 바깥 상자는 모두 카드다.**
 
-1. 카드 안의 체크박스 · 날짜 칸이 어둡게 나오지 않게 color-scheme: light 를 준다. `DESIGN.md:125 · web/src/styles/app.css:276`
-2. 카드(16px) 안에 5px 여백으로 넣는 버튼의 모서리는 8px. 안쪽 여백은 사방 5px로 고르게 한다. `DESIGN.md:291-292 · web/src/styles/home.css:61 · web/src/styles/app.css:177`
+1. 카드 안의 체크박스 · 날짜 칸이 어둡게 나오지 않게 color-scheme: light 를 준다. `DESIGN.md:125 · web/src/styles/app.css:275`
+2. 카드(16px) 안에 5px 여백으로 넣는 버튼의 모서리는 8px. 안쪽 여백은 사방 5px로 고르게 한다. `DESIGN.md:291-292 · web/src/styles/home.css:61 · web/src/styles/app.css:176`
 3. 둥근 사각형 카드 안에 알약(999px) 버튼을 넣지 않는다. `DESIGN.md:293`
 
 맞음 · 틀림: 둥근 사각형 카드 안에 알약 버튼을 넣지 않는다. 맞음: 카드 안 기간 버튼은 8px 모서리 / 틀림: 카드 안 버튼을 알약으로 `DESIGN.md:293`
@@ -729,11 +729,11 @@
 
 | 치수 | 값 | 근거 |
 |---|---|---|
-| 글자 | Pretendard 800 · 15px · 자간 0.02em (작은 버튼 13px) | `web/src/styles/app.css:16 · web/src/styles/app.css:150` |
+| 글자 | Pretendard 800 · 15px · 자간 0.02em (작은 버튼 13px) | `web/src/styles/app.css:16 · web/src/styles/app.css:149` |
 | 모서리 · 안쪽 여백 | 12px · 8px 14px | `web/src/styles/app.css:16` |
 | 기본 · 보라 · 핑크 | 2.5px 잉크 테두리(--line-btn) · --drop-btn(0 3px 0) | `web/src/styles/app.css:16 · DESIGN.md:361` |
 | 고스트 · 아이콘 | 2px 잉크 테두리 · 그림자 없음 | `web/src/styles/app.css:25 · DESIGN.md:362` |
-| 누르는 영역 | 보이는 크기와 상관없이 44px 이상(::after) | `web/src/styles/app.css:273-274` |
+| 누르는 영역 | 보이는 크기와 상관없이 44px 이상(::after) | `web/src/styles/app.css:272-273` |
 
 1. 창 하나에 기본(노랑) 버튼은 하나만 둔다. 까닭: 가장 강한 것이 그 창의 주된 행동이어야 한다. `DESIGN.md:363`
 2. 더하기 버튼(파일 첨부 · 링크 붙이기)은 흰 바탕 · 그림자 없음으로 가볍게 한다. `DESIGN.md:363`
@@ -753,7 +753,7 @@
 </div>
 ```
 
-근거: `web/src/styles/app.css:16-34` · `web/src/styles/app.css:150` · `web/src/styles/app.css:193` · `web/src/styles/app.css:273-274` · `DESIGN.md:349-372` · `DESIGN.md:159`
+근거: `web/src/styles/app.css:16-34` · `web/src/styles/app.css:149` · `web/src/styles/app.css:192` · `web/src/styles/app.css:272-273` · `DESIGN.md:349-372` · `DESIGN.md:159`
 
 ### 창 · 확인 창 `#confirm`
 
@@ -761,13 +761,13 @@
 
 | 치수 | 값 | 근거 |
 |---|---|---|
-| 너비 | min(400px, 100%) | `web/src/styles/app.css:289` |
-| 안쪽 여백 · 줄 사이 | 18px · 10px | `web/src/styles/app.css:289` |
-| 제목 | 17px, 줄 높이 1.4 | `web/src/styles/app.css:290` |
-| 설명 | 14px, --mute, 줄 높이 1.6, 문장마다 줄바꿈 | `web/src/styles/app.css:291` |
-| 버튼 줄 | 오른쪽 정렬, 사이 8px, 위 4px | `web/src/styles/app.css:292` |
-| 뒤 막 | rgba(10,6,30,.6) | `web/src/styles/app.css:288` |
-| 쌓임 | 45 (--z-confirm) | `web/src/styles/app.css:288 · web/src/styles/tokens.css:56` |
+| 너비 | min(400px, 100%) | `web/src/styles/app.css:288` |
+| 안쪽 여백 · 줄 사이 | 18px · 10px | `web/src/styles/app.css:288` |
+| 제목 | 17px, 줄 높이 1.4 | `web/src/styles/app.css:289` |
+| 설명 | 14px, --mute, 줄 높이 1.6, 문장마다 줄바꿈 | `web/src/styles/app.css:290` |
+| 버튼 줄 | 오른쪽 정렬, 사이 8px, 위 4px | `web/src/styles/app.css:291` |
+| 뒤 막 | rgba(10,6,30,.6) | `web/src/styles/app.css:287` |
+| 쌓임 | 45 (--z-confirm) | `web/src/styles/app.css:287 · web/src/styles/tokens.css:56` |
 
 1. 제목에는 대상의 이름을 넣어 무엇을 할지 묻는다. `DESIGN.md:401`
 2. 설명에는 함께 사라지는 것과 되돌릴 수 있는지를 적는다. `DESIGN.md:402`
@@ -787,7 +787,7 @@ ask({
 })
 ```
 
-근거: `web/index.html:327-332` · `web/src/ui/confirm.js:93-129` · `web/src/ui/trashLogic.js:65-77` · `web/src/styles/app.css:288-293` · `DESIGN.md:388-405`
+근거: `web/index.html:327-332` · `web/src/ui/confirm.js:93-129` · `web/src/ui/trashLogic.js:65-77` · `web/src/styles/app.css:287-292` · `DESIGN.md:388-405`
 
 ### 창 · 창 크기
 
@@ -801,7 +801,7 @@ ask({
 
 | 종류 | 최대 너비 | 구성 | 쓰는 곳 | 근거 |
 |---|---|---|---|---|
-| 확인 창 | 400px | 제목(17px) · 설명 · (선택 상자나 입력칸) · 취소 + 확정 | 휴지통으로 · 영구 삭제 · 비우기 · 옮기기 · 합치기 · 버리기 | `DESIGN.md:392 · web/src/styles/app.css:289` |
+| 확인 창 | 400px | 제목(17px) · 설명 · (선택 상자나 입력칸) · 취소 + 확정 | 휴지통으로 · 영구 삭제 · 비우기 · 옮기기 · 합치기 · 버리기 | `DESIGN.md:392 · web/src/styles/app.css:288` |
 | 꾸미기 창 | 440px(캐릭터 480px, 로그인 · 계정 400px) | 머리(제목 20px + ✕) · 칸들 · 오류 · 취소 + 확정 | 행성 꾸미기 · 캐릭터 꾸미기 | `DESIGN.md:393 · web/src/styles/planet.css:28 · web/src/styles/character.css:3` |
 | 목록 창 | 480px, 높이 640px까지 | 머리 · 안내 한 줄 · 목록(스크롤) · 아래 글자 링크 | 휴지통 | `DESIGN.md:394 · web/src/styles/trash.css:5` |
 | 기록하기 창 | 520px, 높이 86vh까지 | 머리(아래 2px 선) · 본문(스크롤) · 발(--panel-2, 위 2px 선) | 별 띄우기 | `DESIGN.md:395 · web/src/styles/save.css:9-10` |
@@ -811,7 +811,7 @@ ask({
 3. 처음 초점: 되돌릴 수 없는 일(핑크 확정)은 취소, 그 밖에는 첫 입력칸. `DESIGN.md:399`
 4. 같은 일을 하는 창은 홈과 우주에서 같은 것을 쓴다. `DESIGN.md:405`
 
-근거: `DESIGN.md:388-405` · `web/src/styles/app.css:288-289`
+근거: `DESIGN.md:388-405` · `web/src/styles/app.css:287-288`
 
 ### 목록 · 별 줄 `.recw > .rec`
 
@@ -822,14 +822,14 @@ ask({
 | 글자 | 14px / 600, 넘치면 …으로 자름 | `web/src/styles/app.css:92 · web/src/styles/app.css:94` |
 | 테두리 · 모서리 | 1.5px --row-line · 12px | `web/src/styles/app.css:92` |
 | 안쪽 여백 | 8px 10px, ☆ 자리만큼 왼쪽 42px | `web/src/styles/app.css:92 · web/src/styles/rowmenu.css:52` |
-| 그림 칸 | 34px, 1.5px --thumb-line, 모서리 8px | `web/src/styles/app.css:248` |
+| 그림 칸 | 34px, 1.5px --thumb-line, 모서리 8px | `web/src/styles/app.css:247` |
 | 날짜 | 12px / 500 --mute, 숫자 폭 고정 | `web/src/styles/app.css:93` |
 | 줄 사이 | 7px | `web/src/styles/app.css:91` |
 
 1. ☆는 줄 버튼 안에 넣지 않고 위에 겹친다. 까닭: 줄 버튼(.rec) 안에 버튼을 넣을 수 없다(버튼 안 버튼). `web/src/styles/rowmenu.css:48-52`
 2. ⋯는 올렸을 때 · 키보드로 왔을 때 · 메뉴가 열렸을 때만 보이고, 그동안 날짜는 숨는다. `web/src/styles/rowmenu.css:19-23`
 3. 터치 화면에서는 ⋯를 숨기고 줄을 길게 누르면 메뉴가 열린다. 까닭: 올림이 없는 화면에서 줄마다 ⋯를 늘 보이면 목록이 버튼으로 가득 찬다. `DESIGN.md:245`
-4. 행성 패널 안의 포커스 링은 --sky가 아니라 그 행성의 진한 색(--accent)이다. `DESIGN.md:127 · web/src/styles/app.css:283-285 · web/src/ui/panel.js:259`
+4. 행성 패널 안의 포커스 링은 --sky가 아니라 그 행성의 진한 색(--accent)이다. `DESIGN.md:127 · web/src/styles/app.css:282-284 · web/src/ui/panel.js:259`
 5. 누르면 바탕 위에 어두운 막을 덧씌운다. 까닭: 바탕이 흰색 · 노랑 · 연보라 어느 것이든 같은 만큼 어두워져서, 부품마다 누름 색을 따로 정하지 않아도 된다. `DESIGN.md:260 · DESIGN.md:264`
 
 ```
@@ -843,7 +843,7 @@ ask({
 </div>
 ```
 
-근거: `web/src/ui/panel.js:131-141` · `web/src/styles/app.css:91-95` · `web/src/styles/app.css:248` · `web/src/styles/planet.css:7` · `web/src/styles/rowmenu.css:5-23` · `web/src/styles/press.css:21-22`
+근거: `web/src/ui/panel.js:131-141` · `web/src/styles/app.css:91-95` · `web/src/styles/app.css:247` · `web/src/styles/planet.css:7` · `web/src/styles/rowmenu.css:5-23` · `web/src/styles/press.css:21-22`
 
 ### 목록 · 행성 줄 `.dock button`
 
@@ -978,12 +978,12 @@ ask({
 
 **카드 안에 버튼 넷(전체 · 오늘 · 이번 주 · 직접 지정). 고른 버튼은 --ink 바탕에 --yellow 글자.**
 
-1. 버튼 모서리 8px(카드 16px − 테두리 − 여백 5px). `DESIGN.md:449 · DESIGN.md:291 · web/src/styles/app.css:177`
+1. 버튼 모서리 8px(카드 16px − 테두리 − 여백 5px). `DESIGN.md:449 · DESIGN.md:291 · web/src/styles/app.css:176`
 2. "직접 지정"이면 옆에 날짜 칸 둘(시작 ~ 끝). 날짜 칸은 위아래 투명 테두리로 누르는 영역을 44px로 넓힌다. `DESIGN.md:271 · DESIGN.md:449 · web/src/styles/home.css:79`
 3. 홈 거르기 줄의 기간 바는 50px, 안의 버튼은 34px. `DESIGN.md:294 · web/src/styles/home.css:76-77`
 4. 기간 이름은 전체 · 오늘 · 이번 주 · 직접 지정. `web/src/util.js:101`
 
-근거: `DESIGN.md:449` · `web/index.html:84-87` · `web/index.html:156` · `web/src/styles/app.css:173-183`
+근거: `DESIGN.md:449` · `web/index.html:84-87` · `web/index.html:156` · `web/src/styles/app.css:172-182`
 
 ### 거르기 · 도구 · 검색 상자 `#hSearch`
 
@@ -992,21 +992,21 @@ ask({
 ![찾은 낱말을 노랑으로 강조한 홈 목록](design/home-search.png)
 
 1. 초점이 들어오면 입력칸이 아니라 카드 둘레에 포커스 링을 두른다. `DESIGN.md:447 · web/src/styles/home.css:53`
-2. 찾은 낱말은 --yellow 바탕(<mark>). `DESIGN.md:447 · web/src/styles/app.css:485`
+2. 찾은 낱말은 --yellow 바탕(<mark>). `DESIGN.md:447 · web/src/styles/app.css:484`
 
-근거: `DESIGN.md:447` · `web/index.html:69-73` · `web/src/styles/home.css:52-59` · `web/src/styles/app.css:461-466`
+근거: `DESIGN.md:447` · `web/index.html:69-73` · `web/src/styles/home.css:52-59` · `web/src/styles/app.css:460-465`
 
 ### 거르기 · 도구 · 행성 목록의 새 행성 · 휴지통 줄 `.pnew · .ptrash`
 
 **행성 목록 맨 위에 고정한 [+ 새 행성] 점선 줄, 맨 끝에 행성 줄과 함께 스크롤하는 [휴지통] 줄.**
 
-1. 새 행성 줄은 행성 줄과 같은 폭 · 높이의 빈 자리 모양이다: --row-line 점선, 옅은 --panel-2 바탕, 색 점 자리에 +. 목록 위에 고정한다. `DESIGN.md:566 · web/src/styles/app.css:324`
-2. 휴지통 줄은 목록 맨 끝에서 행성 줄과 함께 스크롤한다. 테두리 없이 위에 --row-line 점선 구분선, 색 점 대신 휴지통 아이콘. 까닭: 휴지통은 드물게 쓰므로 자주 쓰는 새 행성과 같은 무게로 늘 보일 필요가 없다. `DESIGN.md:567 · web/src/styles/app.css:334 · web/src/styles/app.css:336`
+1. 새 행성 줄은 행성 줄과 같은 폭 · 높이의 빈 자리 모양이다: --row-line 점선, 옅은 --panel-2 바탕, 색 점 자리에 +. 목록 위에 고정한다. `DESIGN.md:566 · web/src/styles/app.css:323`
+2. 휴지통 줄은 목록 맨 끝에서 행성 줄과 함께 스크롤한다. 테두리 없이 위에 --row-line 점선 구분선, 색 점 대신 휴지통 아이콘. 까닭: 휴지통은 드물게 쓰므로 자주 쓰는 새 행성과 같은 무게로 늘 보일 필요가 없다. `DESIGN.md:567 · web/src/styles/app.css:333 · web/src/styles/app.css:335`
 3. 둘 다 잉크 테두리를 쓰지 않는다. 까닭: 행성이 아닌 줄은 행성 줄보다 한 단계 낮아야 목록이 먼저 읽힌다. `DESIGN.md:202`
-4. 새 행성 줄 · 휴지통 줄은 올리면 행성 줄과 같은 --hover(같은 목록 안에서 올림 색을 나누지 않는다). 휴지통이 비면 개수를 숨기고 흐리게 한다. `web/src/styles/app.css:326 · web/src/styles/app.css:340 · web/src/styles/app.css:338-339`
+4. 새 행성 줄 · 휴지통 줄은 올리면 행성 줄과 같은 --hover(같은 목록 안에서 올림 색을 나누지 않는다). 휴지통이 비면 개수를 숨기고 흐리게 한다. `web/src/styles/app.css:325 · web/src/styles/app.css:339 · web/src/styles/app.css:337-338`
 5. 스크롤 칸에 막대가 생기면 새 행성 줄이 그 폭만큼 좁아져 행성 줄과 끝을 맞춘다. `web/src/ui/hud.js:284-287 · web/src/ui/homeList.js:590`
 
-근거: `web/index.html:56-64` · `web/src/styles/app.css:321-341`
+근거: `web/index.html:56-64` · `web/src/styles/app.css:320-340`
 
 ### 알림 · 토스트 `#toast`
 
@@ -1035,13 +1035,13 @@ ask({
 
 | 치수 | 값 | 근거 |
 |---|---|---|
-| 바탕 · 테두리 | --notice · 2px 잉크 · 알약 | `web/src/styles/app.css:300` |
-| 글자 | 14px / 600, 줄 높이 1.4 | `web/src/styles/app.css:300` |
-| 안의 버튼 | 그림자를 0 2px 0으로 낮춤, 누르면 그림자 없음 | `web/src/styles/app.css:302-303` |
+| 바탕 · 테두리 | --notice · 2px 잉크 · 알약 | `web/src/styles/app.css:299` |
+| 글자 | 14px / 600, 줄 높이 1.4 | `web/src/styles/app.css:299` |
+| 안의 버튼 | 그림자를 0 2px 0으로 낮춤, 누르면 그림자 없음 | `web/src/styles/app.css:301-302` |
 
-1. 좁은 화면에서는 말줄임 대신 줄을 바꾼다. `web/src/styles/app.css:401-402`
+1. 좁은 화면에서는 말줄임 대신 줄을 바꾼다. `web/src/styles/app.css:400-401`
 
-근거: `DESIGN.md:458` · `web/index.html:173` · `web/src/ui/hud.js:327-341` · `web/src/styles/app.css:299-304`
+근거: `DESIGN.md:458` · `web/index.html:173` · `web/src/ui/hud.js:327-341` · `web/src/styles/app.css:298-303`
 
 ### 알림 · 빈 목록 안내 `.sempty`
 
@@ -1145,15 +1145,15 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 | 치수 | 값 | 근거 |
 |---|---|---|
-| 폭 | min(300px, 100vw − 48px) | `web/src/styles/home.css:190 · web/src/styles/app.css:410` |
-| 열림 | 왼쪽에서 미끄러져 0.2초 | `DESIGN.md:1303 · web/src/styles/home.css:191 · web/src/styles/app.css:411` |
+| 폭 | min(300px, 100vw − 48px) | `web/src/styles/home.css:190 · web/src/styles/app.css:409` |
+| 열림 | 왼쪽에서 미끄러져 0.2초 | `DESIGN.md:1303 · web/src/styles/home.css:191 · web/src/styles/app.css:410` |
 | 뒤 막 | rgba(10,6,30,.6) | `web/src/styles/home.css:192` |
 
 1. 로고 옆 펼치기 아이콘으로 연다. 접기 아이콘 · 바깥 · Esc · 항목 고르기로 닫는다. `DESIGN.md:308 · web/src/styles/home.css:185-186`
 2. 열린 동안 뒤쪽은 누를 수 없다(inert). `DESIGN.md:308`
 3. 서랍 안의 행성 ⋯ 메뉴로 창(꾸미기 · 합치기 · 지우기)이 떠도 서랍을 닫지 않는다. 창을 닫으면 초점이 그 줄의 ⋯로 돌아온다. `DESIGN.md:314`
 
-근거: `DESIGN.md:308` · `web/src/styles/home.css:185-192` · `web/src/styles/app.css:408-411`
+근거: `DESIGN.md:308` · `web/src/styles/home.css:185-192` · `web/src/styles/app.css:407-410`
 
 ### 바뀌는 부품 · 접히는 기간 바 `#hPeriodBtn · #wPeriodBtn`
 
@@ -1164,9 +1164,9 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 1. 전체 · 오늘 · 이번 주를 고르면 접히고, 직접 지정은 날짜를 고르게 남는다. `DESIGN.md:309`
 2. 홈: 펼치지 않았으면 기간 바를 숨긴다. `web/src/styles/home.css:206`
 3. 홈: 기간이 "전체"가 아니면 시계 오른쪽 위에 분홍 점(10px, 투명도 0.7). `DESIGN.md:309 · web/src/styles/home.css:46-48`
-4. 우주: 🕐 옆에 지금 기간 글자를 붙여 접어도 기간이 보이게 하고, 펼치면 아이콘 줄 아래에 화면 폭 가득 연다. `web/src/styles/app.css:506-511`
+4. 우주: 🕐 옆에 지금 기간 글자를 붙여 접어도 기간이 보이게 하고, 펼치면 아이콘 줄 아래에 화면 폭 가득 연다. `web/src/styles/app.css:505-510`
 
-근거: `DESIGN.md:309` · `web/src/styles/home.css:46-48` · `web/src/styles/home.css:206` · `web/src/styles/app.css:506-511`
+근거: `DESIGN.md:309` · `web/src/styles/home.css:46-48` · `web/src/styles/home.css:206` · `web/src/styles/app.css:505-510`
 
 ### 바뀌는 부품 · 꽉 찬 패널 · 아이콘만 남는 버튼
 
@@ -1176,16 +1176,16 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 
 | 치수 | 값 | 근거 |
 |---|---|---|
-| 행성 패널 | 화면 전체, 모서리 · 테두리 · 그림자 없음, 안쪽에 안전 영역 | `web/src/styles/app.css:417-420` |
-| 패널이 열린 동안 | 위 줄 · 기간 바 · 아래 버튼(기록하기 · 관제탑) · 띠 배너를 숨긴다 | `web/src/styles/app.css:422` |
-| 닫기 | 머리 왼쪽의 ← 우주로 | `DESIGN.md:313 · web/src/styles/app.css:419` |
+| 행성 패널 | 화면 전체, 모서리 · 테두리 · 그림자 없음, 안쪽에 안전 영역 | `web/src/styles/app.css:416-419` |
+| 패널이 열린 동안 | 위 줄 · 기간 바 · 아래 버튼(기록하기 · 관제탑) · 띠 배너를 숨긴다 | `web/src/styles/app.css:421` |
+| 닫기 | 머리 왼쪽의 ← 우주로 | `DESIGN.md:313 · web/src/styles/app.css:418` |
 | 홈 위 줄 버튼 | 모두 44px 높이, 우주로 들어가기는 아이콘만(글자는 화면에서만 숨김) | `web/src/styles/home.css:207-219` |
 
 1. 거르기 줄의 행성 버튼은 "전체 보기"를 "전체"로 줄인다(360px 폰에서 잘리기 때문). `DESIGN.md:662 · web/src/ui/homeList.js:268`
 2. 자리가 모자란 버튼은 아이콘만 남기고 이름은 aria-label이나 화면에서만 숨긴 글자로 둔다. `DESIGN.md:311 · web/src/styles/home.css:216-217`
-3. 패널이 열린 동안 위 줄 · 아래 버튼은 visibility:hidden 으로 숨긴다. 까닭: 가려진 채 초점을 받지 않게 한다. `web/src/styles/app.css:418 · web/src/styles/app.css:422`
+3. 패널이 열린 동안 위 줄 · 아래 버튼은 visibility:hidden 으로 숨긴다. 까닭: 가려진 채 초점을 받지 않게 한다. `web/src/styles/app.css:417 · web/src/styles/app.css:421`
 
-근거: `DESIGN.md:311-313` · `web/src/styles/app.css:417-422` · `web/src/styles/home.css:207-219`
+근거: `DESIGN.md:311-313` · `web/src/styles/app.css:416-421` · `web/src/styles/home.css:207-219`
 
 ### 터치 · 터치 기기 가르기 · 길게 누르기 `(hover:none)`
 
@@ -1197,14 +1197,14 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 | 터치 전용 처리 | @media (hover:none) | `DESIGN.md:245 · web/src/styles/rowmenu.css:28` |
 | 길게 누르기 | 0.5초 | `web/src/ui/longPress.js:7` |
 | 스크롤로 보는 움직임 | 손가락이 10px 넘게 움직이면 그만둔다 | `web/src/ui/longPress.js:8` |
-| 우주 키 안내 | (hover:none) and (pointer:coarse)에서 숨기고 한 줄 안내만 | `web/src/styles/app.css:354-360` |
+| 우주 키 안내 | (hover:none) and (pointer:coarse)에서 숨기고 한 줄 안내만 | `web/src/styles/app.css:353-359` |
 
 1. ⋯는 화면에서만 숨기고 스크린리더 · 키보드에는 남긴다. 까닭: 올림이 없는 화면에서 줄마다 ⋯를 늘 보이면 목록이 버튼으로 가득 찬다. `DESIGN.md:245`
 2. 메뉴는 숨은 ⋯ 자리(줄 오른쪽 끝)에 붙어 뜬다. `web/src/ui/longPress.js:3-4`
 3. 마우스를 쓰는 좁은 창에서는 ⋯가 그대로 보인다. `DESIGN.md:310`
-4. 좁은 창의 PC에는 우주 키 안내가 그대로 보인다. `web/src/styles/app.css:354-355`
+4. 좁은 창의 PC에는 우주 키 안내가 그대로 보인다. `web/src/styles/app.css:353-354`
 
-근거: `DESIGN.md:244-245` · `DESIGN.md:310` · `web/src/ui/longPress.js:1-8` · `web/src/styles/rowmenu.css:25-35` · `web/src/styles/app.css:354-360`
+근거: `DESIGN.md:244-245` · `DESIGN.md:310` · `web/src/ui/longPress.js:1-8` · `web/src/styles/rowmenu.css:25-35` · `web/src/styles/app.css:353-359`
 
 ### 터치 · 우주에서 터치로 움직이기
 
@@ -1231,10 +1231,10 @@ ico('ellipsis', 18) // <svg class="i" … stroke="currentColor" stroke-width="2.
 |---|---|---|
 | 화면 끝까지 | <meta name="viewport" … viewport-fit=cover> | `web/index.html:5` |
 | 홈 바깥 여백 | 위 · 아래 · 양옆에 env(safe-area-inset-*)를 더한다 | `web/src/styles/app.css:125` |
-| 꽉 찬 행성 패널 | 안쪽 여백 = 안전 영역 | `web/src/styles/app.css:420` |
+| 꽉 찬 행성 패널 | 안쪽 여백 = 안전 영역 | `web/src/styles/app.css:419` |
 | 꽉 찬 관제탑 창 | 안쪽 여백 = 안전 영역 | `web/src/styles/chat.css:214` |
 
-근거: `web/index.html:5` · `web/src/styles/app.css:125` · `web/src/styles/app.css:420` · `web/src/styles/chat.css:214`
+근거: `web/index.html:5` · `web/src/styles/app.css:125` · `web/src/styles/app.css:419` · `web/src/styles/chat.css:214`
 
 ## 문구
 
