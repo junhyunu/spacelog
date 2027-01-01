@@ -18,7 +18,7 @@
 #hSide{position:sticky;top:calc(var(--htop) + 12px);max-height:calc(100vh - var(--htop) - 28px);display:flex;flex-direction:column;overflow:hidden}
 #hSide .hs-title{margin:0;padding:14px 16px 0;font-family:var(--f-display);font-weight:400;font-size:20px;line-height:1.2}
 #hSide .hs-stats{padding:6px 16px 14px;font-size:13px;font-weight:700;line-height:1.8}
-#hSide .hs-stats b{display:inline-block;margin:0 2px 0 4px;background:var(--ink);color:var(--yellow);border-radius:var(--r-pill);padding:1px 8px;font-family:var(--f-body);font-weight:800;font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums}
+#hSide .hs-stats b{margin-left:4px;font-weight:800;font-variant-numeric:tabular-nums}
 #hSide .hs-planets{min-height:0;display:flex;flex-direction:column;gap:var(--gap-2);padding:14px 16px 16px;border-top:var(--line) solid var(--ink)}
 #hDock button[data-planet]{width:100%;min-height:44px;box-sizing:border-box}
 #hDock button .t{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -131,7 +131,7 @@
 /* 행성별로 묶었을 때의 머리줄 */
 .sgrp{display:flex;align-items:center;gap:var(--gap-2);padding:16px 4px 8px;font-family:var(--f-body);font-weight:800;font-size:15px}
 .sgrp .dot{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--ink);box-sizing:border-box}
-.sgrp .n{font-size:12px;background:var(--ink);color:var(--yellow);border-radius:var(--r-pill);padding:1px 8px}
+.sgrp .n{font-weight:700;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 .sgrp + .srow{border-top:var(--line) solid var(--ink)}
 /* 빈 목록 안내 · 더 보기 */
 .sempty{padding:40px 16px;text-align:center}

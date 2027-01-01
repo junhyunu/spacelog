@@ -39,6 +39,7 @@ export const CHANGES = [
   ['2026-12-06', '새 행성 줄 올림을 행성 줄과 같은 --hover로 되돌림(--hover-2 예외 지움). 홈 관제탑 버튼은 넓은 화면에서 내용 바깥 여백(내용 끝에서 12px)에 둠, 토큰 --home-w · --sb 더함(DESIGN.md v0.10.2).'],
   ['2026-12-06', '행성 목록 도구 줄 항목을 "새 행성 · 휴지통 줄"로 바꾸고(새 행성은 맨 위 점선 줄, 휴지통은 목록 맨 끝 줄), 스크롤 막대 항목을 더함(DESIGN.md v0.10.0).'],
   ['2026-12-14', '홈 별 목록에서 행성 칸을 뺌. 제목 · 종류와 메모 칸을 1.3 : 1로(DESIGN.md v0.10.5).'],
+  ['2027-01-01', '개수 배지의 배경을 뺌: 행성 줄 · 휴지통 줄 · 묶음 머리는 --mute 숫자만, 고른 줄은 --ink, 0개 줄은 얇은 숫자(DESIGN.md v0.10.6).'],
 ];
 
 export const GROUPS = [
@@ -471,7 +472,7 @@ export const ITEMS = ordered([
     tokens: [
       { name: '--space', use: '우주 배경, 웹 전체 바탕' },
       { name: '--panel', use: '카드 · 패널 바탕' },
-      { name: '--ink', use: '외곽선, 본문 글자, 그림자, 배지 바탕' },
+      { name: '--ink', use: '외곽선, 본문 글자, 그림자' },
       { name: '--panel-2', use: '패널 안 2차 면, 고스트 버튼, 잠긴 버튼' },
       { name: '--white', use: '목록 항목, 입력창, 미리보기 바탕' },
       { name: '--mute', use: '보조 글자(부제 · 날짜 · 안내 · 잠긴 글자)' },
@@ -909,7 +910,7 @@ export const ITEMS = ordered([
     rules: [
       { t: '모든 부품에 같은 굵은 테두리 + 그림자를 주지 않고 무게를 나눈다. 잉크 테두리 · 단색 그림자는 남긴다.', why: '모든 부품에 3px 잉크 테두리 + 그림자를 주면 눈이 아프다는 의견에 따라 무게를 나눴다.', src: 'DESIGN.md@**선 굵기 세 단계**(차분한 화면 1단계, 2026' },
       { t: '카드 안의 잉크 구분선(머리 아래 선 등)과 입력칸 · 검색 · 기간 바는 2px 잉크.', src: ['DESIGN.md@- 카드 안의 잉크 구분선(머리 아래 선, 탭 줄 위 ', 'web/src/styles/app.css@#panel header{'] },
-      { t: '바꾸지 않는 것: 포커스 링(3px --sky), 체크칸(2.5px 잉크), 색 점 · 행성 아이콘 테두리, 위쪽 손잡이, 개수 배지, 3D 장면.', src: ['DESIGN.md@- 바꾸지 않는 것: 3D 장면, 개수 배지, 포커스 ', 'web/src/styles/tokens.css@--ring: 키보드 포커스 링 굵기(테두리가 얇아져도+1', 'web/src/styles/app.css@.cb{position:relative;width:20', 'web/src/styles/app.css@.dock button .dot{'] },
+      { t: '바꾸지 않는 것: 포커스 링(3px --sky), 체크칸(2.5px 잉크), 색 점 · 행성 아이콘 테두리, 위쪽 손잡이, 3D 장면.', src: ['DESIGN.md@- 바꾸지 않는 것: 3D 장면, 포커스 ', 'web/src/styles/tokens.css@--ring: 키보드 포커스 링 굵기(테두리가 얇아져도+1', 'web/src/styles/app.css@.cb{position:relative;width:20', 'web/src/styles/app.css@.dock button .dot{'] },
     ],
     table: {
       title: '단계',
@@ -1502,7 +1503,7 @@ export const ITEMS = ordered([
     title: '행성 줄',
     code: '.dock button',
     st: 'ok',
-    rule: '흰 바탕 · 1.5px --row-line · 14px 모서리 · 그림자 없음. [색 점 22px · 이름 · 개수 배지].',
+    rule: '흰 바탕 · 1.5px --row-line · 14px 모서리 · 그림자 없음. [색 점 22px · 이름 · 개수].',
     stage: {
       surface: 'panel',
       caption: '우주 왼쪽 패널의 행성 줄(hud.js:309-313, 체험판 데이터). 지금 있는 행성(.here) · 이 기간에 별이 없는 행성(.zero)',
@@ -1526,7 +1527,7 @@ export const ITEMS = ordered([
           { label: '누름 막', sel: '.drow > button', kind: 'shadow' },
           { label: '색 점', sel: '.dot', kind: 'opacity' },
           { label: '이름', sel: '.t', kind: 'color' },
-          { label: '배지', sel: '.n', kind: 'bg' },
+          { label: '개수', sel: '.n', kind: 'color' },
           { label: '⋯ 버튼', sel: '.more', kind: 'shown' },
         ],
       },
@@ -1535,11 +1536,11 @@ export const ITEMS = ordered([
       ['글자', '14px / 600', 'web/src/styles/app.css@.dock button{'],
       ['안쪽 여백 · 모서리', '7px 12px 7px 8px · 14px', 'web/src/styles/app.css@.dock button{'],
       ['색 점', '22px, 3px 잉크 테두리', 'web/src/styles/app.css@.dock button .dot{'],
-      ['개수 배지', '--ink 바탕 · --yellow 글자 · 800 13px · 알약', 'web/src/styles/app.css@.dock button .n{'],
+      ['개수', '배경 없이 숫자만 · --mute 700 · 고른 줄은 --ink 800', ['web/src/styles/app.css@.dock button .n{+1']],
     ],
     rules: [
       { t: '고른 줄(지금 있는 행성)은 --sel 바탕 + 잉크 테두리.', src: ['DESIGN.md@| 행성 줄 | 흰 바탕, 1.5px `--row-li', 'web/src/styles/app.css@.dock button.here{'] },
-      { t: '지금 기간에 별이 0개인 줄은 흐리게: 배지는 속이 빈 테두리에 --mute 숫자, 색 점 45%, 이름 --mute.', src: ['DESIGN.md@- 지금 기간에 별이 0개인 행성 줄은 흐리게 한다: ', 'web/src/styles/app.css@/* 지금 기간에 별이 없는 행성(hud.js가 .ze+4'] },
+      { t: '지금 기간에 별이 0개인 줄은 흐리게: 개수는 얇은 --mute 숫자(500), 색 점 45%, 이름 --mute.', src: ['DESIGN.md@- 지금 기간에 별이 0개인 행성 줄은 흐리게 한다: ', 'web/src/styles/app.css@/* 지금 기간에 별이 없는 행성(hud.js가 .ze+4'] },
       { t: '0개 줄도 잠긴 것이 아니다. 테두리 · 누르는 반응은 그대로 두고 눌러서 들어갈 수 있다.', src: 'DESIGN.md@- 줄의 테두리 · 누르는 반응은 그대로 둔다. 잠긴 ' },
       { t: '순서는 바꾸지 않는다.', why: '기간을 바꿀 때마다 목록이 움직이면 위치로 기억할 수 없다.', src: 'DESIGN.md@- 순서는 바꾸지 않는다. 기간을 바꿀 때마다 목록이 ' },
       { t: '긴 이름은 한 줄 말줄임.', src: 'DESIGN.md@- 긴 이름 · 제목은 한 줄 말줄임. 상세의 머리에서' },
@@ -1584,10 +1585,10 @@ export const ITEMS = ordered([
       ['칸', '36px · 제목 1.3fr · 메모 1fr · 84px', 'web/src/styles/home.css@.srow{--dtw:84px'],
       ['그림 칸', '38px, 10px 모서리', 'web/src/styles/home.css@.sttl .th{'],
       ['제목 / 종류', '{{.sttl .n|font-size}} / {{.sttl .n|font-weight}} · {{.sttl .k|font-size}} / {{.sttl .k|font-weight}} --mute', ['web/src/styles/home.css@.sttl .n{+1']],
-      ['묶음 머리', '색 점 16px · 이름 800 15px · 개수 배지, 다음 줄 위 2px 잉크 선', ['web/src/styles/home.css@.sgrp{+3']],
+      ['묶음 머리', '색 점 16px · 이름 800 15px · 개수 700 14px --mute, 다음 줄 위 2px 잉크 선', ['web/src/styles/home.css@.sgrp{+3']],
     ],
     rules: [
-      { t: '묶음 머리의 행성 이름 · 개수 배지는 Pretendard 800 이다.', src: ['DESIGN.md@| 묶음 머리 | 색 점 16px ·', 'web/src/styles/home.css@.sgrp{+2'] },
+      { t: '묶음 머리의 행성 이름은 Pretendard 800, 개수는 배경 없이 --mute 700 이다.', src: ['DESIGN.md@| 묶음 머리 | 색 점 16px ·', 'web/src/styles/home.css@.sgrp{+2'] },
       { t: '상세의 "우주에서 보기"로 나갔다가 홈으로 돌아오면 상세를 닫고 목록을 보인다.', src: ['DESIGN.md@다만 상세의 "우주에서 보기"로 나갔으면', 'web/src/ui/homeList.js@store.on(\'leavingWorld\''] },
       { t: '올리면 제목에 밑줄, 넣은 날 자리에 ⋯가 나오고 날짜는 숨는다.', src: ['web/src/styles/home.css@@media (hover:hover){.sttl:hov', 'web/src/styles/home.css@.srow:is(:hover,:focus-within) .more,.srow .more[aria-expanded="true"]{+1'] },
       { t: '"자주 찾음만" 보는 중에 ☆를 끈 줄은 바로 빼지 않고 흐리게(45%) 남긴다.', src: 'web/src/styles/home.css@.srow.dim > :not(.c-fav){' },

@@ -64,7 +64,7 @@ function paint({ summary }) {
 
 /**
  * 홈을 최신 데이터로 다시 그린다. 그렸으면 true.
- * 인사말 숫자는 오늘 기간의 summary.in_period, 배지는 summary.total · summary.planets.
+ * 인사말 숫자는 오늘 기간의 summary.in_period, 그 아래 숫자는 summary.total · summary.planets.
  * 연결이 끊겼으면 아무것도 바꾸지 않는다(연결 실패 카드는 main.js가 띄운다). 던지지 않는다.
  */
 export async function renderHome() {

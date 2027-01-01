@@ -298,7 +298,7 @@ function paintDock() {
       ? `button[data-more="${CSS.escape(focused.dataset.more)}"]`
       : null;
   // 한 행 = 날아가기 버튼 + ⋯ 버튼(버튼 안에 버튼을 넣을 수 없어 나란히 둔다).
-  // ⋯은 마우스를 올리거나 키보드로 그 행에 오면 개수 배지 자리에 나타난다. 터치 화면에서는 늘 보인다(app.css)
+  // ⋯은 마우스를 올리거나 키보드로 그 행에 오면 개수 자리에 나타난다. 터치 화면에서는 늘 보인다(app.css)
   const html = store.state.planets
       .map((p) => {
         const count = num(p.count_in_period);
